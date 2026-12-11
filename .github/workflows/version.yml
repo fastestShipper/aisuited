@@ -101,7 +101,9 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           rustup override set $env:RUST_TOOLCHAIN
           cargo --version; node --version
-          "RUSTFLAGS=--remap-path-prefix=$env:GITHUB_WORKSPACE=C:\aisuited --remap-path-prefix=$env:USERPROFILE\.cargo=C:\cargo --remap-path-prefix=$env:USERPROFILE\.rustup=C:\rustup" | Add-Content $env:GITHUB_ENV
+          Get-Command llvm-readobj -ErrorAction Stop | Out-Null
+          # RUSTFLAGS sustituye las opciones de .cargo/config.toml, incluido crt-static.
+          "RUSTFLAGS=-C target-feature=+crt-static --remap-path-prefix=$env:GITHUB_WORKSPACE=C:\aisuited --remap-path-prefix=$env:USERPROFILE\.cargo=C:\cargo --remap-path-prefix=$env:USERPROFILE\.rustup=C:\rustup" | Add-Content $env:GITHUB_ENV
       - name: Pruebas del programa
         run: cargo test --workspace --locked
       - name: Compilar aiSuited y aiSuited Lite
@@ -113,14 +115,16 @@ jobs:
             npx --yes --package $env:TAURI_CLI tauri build --ci --bundles nsis @extra -- --locked
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           }
-          function Collect([string]$name) {
+          function Collect([string]$name, [string]$programa) {
             $exe = @(Get-ChildItem "$bundle/nsis/*.exe" -ErrorAction Stop)
             if ($exe.Count -ne 1) { throw "Se esperaba un instalador y hay $($exe.Count)" }
+            python -B ../qa/dependencias-windows.py "../target/release/$programa" ($exe[0].FullName)
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
             Copy-Item -LiteralPath $exe[0].FullName -Destination (Join-Path $out $name)
             Remove-Item -Recurse -Force $bundle
           }
-          Build @(); Collect 'aiSuited-windows-x64-setup.exe'
-          Build @('--config','tauri.lite.conf.json'); Collect 'aiSuited-Lite-windows-x64-setup.exe'
+          Build @(); Collect 'aiSuited-windows-x64-setup.exe' 'aisuited.exe'
+          Build @('--config','tauri.lite.conf.json'); Collect 'aiSuited-Lite-windows-x64-setup.exe' 'aisuited-lite.exe'
           Get-ChildItem $out | Format-Table Name,Length
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:

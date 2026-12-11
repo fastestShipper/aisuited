@@ -15,7 +15,7 @@ aiSuited viene en dos versiones, y cada una se instala por separado: **aiSuited*
 
 Los comandos comprueban la suma SHA-256 antes de instalar y no piden permisos de administrador.
 
-## aiSuited 0.3.0
+## aiSuited 0.3.1
 
 Abre **Ayuda** para practicar con cuatro manos ficticias en una biblioteca temporal. Para estudiar tus sesiones, elige tu perfil y abre un historial terminado o su carpeta. La aplicación recuerda las carpetas autorizadas y omite duplicados al importarlas de nuevo.
 

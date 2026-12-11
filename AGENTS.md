@@ -2,14 +2,14 @@
 
 Esta guía es para Claude Code, Codex y cualquier agente (o persona) que vaya a leer, compilar, probar o cambiar aiSuited. Léela entera antes de tocar código.
 
-Si lo que te piden es **usar** aiSuited con el conector MCP (buscar spots, leer números, crear stats), la guía completa por cliente está en <https://aisuited.app/agente.md>. Toda la documentación para agentes en un solo archivo: <https://aisuited.app/llms-full.txt>.
+Si lo que te piden es **usar** aiSuited con el conector MCP (buscar spots, leer números, crear stats), la guía completa por cliente está en <https://aisuited.net/agente.md>. Toda la documentación para agentes en un solo archivo: <https://aisuited.net/llms-full.txt>.
 
 aiSuited es un tracker de poker **local** para estudiar las manos propias **después de jugar**. Es una app de escritorio hecha con Rust y Tauri 2, con una interfaz en HTML, CSS y JavaScript sin paso de compilación. El código fuente está disponible bajo la [Licencia Comunitaria de aiSuited](LICENSE) ([resumen](LICENCIA.md)).
 
 ## Reglas que no se rompen
 
 1. **Juego limpio.** La app se pausa mientras hay un cliente de poker abierto: cada consulta a la biblioteca pasa por `ensure_study_session` (`escritorio/src/sesion_estudio.rs`) y la interfaz repite la comprobación con `study_available`. No quites ni debilites esa pausa, no añadas funciones en tiempo real (RTA), HUD sobre las mesas ni análisis de rivales o de la población (MDA). Las estadísticas se calculan sobre las decisiones del propio jugador.
-2. **Nada sale del equipo.** El código no abre conexiones. La política de contenido (`csp` en `escritorio/tauri.conf.json`) solo permite conectar con la app y con `https://aisuited.app/api/pedidos`, y una prueba falla si cambia. No añadas analíticas, telemetría, recursos remotos (fuentes, scripts, imágenes) ni dependencias que se conecten a internet.
+2. **Nada sale del equipo.** El código no abre conexiones. La política de contenido (`csp` en `escritorio/tauri.conf.json`) solo permite conectar con la app y con `https://aisuited.net/api/pedidos`, y una prueba falla si cambia. No añadas analíticas, telemetría, recursos remotos (fuentes, scripts, imágenes) ni dependencias que se conecten a internet.
 3. **Sin datos reales.** Nunca subas historiales de manos reales, bibliotecas, capturas con nombres de jugadores ni rutas personales: ni al repo ni a issues ni a PR. Usa las manos sintéticas de `qa/fixtures/`, `escritorio/tests/fixtures/` o `python3 qa/generar.py muestras`.
 4. **Sin secretos.** Nada de claves ni tokens en el código, en los commits ni en los registros.
 5. **Textos en español claro**, con el nombre «aiSuited». Del código se dice «código fuente disponible», nunca «código abierto».
@@ -113,7 +113,7 @@ El conector oficial viene dentro del programa: `aisuited mcp` (en aiSuited Lite,
 
 - **Instalación.** `aisuited mcp instalar` lo registra en Claude Code, Codex, Grok Build, Antigravity, opencode y Hermes, si están instalados. Usa la ruta absoluta del ejecutable. Al actualizar un registro se conservan sus campos personalizados, incluidos los de `opencode.jsonc`. En Windows, el programa está en `%LOCALAPPDATA%\aiSuited\aisuited.exe` (Lite: `%LOCALAPPDATA%\aiSuited Lite\aisuited-lite.exe`).
 - **Desinstalación.** `aisuited mcp desinstalar` quita el registro de esos agentes. Para Lite, usa `aisuited-lite` en las mismas órdenes. Hermes se edita por archivo (`config.yaml`). Cuando aiSuited edita directamente un archivo de configuración existente, deja al lado un respaldo `<archivo>.aisuited-<fecha>.bak`.
-- **Configuración manual.** `aisuited mcp config` muestra las órdenes y bloques para los seis agentes y el JSON genérico `mcpServers` para otros clientes. Si la edición automática de un archivo falla, sigue las instrucciones que imprime el comando. La app de escritorio de ChatGPT comparte la configuración de Codex. Más ejemplos en <https://aisuited.app/agente.md>.
+- **Configuración manual.** `aisuited mcp config` muestra las órdenes y bloques para los seis agentes y el JSON genérico `mcpServers` para otros clientes. Si la edición automática de un archivo falla, sigue las instrucciones que imprime el comando. La app de escritorio de ChatGPT comparte la configuración de Codex. Más ejemplos en <https://aisuited.net/agente.md>.
 - **Edición sugerida.** `aisuited mcp config` consulta el sistema, la arquitectura, la RAM total y los procesadores lógicos disponibles del equipo donde se ejecuta. Sugiere aiSuited con al menos 7 GiB de RAM y 4 procesadores lógicos disponibles, o Lite con menos recursos o datos incompletos. La sugerencia es orientativa y el comando funciona cuando ya tienes una edición instalada.
 - **AppImage.** `instalar` y `config` usan la ruta del archivo `.AppImage`. Si el usuario lo mueve, vuelve a registrar la nueva ruta.
 - **Sin datos del jugador:** `aisuited mcp --ejemplo` sirve una biblioteca temporal con manos sintéticas.

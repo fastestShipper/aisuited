@@ -102,7 +102,9 @@ test("los archivos se piden al protocolo propio en cada plataforma",()=>{
     assert.match(directive(name),/ http:\/\/aisuited-personal\.localhost(;|$| )/,name);
   }
   // Un script de la carpeta no puede mandar datos a otro sitio: connect-src no cambia.
-  assert.equal(directive("connect-src"),"connect-src 'self' ipc: http://ipc.localhost https://aisuited.app/api/pedidos");
+  assert.equal(directive("connect-src"),"connect-src 'self' ipc: http://ipc.localhost https://aisuited.net/api/pedidos");
+  const pedido=fs.readFileSync(path.join(root,"ui/pedido.js"),"utf8");
+  assert.ok(pedido.includes('https://aisuited.net/api/pedidos'));
 });
 
 test("una actualización con git no toca custom/ en un clon del repo",()=>{

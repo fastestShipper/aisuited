@@ -44,7 +44,7 @@ When you share the Software or a modified version:
 When you share a modified version publicly, also:
 
 4.4. With its own name and logo. Use a name and a logo different from "aiSuited" that cannot be confused with them.
-4.5. With a visible origin notice. State in the application (for example, in its credits screen or footer) and where it is downloaded that it is a modified version based on aiSuited, by Ewald Mahr, with a link to https://aisuited.app. Do not present it as the official version.
+4.5. With a visible origin notice. State in the application (for example, in its credits screen or footer) and where it is downloaded that it is a modified version based on aiSuited, by Ewald Mahr, with a link to https://aisuited.net. Do not present it as the official version.
 4.6. With its source code. Make the complete source code of your modified version available free of charge, under this license, to whoever receives its compiled programs.
 
 Unmodified copies can be shared under the name aiSuited.
@@ -59,7 +59,7 @@ Without written permission from the licensor, you may not:
 5.4. Remove or hide authorship, license or origin notices.
 5.5. Present a modified version as official or imply that the licensor endorses it.
 
-Permissions can be requested at https://aisuited.app or in the official repository.
+Permissions can be requested at https://aisuited.net or in the official repository.
 
 ## 6. What this license does not claim
 
@@ -70,7 +70,7 @@ Permissions can be requested at https://aisuited.app or in the official reposito
 
 ## 7. Trademark
 
-The name "aiSuited" and its logo are not licensed, except to truthfully state the origin of a copy or a modified version ("based on aiSuited"). Official downloads are free and are published at https://aisuited.app and in the official repository, with their checksums.
+The name "aiSuited" and its logo are not licensed, except to truthfully state the origin of a copy or a modified version ("based on aiSuited"). Official downloads are free and are published at https://aisuited.net and in the official repository, with their checksums.
 
 ## 8. Contributions
 

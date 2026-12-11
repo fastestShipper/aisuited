@@ -17,7 +17,10 @@ from PIL import Image, ImageOps, UnidentifiedImageError
 
 MAX_FILE = 2 * 1024 * 1024
 MAX_BODY = 4 * MAX_FILE + 4096
-ORIGINS = {"tauri://localhost", "http://tauri.localhost", "https://tauri.localhost"}
+ORIGINS = {
+    "tauri://localhost", "http://tauri.localhost", "https://tauri.localhost",
+    "https://aisuited.net",
+}
 Image.MAX_IMAGE_PIXELS = 16_000_000
 
 

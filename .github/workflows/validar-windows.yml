@@ -32,7 +32,7 @@ jobs:
           if ($run.path -ne '.github/workflows/validar-windows.yml' -or $run.head_branch -ne $env:GITHUB_REF_NAME -or $run.event -ne 'workflow_dispatch' -or $run.status -ne 'completed') { throw 'La ejecución debe ser de este flujo y estar terminada en esta misma rama' }
           git fetch --depth=1 origin $run.head_sha
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          git diff --exit-code $run.head_sha HEAD -- Cargo.toml Cargo.lock escritorio ui qa/fixtures ':(exclude)escritorio/tests/rendimiento.rs'
+          git diff --exit-code $run.head_sha HEAD -- .cargo Cargo.toml Cargo.lock escritorio ui qa/fixtures ':(exclude)escritorio/tests/rendimiento.rs'
           if ($LASTEXITCODE -ne 0) { throw 'Cambió el programa. Compila un instalador nuevo.' }
           $archive = Join-Path $env:RUNNER_TEMP 'aisuited-build'
           gh run download $env:EXISTING_BUILD --name 'aiSuited-Windows' --dir $archive

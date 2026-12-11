@@ -27,7 +27,7 @@ Para cualquiera de estas cosas, hace falta un permiso escrito de Ewald Mahr.
 ## Si compartes una versión modificada en público
 
 1. Ponle un **nombre y un logo propios**.
-2. Di en la app y en la descarga que está **basada en aiSuited, de Ewald Mahr**, con un enlace a aisuited.app.
+2. Di en la app y en la descarga que está **basada en aiSuited, de Ewald Mahr**, con un enlace a aisuited.net.
 3. Compártela **gratis**, con esta misma licencia y con su **código fuente**.
 
 Si la usas solo tú, tu equipo o tus alumnos, basta con conservar la licencia y los créditos que ya trae.

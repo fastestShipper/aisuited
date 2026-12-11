@@ -86,7 +86,7 @@
     estado(tr("Enviando…"));
     try {
       const demo = await window.__TAURI__.core.invoke("pedidos_demo_local");
-      const url = demo ? "http://127.0.0.1:18567/api/pedidos" : "https://aisuited.app/api/pedidos";
+      const url = demo ? "http://127.0.0.1:18567/api/pedidos" : "https://aisuited.net/api/pedidos";
       const response = await fetch(url, {method:"POST", credentials:"omit", referrerPolicy:"no-referrer",
         headers:{"Content-Type":"application/json"}, signal:AbortSignal.timeout(20000),
         body:JSON.stringify({id:requestId, text, images:await Promise.all(files.map(encode))})});

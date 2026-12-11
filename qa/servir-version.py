@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sirve una carpeta de versión en 127.0.0.1 como lo hará aisuited.app.
+"""Sirve una carpeta de versión en 127.0.0.1 como lo hará aisuited.net.
 
 Los scripts (.sh y .ps1) salen como text/plain en UTF-8, igual que en el nginx de producción,
 para que «irm URL | iex» y «curl URL | sh» los reciban como texto. Uso:

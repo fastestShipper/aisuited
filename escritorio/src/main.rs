@@ -315,7 +315,7 @@ mod tests {
             csp.split(';').map(str::trim).find(|d| d.split_whitespace().next() == Some(nombre)).unwrap_or("").to_owned()
         };
         // SECURITY.md promete esta lista: si cambia, hay que actualizar el documento.
-        assert_eq!(directiva("connect-src"), "connect-src 'self' ipc: http://ipc.localhost https://aisuited.app/api/pedidos");
+        assert_eq!(directiva("connect-src"), "connect-src 'self' ipc: http://ipc.localhost https://aisuited.net/api/pedidos");
         assert_eq!(directiva("default-src"), "default-src 'self'");
         for nombre in ["script-src", "style-src"] {
             let d = directiva(nombre);

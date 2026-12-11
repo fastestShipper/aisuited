@@ -33,7 +33,7 @@ aiSuited está pensado para respetar las reglas habituales de las salas sobre pr
 ### No manda tus datos fuera
 
 - **El código de aiSuited no tiene cliente de red propio.** `reqwest` y `hyper` aparecen en `Cargo.lock` porque Tauri los incluye, pero el código de `escritorio/src` no los usa ni abre conexiones.
-- **La política de contenido de la ventana** ([`escritorio/tauri.conf.json`](escritorio/tauri.conf.json)) solo permite conexiones a la propia app, a su canal interno y a `https://aisuited.app/api/pedidos`. Una prueba automática falla si esa lista cambia.
+- **La política de contenido de la ventana** ([`escritorio/tauri.conf.json`](escritorio/tauri.conf.json)) solo permite conexiones a la propia app, a su canal interno y a `https://aisuited.net/api/pedidos`. Una prueba automática falla si esa lista cambia.
 - **La ventana solo navega por la interfaz empaquetada** y no puede abrir ventanas nuevas ([`escritorio/src/main.rs`](escritorio/src/main.rs)).
 - **Las tipografías y los textos de estudio vienen dentro de la app.** No hay analíticas, publicidad ni búsqueda automática de actualizaciones.
 - **Lo único que sale de tu equipo es lo que envías tú.** El formulario «Pídele a spewtard» manda tu texto y hasta tres capturas que elijas, y solo cuando pulsas Enviar. El receptor convierte las capturas a WebP y les quita los metadatos. El pedido y sus capturas se guardan 90 días en el servidor y después se borran solos. Detalles en [SEGURIDAD.md](SEGURIDAD.md) y [`pedidos/README.md`](pedidos/README.md).
@@ -73,6 +73,6 @@ Clona el repositorio y pega esto en Claude Code, Codex u otro agente:
 
 ## Informar de un problema de seguridad
 
-Usa **Report a vulnerability** en la pestaña **Security** del repositorio, para que quede privado hasta que se corrija. No abras un issue público con los detalles de una vulnerabilidad. No incluyas historiales de manos reales: usa los ejemplos de `qa/fixtures/` o genera unos con `python3 qa/generar.py`.
+Escribe a [hello@aisuited.net](mailto:hello@aisuited.net) o usa **Report a vulnerability** en la pestaña **Security** del repositorio para informar en privado. No abras un issue público con los detalles de una vulnerabilidad. No incluyas historiales de manos reales: usa los ejemplos de `qa/fixtures/` o genera unos con `python3 qa/generar.py`.
 
 Se da soporte a la última versión publicada.

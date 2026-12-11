@@ -1,6 +1,6 @@
 #!/bin/sh
 # Exporta el ícono de aiSuited desde su escena 3D (fuente/icono.html): la escena Three.js de la
-# portada de aisuited.app (letras de metal, luces y entorno) con un trébol de metal verde pastel.
+# portada de aisuited.net (letras de metal, luces y entorno) con un trébol de metal verde pastel.
 #
 #   icon.png             512 px, la composición elegida (por defecto C-aiS: trébol grande detrás y «aiS»)
 #   icon.ico             48–256 px de esa composición; 24 y 32 px su versión reforzada (C-aiS-chico)

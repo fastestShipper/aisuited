@@ -135,7 +135,7 @@ aiSuited.alListo(api => {
 Si lo que necesitas no cabe en la carpeta, cambia el código **en una rama tuya** y rebásala cuando haya una versión nueva:
 
 ```sh
-git clone https://git.aisuited.app aisuited && cd aisuited
+git clone https://git.aisuited.net/aisuited aisuited && cd aisuited
 git switch -c mi-version
 # ... tus cambios y tus commits ...
 git fetch origin && git rebase origin/main   # cada vez que quieras actualizar
