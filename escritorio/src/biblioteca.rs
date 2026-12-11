@@ -263,10 +263,6 @@ pub struct TournamentRow {
 }
 
 impl Library {
-    pub fn ensure_study_session() -> LibraryResult<()> {
-        crate::sources::cached_check()
-    }
-
     pub fn set_tournament_amounts(
         &self,
         site: &str,

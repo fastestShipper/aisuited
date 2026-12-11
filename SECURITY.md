@@ -11,24 +11,17 @@ aiSuited es un tracker de poker para estudiar **tus propias manos después de ju
 
 ## Qué no hace
 
-### No es RTA: se pausa con el cliente de poker abierto
+### Revisión de manos terminadas
 
-aiSuited no da consejos en tiempo real, no lee las mesas, no mira las ventanas del cliente de poker y no se superpone a ellas (no es un HUD).
+aiSuited estudia los historiales que eliges importar. Ni la aplicación ni el conector MCP enumeran los procesos o inspeccionan sus líneas de comandos. La revisión funciona con la biblioteca local y no depende de qué otras aplicaciones estén abiertas.
 
-Mientras un cliente de poker está abierto, la app no deja estudiar:
-
-- Antes de cada consulta a la biblioteca, el programa comprueba si hay un cliente abierto. Solo compara el nombre exacto de ejecutables conocidos: PokerStars, GGPoker, Natural8, CoinPoker, ACR, Black Chip, bet365, William Hill, Titan, partypoker y 888poker. No abre ninguna ventana del cliente ni lee su memoria.
-- En Linux revisa los nombres de los procesos en `/proc`, incluidos los clientes que corren con Wine. En Windows usa la lista de procesos del sistema.
-- La interfaz repite la comprobación cada 10 segundos y al volver a la ventana. Si encuentra un cliente, tapa la pantalla con el aviso «Cierra el cliente de poker para retomar tu revisión».
-- Si no puede comprobarlo, no deja estudiar. Por ejemplo, en un sistema que todavía no tiene esa comprobación.
-
-El código está en [`escritorio/src/sesion_estudio.rs`](escritorio/src/sesion_estudio.rs).
+aiSuited no lee las mesas, no superpone información sobre ellas y no ofrece consejos en tiempo real.
 
 ### No es MDA: no analiza a los rivales
 
 Las estadísticas se calculan sobre **tus** decisiones. aiSuited no calcula frecuencias de la población de rivales, no arma perfiles de otros jugadores y no te compara con promedios externos. Los filtros y las reglas compartibles rechazan las condiciones sobre otros jugadores, las listas de manos y las consultas libres a la base: puedes verlo en `filtersValid` de [`ui/study.js`](ui/study.js) y en sus pruebas de [`qa/reglas-ui.test.cjs`](qa/reglas-ui.test.cjs).
 
-aiSuited está pensado para respetar las reglas habituales de las salas sobre programas de terceros: no funciona mientras juegas y no te da información de los rivales. Revisa igual la política de tu sala.
+Usa aiSuited para estudiar después de jugar y consulta las reglas de tu sala.
 
 ### No manda tus datos fuera
 
@@ -41,11 +34,11 @@ aiSuited está pensado para respetar las reglas habituales de las salas sobre pr
 
 ### Agentes de programación y conector MCP
 
-El conector MCP oficial corre en tu equipo, lee la biblioteca del perfil activo y se pausa igual que la app cuando hay un cliente de poker abierto. Si conectas otro agente o servicio externo, revisa qué permisos le das y qué hace su proveedor con los datos.
+El conector MCP oficial corre en tu equipo, lee la biblioteca del perfil activo. Si conectas otro agente o servicio externo, revisa qué permisos le das y qué hace su proveedor con los datos.
 
 ## Cómo auditarlo tú mismo
 
-1. **Lee las piezas clave.** Importador y límites: `escritorio/src/sources.rs` y `escritorio/src/lectores/`. Biblioteca: `escritorio/src/library.rs` y `escritorio/src/biblioteca.rs`. Estadísticas: `escritorio/src/analisis.rs` y `escritorio/src/analisis/`. Pausa: `escritorio/src/sesion_estudio.rs`. Red y ventana: `escritorio/tauri.conf.json` y `escritorio/src/main.rs`. Interfaz: `ui/`.
+1. **Lee las piezas clave.** Importador y límites: `escritorio/src/sources.rs` y `escritorio/src/lectores/`. Biblioteca: `escritorio/src/library.rs` y `escritorio/src/biblioteca.rs`. Estadísticas: `escritorio/src/analisis.rs` y `escritorio/src/analisis/`. Red y ventana: `escritorio/tauri.conf.json` y `escritorio/src/main.rs`. Interfaz: `ui/`.
 2. **Busca conexiones de red en el código:**
 
    ```sh
@@ -55,13 +48,7 @@ El conector MCP oficial corre en tu equipo, lee la biblioteca del perfil activo 
    ```
 
    En `ui/` solo deben aparecer las lecturas de archivos propios (`temas/`, `estudio/`) y el envío de `ui/pedido.js`. En `escritorio/src/` no debe aparecer nada. `cargo tree` muestra que `reqwest` solo llega a través de `tauri`.
-3. **Prueba la pausa.** En Linux, abre la app y ejecuta un proceso con el nombre de un cliente:
-
-   ```sh
-   cp /bin/sleep /tmp/pokerstars && /tmp/pokerstars 120
-   ```
-
-   En unos segundos aparece el aviso para cerrar el cliente. Cuando el proceso termina, la app vuelve a dejarte estudiar.
+3. **Comprueba la privacidad.** Revisa los accesos al sistema en la aplicación y el conector, y verifica que no solicitan una lista de procesos.
 4. **Mira el tráfico.** Con la app abierta, importa y estudia una sesión mientras observas las conexiones (`ss -tp` en Linux, el Monitor de recursos en Windows o un firewall de aplicaciones). No debe haber conexiones hasta que envíes un pedido.
 5. **Compila tú mismo** si no quieres usar los binarios oficiales. Instrucciones en [AGENTS.md](AGENTS.md). Las descargas oficiales publican sus sumas SHA-256 para verificar que no cambiaron.
 
@@ -69,7 +56,7 @@ El conector MCP oficial corre en tu equipo, lee la biblioteca del perfil activo 
 
 Clona el repositorio y pega esto en Claude Code, Codex u otro agente:
 
-> Audita este repositorio de aiSuited. Quiero saber: 1) si el programa abre conexiones de red además del formulario voluntario de `ui/pedido.js`; 2) si lee archivos fuera de los que el usuario elige; 3) si puede usarse mientras un cliente de poker está abierto (revisa `escritorio/src/sesion_estudio.rs` y todos los lugares que llaman a `ensure_study_session` o `study_available`); 4) si calcula algo sobre otros jugadores además del propio; 5) si los scripts de la carpeta de personalización pueden saltarse alguna de estas reglas. Sigue una mano sintética de `qa/fixtures/` desde la importación hasta el reporte. Cita archivo y línea de cada hallazgo y no modifiques nada.
+> Audita este repositorio de aiSuited. Quiero saber: 1) si el programa abre conexiones de red además del formulario voluntario de `ui/pedido.js`; 2) si lee archivos fuera de los que el usuario elige; 3) si algún componente enumera procesos o inspecciona las líneas de comandos de otros programas; 4) si calcula algo sobre otros jugadores además del propio; 5) si los scripts de la carpeta de personalización pueden saltarse alguna de estas reglas. Sigue una mano sintética de `qa/fixtures/` desde la importación hasta el reporte. Cita archivo y línea de cada hallazgo y no modifiques nada.
 
 ## Informar de un problema de seguridad
 

@@ -48,7 +48,7 @@ For Lite, use `aisuited-lite` in place of `aisuited`. On Windows its executable 
 | `listar_reglas`, `probar_regla`, `guardar_regla`, `quitar_regla` | List, test, save or remove filters and custom stats |
 | `listar_marcas`, `marcar_decision`, `anotar_decision` | Flagged decisions, tags, notes and review status |
 
-The connector communicates over standard input and output and reads the active profile locally. Your agent provider handles any data the agent reads. The connector can save filters, custom stats, flags and notes. Use `--solo-lectura` for read-only access. Return to the app window to see changes. While a poker client is open, the app and connector pause access to study data. [Fair play](https://aisuited.net/en/fair-play)
+The connector communicates over standard input and output and reads the active profile locally. Your agent provider handles any data the agent reads. The connector can save filters, custom stats, flags and notes. Use `--solo-lectura` for read-only access. Return to the app window to see changes. In version 0.3.2, the app and connector work with imported hand histories without checking which programs are running. [Changelog](CHANGELOG.md). [Fair play](https://aisuited.net/en/fair-play)
 
 ## Build and test
 

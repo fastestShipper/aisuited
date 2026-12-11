@@ -44,7 +44,6 @@ async fn library_at<T: Send + 'static>(
         let state = app.state::<Mutex<practica::Perfiles>>();
         let mut library = state.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
         if practica::generation(&app) != generation { return Err("La biblioteca seleccionada ha cambiado.".into()); }
-        Library::ensure_study_session().map_err(|e| e.to_string())?;
         operation(library.current()).map_err(|error| error.to_string())
     })
     .await
@@ -208,7 +207,7 @@ fn main() {
             get_hand,
             save_mark,
             resume_mark,
-            practica::start_practice, practica::end_practice, practica::practice_active, practica::study_available,
+            practica::start_practice, practica::end_practice, practica::practice_active,
             estudio::review_marks, estudio::update_review, estudio::decision,
             perfiles::player_profiles, perfiles::select_player_profile,
             estudio::study_report,

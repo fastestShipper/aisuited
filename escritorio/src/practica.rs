@@ -67,7 +67,6 @@ async fn select(app: AppHandle, active: bool) -> Result<bool, String> {
             return Ok(active);
         }
         if active {
-            Library::ensure_study_session().map_err(|e| e.to_string())?;
             profiles.enter().map_err(|e| e.to_string())?;
         } else {
             profiles.practice.take();
@@ -89,12 +88,6 @@ pub async fn end_practice(app: AppHandle) -> Result<bool, String> {
 #[tauri::command]
 pub fn practice_active(app: AppHandle) -> bool {
     generation(&app) % 2 == 1
-}
-#[tauri::command]
-pub async fn study_available() -> Result<bool, String> {
-    tauri::async_runtime::spawn_blocking(|| Library::ensure_study_session().is_ok())
-        .await
-        .map_err(|_| "No se pudo comprobar la disponibilidad para estudiar.".to_owned())
 }
 
 #[cfg(test)]

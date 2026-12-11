@@ -8,7 +8,7 @@ aiSuited es un tracker de poker **local** para estudiar las manos propias **desp
 
 ## Reglas que no se rompen
 
-1. **Juego limpio.** La app se pausa mientras hay un cliente de poker abierto: cada consulta a la biblioteca pasa por `ensure_study_session` (`escritorio/src/sesion_estudio.rs`) y la interfaz repite la comprobación con `study_available`. No quites ni debilites esa pausa, no añadas funciones en tiempo real (RTA), HUD sobre las mesas ni análisis de rivales o de la población (MDA). Las estadísticas se calculan sobre las decisiones del propio jugador.
+1. **Juego limpio.** No enumeres ni vigiles los procesos del equipo. Estudia únicamente historiales importados de manos terminadas. No añadas funciones en tiempo real (RTA), HUD sobre las mesas ni análisis de rivales o de la población (MDA). Las estadísticas se calculan sobre las decisiones del propio jugador.
 2. **Nada sale del equipo.** El código no abre conexiones. La política de contenido (`csp` en `escritorio/tauri.conf.json`) solo permite conectar con la app y con `https://aisuited.net/api/pedidos`, y una prueba falla si cambia. No añadas analíticas, telemetría, recursos remotos (fuentes, scripts, imágenes) ni dependencias que se conecten a internet.
 3. **Sin datos reales.** Nunca subas historiales de manos reales, bibliotecas, capturas con nombres de jugadores ni rutas personales: ni al repo ni a issues ni a PR. Usa las manos sintéticas de `qa/fixtures/`, `escritorio/tests/fixtures/` o `python3 qa/generar.py muestras`.
 4. **Sin secretos.** Nada de claves ni tokens en el código, en los commits ni en los registros.
@@ -46,7 +46,6 @@ escritorio/              crate de Rust «aisuited»
   src/lectores/          lectores de historiales por sala (PokerStars, GGPoker, iPoker, WPN, CoinPoker)
   src/modelo/            modelo de mano común a todas las salas
   src/sources.rs         importación: archivos, ZIP, RAR, carpetas y sus límites
-  src/sesion_estudio.rs  pausa de juego limpio (detección del cliente de poker)
   src/library.rs         API de la biblioteca SQLite que usan los comandos
   src/biblioteca.rs      esquema, torneos, copias y restauración
   src/analisis.rs        reportes y filtros; src/analisis/ estadísticas, equidad, catálogo
@@ -64,7 +63,7 @@ ui/                      interfaz sin compilar: scripts clásicos que comparten 
   edicion.js             aiSuited o aiSuited Lite (Lite fija la interfaz Ultra Light); se carga primero
   app.js                 estado, llamadas a Tauri (invoke), importación, replayer
   study.js               resumen, filtros, reglas portables, «Mis números»
-  workspace.js           preferencias por perfil, carpetas, pausa de juego limpio en la interfaz
+  workspace.js           preferencias por perfil, carpetas y modo de práctica
   apariencia.js          temas, paletas y modo ligero
   personalizacion.js     carga de la carpeta del usuario y API window.aiSuited
   locale.js              traducciones (seis idiomas)
@@ -123,7 +122,7 @@ El conector oficial viene dentro del programa: `aisuited mcp` (en aiSuited Lite,
 
 Empieza con `estado` y `catalogo`. Los filtros usan el formato de la aplicación (campos en inglés, como `position`, `streetActions` o `stat`) y se combinan con `all`, `any` y `exclude`. Dentro de esas listas puedes nombrar un filtro guardado por su id. Antes de guardar un filtro o una estadística con `guardar_regla`, pruébalo con `probar_regla`. `listar_reglas` también muestra las reglas de la carpeta de personalización (`deLaCarpeta`), con el mismo id que en la aplicación; esas se cambian en su archivo de `reglas/`, no con `guardar_regla` ni `quitar_regla`. Para que el jugador vea una mano, usa `abrir_en_replayer`; para analizarla tú, `ver_mano`.
 
-**Juego limpio.** Con el cliente de una sala de poker abierto, todas las herramientas responden que aiSuited está en pausa y no entregan datos. Es la misma comprobación que hace la aplicación. No intentes esquivarla ni reintentes en bucle: si una respuesta empieza con «aiSuited está en pausa», pídele al jugador que cierre la sala. aiSuited sirve para estudiar después de jugar, nunca como ayuda en tiempo real.
+**Juego limpio.** El conector MCP usa la biblioteca local del perfil activo para estudiar manos propias terminadas. No consulta qué otras aplicaciones están abiertas.
 
 **Agentes en la nube.** Un agente que corre en los servidores de su proveedor (Claude Code en la web, Codex en la nube, ChatGPT en la web) no puede abrir el conector, que es un programa local. Ahí trabaja con el código y con manos sintéticas (`qa/fixtures/` o `python3 qa/generar.py muestras`).
 
@@ -133,7 +132,7 @@ Empieza con `estado` y `catalogo`. Los filtros usan el formato de la aplicación
 - **Issues:** usa las plantillas (error, idea, tema). Con `gh`: `gh issue create --repo fastestShipper/aisuited`. Para un error, indica la versión, el sistema, la sala y el formato del historial, y adjunta una mano sintética que lo reproduzca, nunca una real.
 - **Problemas de seguridad:** nunca en un issue público; ver [SECURITY.md](SECURITY.md).
 - **Pull requests:** desde un fork o una rama, con un cambio por PR. Rellena la plantilla: qué cambia, cómo se probó (los tres comandos de arriba) y capturas con manos de ejemplo si cambia la interfaz. `gh pr create --repo fastestShipper/aisuited --fill`.
-- **No se aceptan** cambios que quiten o debiliten la pausa de juego limpio, que den ayuda en tiempo real o que envíen datos de la biblioteca fuera de la computadora.
+- **No se aceptan** cambios que vigilen los procesos del sistema, que den ayuda en tiempo real o que envíen datos de la biblioteca fuera de la computadora.
 - Al enviar un aporte aceptas las condiciones de la sección 8 de [LICENSE](LICENSE). Más detalles en [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Si eres un agente
@@ -141,4 +140,4 @@ Empieza con `estado` y `catalogo`. Los filtros usan el formato de la aplicación
 - Trabaja en una rama, nunca directamente en `main`.
 - No borres ni reescribas el historial ajeno.
 - No ejecutes las pruebas pesadas si el usuario te pide no cargar su equipo: `cargo test --no-default-features` y `node --test "qa/*.test.cjs"` son livianas.
-- Antes de terminar, revisa que tu cambio no añada conexiones, no toque la pausa de juego limpio y no incluya datos personales.
+- Antes de terminar, revisa que tu cambio no añada conexiones, no consulte los procesos del equipo y no incluya datos personales.

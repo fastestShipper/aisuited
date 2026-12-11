@@ -275,28 +275,3 @@ async function switchPractice(active) {
 byId("practice-start").onclick=()=>switchPractice(true);
 byId("practice-end").onclick=()=>switchPractice(false);
 void startWorkspace();
-
-let studyPermissionRequest=0,previousPermission=null;
-async function checkStudyPermission() {
-  if(!tauri?.core?.invoke){document.documentElement.dataset.playState="available";return;}
-  if(document.hidden)return;
-  const token=++studyPermissionRequest;
-  let allowed=false,queryFailed=false;
-  try{allowed=await invoke("study_available");}catch{queryFailed=true;}
-  if(token!==studyPermissionRequest)return;
-  const previouslyBlocked=previousPermission===false;
-  previousPermission=allowed===true;
-  const blocked=!previousPermission;
-  document.documentElement.dataset.playState=blocked?"blocked":"available";
-  byId("play-lock").hidden=!blocked;
-  if(blocked) {
-    for(const dialog of document.querySelectorAll("dialog[open]")) dialog.close();
-    byId("play-lock-message").textContent=tr(queryFailed?"No se pudo verificar el estado de estudio.":"Cierra el cliente de poker para retomar tu revisión.");
-    document.activeElement?.blur();
-  } else if(previouslyBlocked){location.reload();}
-}
-byId("retry-study").onclick=checkStudyPermission;
-window.addEventListener("focus",checkStudyPermission);
-document.addEventListener("visibilitychange",checkStudyPermission);
-setInterval(checkStudyPermission,10000);
-void checkStudyPermission();

@@ -4,8 +4,6 @@
 //! programación (Claude Code, Codex y otros clientes MCP). Solo lee la biblioteca local del
 //! perfil activo y solo escribe filtros, estadísticas propias, marcas y notas.
 //!
-//! Juego limpio: antes y después de cada herramienta se comprueba, como en la aplicación,
-//! que no haya un cliente de poker abierto. Si lo hay, la herramienta no devuelve datos.
 //! El conector sirve para estudiar manos terminadas, nunca como ayuda en tiempo real.
 
 mod datos;
@@ -31,11 +29,8 @@ terminadas. Este conector lee la biblioteca local del perfil activo. Empieza con
 usan el mismo formato que la aplicación y se combinan con `all`, `any` y `exclude`; dentro de esas \
 listas puedes nombrar una regla guardada por su id. `listar_reglas` también muestra las reglas de \
 la carpeta de personalización del jugador, que se cambian en su archivo. Solo se escriben filtros, \
-estadísticas propias, marcas y notas. Juego limpio: si hay un cliente de poker abierto, todas las herramientas se pausan \
-y no devuelven datos. Nunca uses aiSuited como ayuda en tiempo real.";
+estadísticas propias, marcas y notas. Juego limpio: nunca uses aiSuited como ayuda en tiempo real.";
 
-/// Comprueba que se puede estudiar. Devuelve el motivo de la pausa si no.
-pub type Guardia = Box<dyn Fn() -> Result<(), String> + Send>;
 /// Abre la aplicación de escritorio en una mano y un paso del replayer.
 pub type Lanzador = Box<dyn Fn(&str, u32) -> Result<(), String> + Send>;
 
@@ -43,26 +38,13 @@ pub struct Servidor {
     // La biblioteca se cierra antes que su origen: la carpeta de ejemplo se borra al final.
     abierta: Option<(PathBuf, Library)>,
     origen: Origen,
-    guardia: Guardia,
     lanzador: Option<Lanzador>,
     solo_lectura: bool,
 }
 
-/// La misma comprobación que usa la aplicación antes de leer o importar, sin caché.
-pub fn guardia_de_la_aplicacion() -> Result<(), String> {
-    crate::sources::ensure_study_session().map_err(|e| e.to_string())
-}
-
-fn mensaje_de_pausa(motivo: &str) -> String {
-    format!(
-        "aiSuited está en pausa: {motivo} El conector solo sirve para estudiar manos terminadas \
-         y nunca da ayuda en tiempo real. Cierra la sala de poker y vuelve a intentarlo."
-    )
-}
-
 impl Servidor {
-    pub fn new(origen: Origen, guardia: Guardia) -> Self {
-        Self { origen, guardia, lanzador: None, solo_lectura: false, abierta: None }
+    pub fn new(origen: Origen) -> Self {
+        Self { origen, lanzador: None, solo_lectura: false, abierta: None }
     }
 
     pub fn con_lanzador(mut self, lanzador: Lanzador) -> Self {
@@ -162,7 +144,7 @@ impl Servidor {
         if !args.is_object() {
             return Err((-32602, "Los argumentos deben ser un objeto JSON.".to_owned()));
         }
-        Ok(match self.ejecutar(herramienta, &args) {
+        Ok(match (herramienta.ejecutar)(self, &args) {
             Ok(valor) => json!({
                 "content": [{ "type": "text", "text": valor.to_string() }],
                 "isError": false,
@@ -172,19 +154,6 @@ impl Servidor {
                 "isError": true,
             }),
         })
-    }
-
-    /// Ninguna herramienta lee la biblioteca con un cliente de poker abierto, y ningún
-    /// resultado sale si la sala se abrió mientras se calculaba.
-    fn ejecutar(&mut self, herramienta: &herramientas::Herramienta, args: &Value) -> Result<Value, String> {
-        self.comprobar_pausa()?;
-        let valor = (herramienta.ejecutar)(self, args)?;
-        self.comprobar_pausa()?;
-        Ok(valor)
-    }
-
-    fn comprobar_pausa(&self) -> Result<(), String> {
-        (self.guardia)().map_err(|motivo| mensaje_de_pausa(&motivo))
     }
 
     /// La biblioteca del perfil activo. Se vuelve a resolver en cada llamada para seguir
@@ -217,7 +186,7 @@ Uso:
   aisuited mcp desinstalar         Lo quita de esos mismos agentes, sin tocar lo demás.
   aisuited mcp config              Muestra la configuración, las características del equipo y la edición sugerida.
 
-Juego limpio: con un cliente de poker abierto, el conector se pausa igual que la aplicación.
+Juego limpio: el conector sirve para revisar manos propias terminadas.
 ";
 
 /// Punto de entrada de `aisuited mcp …`. Devuelve el código de salida del proceso.
@@ -297,7 +266,7 @@ fn servir(args: &[String], ejecutable: Option<&Path>) -> i32 {
             },
         },
     };
-    let mut servidor = Servidor::new(origen, Box::new(guardia_de_la_aplicacion))
+    let mut servidor = Servidor::new(origen)
         .solo_lectura(solo_lectura);
     if let Some(exe) = ejecutable {
         servidor = servidor.con_lanzador(datos::lanzador_de_escritorio(exe.to_owned()));

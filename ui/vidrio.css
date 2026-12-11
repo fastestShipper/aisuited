@@ -93,14 +93,14 @@ html[data-tono="claro"] {
 
 /* 2 · El material -------------------------------------------------------- */
 .sidebar, .topbar,                               /* barras que flotan */
-.panel, .kpi, .replayer, #play-lock,             /* contenedores */
+.panel, .kpi, .replayer,             /* contenedores */
 .dialog, #lecturas,                              /* hojas */
 .notice, .aviso, .practice-bar {                 /* avisos */
   background: var(--vd-capa), var(--vd-fondo, var(--vd-tinte));
   -webkit-backdrop-filter: var(--vd-filtro);
   backdrop-filter: var(--vd-filtro);
 }
-.panel, .kpi, .replayer, #play-lock { --vd-fondo: var(--vd-tinte-panel); }
+.panel, .kpi, .replayer { --vd-fondo: var(--vd-tinte-panel); }
 .dialog, #lecturas { --vd-fondo: var(--vd-tinte-denso); --vd-filtro: var(--vd-filtro-hoja); }
 .notice, .aviso, .practice-bar { --vd-fondo: var(--vd-tinte-medio); }
 /* Un aviso dentro de un cristal no vuelve a desenfocar: sería el doble de trabajo. */

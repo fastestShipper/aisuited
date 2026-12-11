@@ -50,7 +50,7 @@ Las pruebas sin interfaz de la misma capa están en `escritorio/tests/personaliz
 
 ## Conector MCP
 
-Las pruebas de `escritorio/src/mcp/` y `escritorio/tests/mcp_*.rs` cubren cada herramienta con manos sintéticas. También cubren la pausa con un proceso real llamado `pokerstars` y el binario hablando por stdio. Dos pruebas más usan la aplicación instalada:
+Las pruebas de `escritorio/src/mcp/` y `escritorio/tests/mcp_*.rs` cubren cada herramienta con manos sintéticas. También cubren la revisión de historiales con otro programa abierto y el binario hablando por stdio. Dos pruebas más usan la aplicación instalada:
 
 - **Linux:** `qa/mcp-escritorio-linux.py` abre la ventana real con `--mano` y comprueba la mano y el paso del replayer. También comprueba que una estadística guardada por el conector con la ventana abierta aparece al volver a ella, y que `abrir_en_replayer` abre una ventana nueva. Usa la misma sesión gráfica desechable que `e2e.py` y una biblioteca sintética, como la de `biblioteca_personal_sintetica`:
 

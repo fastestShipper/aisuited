@@ -586,7 +586,7 @@ fn estado(s: &mut Servidor, _: &Value) -> Result<Value, String> {
         "soloLectura": s.solo_lectura,
         "perfil": activo,
         "perfiles": perfiles,
-        "juegoLimpio": "Con un cliente de poker abierto, el conector se pausa y no devuelve datos.",
+        "juegoLimpio": "El conector trabaja con manos propias terminadas de la biblioteca local.",
     });
     let ruta = match s.origen.biblioteca_activa() {
         Ok(ruta) => ruta,

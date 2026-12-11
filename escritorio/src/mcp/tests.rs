@@ -1,7 +1,6 @@
 //! Cada herramienta contra una biblioteca de ejemplo: las cuatro manos sintéticas de la ayuda
 //! y un torneo sintético. Nunca historiales de alumnos.
 
-use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex};
 
 use serde_json::{Value, json};
@@ -10,7 +9,6 @@ use super::*;
 
 const CASH: &str = include_str!("../../../qa/fixtures/sesion-sintetica.txt");
 const TORNEO: &str = include_str!("../../tests/fixtures/pko-personal.txt");
-const CERRADO: &str = "Cierra el cliente de poker para estudiar tus manos terminadas.";
 
 const TODAS: &[&str] = &[
     "estado", "catalogo", "buscar_manos", "leer_numeros", "curva_resultados", "ver_mano",
@@ -32,7 +30,7 @@ fn biblioteca_de_ejemplo() -> tempfile::TempDir {
 }
 
 fn servidor(dir: &tempfile::TempDir) -> Servidor {
-    Servidor::new(Origen::carpeta(dir.path().to_owned()), Box::new(|| Ok(())))
+    Servidor::new(Origen::carpeta(dir.path().to_owned()))
 }
 
 fn rpc(s: &mut Servidor, metodo: &str, params: Value) -> Value {
@@ -336,7 +334,7 @@ fn abre_el_replayer_solo_con_la_biblioteca_de_la_aplicacion() {
 
     let abiertas = Arc::new(Mutex::new(Vec::new()));
     let registro = abiertas.clone();
-    let mut s = Servidor::new(Origen::Aplicacion(dir.path().to_owned()), Box::new(|| Ok(())))
+    let mut s = Servidor::new(Origen::Aplicacion(dir.path().to_owned()))
         .con_lanzador(Box::new(move |id, paso| {
             registro.lock().unwrap().push((id.to_owned(), paso));
             Ok(())
@@ -347,40 +345,6 @@ fn abre_el_replayer_solo_con_la_biblioteca_de_la_aplicacion() {
     assert!(falla(&mut s, "abrir_en_replayer", json!({"id": id, "paso": 500})).contains("pasos"));
     assert!(falla(&mut s, "abrir_en_replayer", json!({"id": "h0-0"})).contains("no está"));
     assert_eq!(abiertas.lock().unwrap().len(), 1);
-}
-
-#[test]
-fn juego_limpio_con_un_cliente_de_poker_abierto_ninguna_herramienta_devuelve_datos() {
-    let dir = biblioteca_de_ejemplo();
-    let antes = Library::open_profile(dir.path()).unwrap().get_preferences().unwrap();
-    let mut s = Servidor::new(Origen::carpeta(dir.path().to_owned()), Box::new(|| Err(CERRADO.to_owned())));
-    let args = json!({"id": "h1-a2fb4b0401", "paso": 0, "regla": {"schema": "aiSuited.study-rule/v1",
-        "kind": "filter", "name": "x", "filter": {}}});
-    for nombre in TODAS {
-        let mensaje = falla(&mut s, nombre, args.clone());
-        assert!(mensaje.starts_with("aiSuited está en pausa"), "{nombre}: {mensaje}");
-        assert!(mensaje.contains(CERRADO) && mensaje.contains("nunca da ayuda en tiempo real"));
-    }
-    // No se llegó a abrir la biblioteca ni a escribir.
-    assert!(s.abierta.is_none());
-    assert_eq!(Library::open_profile(dir.path()).unwrap().get_preferences().unwrap(), antes);
-    // La conexión MCP sigue viva: el agente puede reintentar cuando se cierre la sala.
-    assert_eq!(rpc(&mut s, "ping", json!({}))["result"], json!({}));
-}
-
-#[test]
-fn juego_limpio_si_la_sala_se_abre_durante_la_consulta_el_resultado_no_sale() {
-    let dir = biblioteca_de_ejemplo();
-    let llamadas = Arc::new(AtomicUsize::new(0));
-    let contador = llamadas.clone();
-    let mut s = Servidor::new(
-        Origen::carpeta(dir.path().to_owned()),
-        Box::new(move || if contador.fetch_add(1, Ordering::SeqCst) == 0 { Ok(()) } else { Err(CERRADO.to_owned()) }),
-    );
-    let mensaje = falla(&mut s, "buscar_manos", json!({}));
-    assert!(mensaje.starts_with("aiSuited está en pausa"));
-    assert!(!mensaje.contains("h1-"), "{mensaje}");
-    assert_eq!(llamadas.load(Ordering::SeqCst), 2);
 }
 
 #[test]
@@ -395,7 +359,7 @@ fn sigue_al_perfil_activo_y_explica_cuando_no_hay_biblioteca() {
              INSERT INTO last_profile VALUES(1,1);",
         )
         .unwrap();
-    let mut s = Servidor::new(Origen::carpeta(raiz.path().to_owned()), Box::new(|| Ok(())));
+    let mut s = Servidor::new(Origen::carpeta(raiz.path().to_owned()));
     let sin = ok(&mut s, "estado", json!({}));
     assert_eq!(sin["perfil"]["nombre"], "Alumno de prueba");
     assert!(sin["biblioteca"].is_null());
@@ -417,7 +381,7 @@ fn sigue_al_perfil_activo_y_explica_cuando_no_hay_biblioteca() {
 
 #[test]
 fn la_biblioteca_de_ejemplo_es_temporal() {
-    let mut s = Servidor::new(Origen::ejemplo(), Box::new(|| Ok(())));
+    let mut s = Servidor::new(Origen::ejemplo());
     let estado = ok(&mut s, "estado", json!({}));
     assert_eq!(estado["manos"], 5);
     assert_eq!(estado["modo"], "ejemplo");

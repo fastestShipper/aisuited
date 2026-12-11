@@ -14,10 +14,6 @@ use crate::lectores::walk::{
 use crate::lectores::{ParseOptions, ParseStats, decode_bytes, detect_format, parse_named};
 use crate::replay::FinishedHand;
 
-#[path = "sesion_estudio.rs"]
-mod sesion_estudio;
-pub(crate) use sesion_estudio::{cached_check, ensure_study_session};
-
 const MAX_INPUT: u64 = 128 << 20;
 const MAX_TEXT: u64 = 32 << 20;
 const ZIP_LIMITS: TopesZip = TopesZip {

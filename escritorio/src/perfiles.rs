@@ -144,7 +144,6 @@ pub async fn select_player_profile(
         if seen != crate::practica::generation(&app) {
             return Err("La biblioteca ya ha cambiado.".into());
         }
-        Library::ensure_study_session().map_err(|e| e.to_string())?;
         let state = app.state::<Mutex<Registry>>();
         let mut reg = state
             .lock()

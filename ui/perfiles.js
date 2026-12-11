@@ -14,7 +14,6 @@
     "El nombre de perfil debe tener entre 1 y 70 caracteres.",
     "Ya existe un perfil con ese nombre.",
     "Vuelve a tu biblioteca para realizar esta operación.",
-    "Cierra el cliente de poker para estudiar tus manos terminadas.",
   ];
   async function draw() {
     const labels = text[document.documentElement.lang] || text.es;
@@ -39,8 +38,6 @@
           sessionStorage.setItem("aiSuited.profileId",String(chosen));
           location.reload();
         } catch (error) {
-          // Los motivos que explica la biblioteca (nombre repetido, cliente de poker
-          // abierto…) se muestran; un error técnico conserva el aviso general.
           setStatus("tools-status",profileReasons.includes(error)?tr(error):labels[4]); controls.forEach(el=>{el.disabled=false;});
         }
       }

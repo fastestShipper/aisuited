@@ -51,8 +51,6 @@
         if (status.updated) window.dispatchEvent(new Event("library-changed"));
       }
     } catch {
-      // Con un cliente de poker abierto la app se pausa; al cerrarlo, la ventana se recarga y
-      // el recálculo sigue desde el último lote guardado.
       if (steps) {
         box.hidden = false;
         box.dataset.state = "warning";

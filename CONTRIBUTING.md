@@ -27,7 +27,7 @@ Nunca pegues historiales de manos reales ni capturas con nombres de jugadores. U
 
 ### Lo que no se acepta
 
-- Cambios que permitan usar la app con un cliente de poker abierto, que den información en tiempo real o que analicen a otros jugadores.
+- Cambios que monitoreen procesos del equipo, que den información en tiempo real o que analicen a otros jugadores.
 - Conexiones de red, analíticas o recursos remotos.
 - Historiales reales, datos personales, claves o tokens.
 - Código copiado de otro proyecto con una licencia incompatible.

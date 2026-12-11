@@ -184,7 +184,6 @@ impl Library {
         }
         if plan.files.is_empty() { return Ok(counts); }
         let mut issues = std::mem::take(&mut counts.issues);
-        crate::sources::ensure_study_session()?;
         self.auto_backup_if_due()?;
         let transaction = self.connection.transaction_with_behavior(TransactionBehavior::Immediate)?;
         let mut identity = transaction.query_row(
@@ -228,7 +227,6 @@ impl Library {
                 analisis::sesiones::rebuild(&transaction)?;
             }
         }
-        crate::sources::ensure_study_session()?;
         transaction.commit()?;
         counts.issues = issues;
         Ok(counts)

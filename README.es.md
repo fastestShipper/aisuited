@@ -15,7 +15,9 @@ aiSuited viene en dos versiones, y cada una se instala por separado: **aiSuited*
 
 Los comandos comprueban la suma SHA-256 antes de instalar y no piden permisos de administrador.
 
-## aiSuited 0.3.1
+## aiSuited 0.3.2
+
+Por decisión de Ewald, la aplicación y el conector MCP ya no consultan qué programas están abiertos. [Historial de cambios](CHANGELOG.md).
 
 Abre **Ayuda** para practicar con cuatro manos ficticias en una biblioteca temporal. Para estudiar tus sesiones, elige tu perfil y abre un historial terminado o su carpeta. La aplicación recuerda las carpetas autorizadas y omite duplicados al importarlas de nuevo.
 
@@ -28,7 +30,7 @@ La interfaz y los seis ejercicios de matemáticas incluyen seis idiomas: españo
 ## Código fuente disponible
 
 - **[Licencia Comunitaria de aiSuited](LICENSE)** ([resumen en una página](LICENCIA.md)): gratis para usar, estudiar, modificar y compartir, también para coaches y escuelas; sin reventa ni marca blanca.
-- **[Seguridad y juego limpio](SECURITY.md):** qué hace la app, qué no (no es RTA ni MDA, se pausa con el cliente de poker abierto, no manda datos fuera) y cómo auditarla tú mismo o con un agente. Detalles de datos y del formulario en [SEGURIDAD.md](SEGURIDAD.md).
+- **[Seguridad y juego limpio](SECURITY.md):** qué hace la app, qué no (no es RTA ni MDA, no monitorea procesos, no manda datos fuera) y cómo auditarla tú mismo o con un agente. Detalles de datos y del formulario en [SEGURIDAD.md](SEGURIDAD.md).
 - **[Guía para agentes de programación](AGENTS.md):** cómo compilar, probar y dónde está cada cosa. Claude Code, Codex y otros agentes la leen al empezar.
 - **[Personalización](PERSONALIZACION.md):** tus temas, filtros, estadísticas, estilos y scripts en una carpeta que las actualizaciones no pisan.
 - **[Cómo aportar](CONTRIBUTING.md)**, con o sin código.
@@ -67,7 +69,7 @@ Desde un AppImage, `instalar` y `config` apuntan al archivo `.AppImage`. Si lo m
 
 - **Solo local.** Habla con el agente por stdio (entrada y salida estándar), no abre conexiones de red y lee la biblioteca del perfil activo. Lo que el agente lea de tu biblioteca lo trata el proveedor de ese agente.
 - **Escritura acotada.** Solo guarda filtros, estadísticas propias, marcas y notas. Con `--solo-lectura` no escribe nada. Si aiSuited está abierto, lo nuevo aparece al volver a su ventana.
-- **Juego limpio.** Con el cliente de una sala abierto, el conector se pausa igual que la aplicación y no entrega datos. Sirve para estudiar manos terminadas, nunca como ayuda en tiempo real.
+- **Juego limpio.** El conector usa la biblioteca local. Sirve para estudiar manos terminadas, nunca como ayuda en tiempo real.
 
 Las instrucciones para agentes que quieran cambiar o mejorar aiSuited están en [AGENTS.md](AGENTS.md).
 

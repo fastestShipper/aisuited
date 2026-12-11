@@ -48,7 +48,7 @@ Na edição Lite, substitua `aisuited` por `aisuited-lite`. No Windows, o execut
 | `listar_reglas`, `probar_regla`, `guardar_regla`, `quitar_regla` | Listar, testar, salvar ou remover filtros e estatísticas próprias |
 | `listar_marcas`, `marcar_decision`, `anotar_decision` | Consultar decisões marcadas, etiquetas, notas e estados de revisão |
 
-O conector se comunica pela entrada e saída padrão e lê a biblioteca local do perfil ativo. Os dados lidos pelo agente são tratados pelo provedor desse agente. O conector pode salvar filtros, estatísticas próprias, marcações e notas. Use `--solo-lectura` para acesso somente de leitura. Ao voltar à janela do aplicativo, você verá as alterações. Quando um cliente de pôquer está aberto, tanto o aplicativo quanto o conector pausam o acesso aos dados de estudo. [Jogo limpo](https://aisuited.net/pt/jogo-limpo)
+O conector se comunica pela entrada e saída padrão e lê a biblioteca local do perfil ativo. Os dados lidos pelo agente são tratados pelo provedor desse agente. O conector pode salvar filtros, estatísticas próprias, marcações e notas. Use `--solo-lectura` para acesso somente de leitura. Ao voltar à janela do aplicativo, você verá as alterações. Na versão 0.3.2, o aplicativo e o conector usam os históricos importados sem consultar quais programas estão em execução. [Histórico de alterações](CHANGELOG.md). [Jogo limpo](https://aisuited.net/pt/jogo-limpo)
 
 ## Compile e teste
 

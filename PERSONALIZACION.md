@@ -126,7 +126,7 @@ aiSuited.alListo(api => {
 
 - Tienen los mismos permisos que la interfaz: pueden leer tu biblioteca. Instala solo scripts que entiendas o que vengan de alguien de confianza.
 - **No pueden conectarse a internet ni cargar nada de fuera**: la política de contenido de la app solo permite cargar estilos y scripts desde tu carpeta, y las conexiones solo van a la propia app.
-- **No pueden saltarse la pausa de juego limpio**: la comprobación del cliente de poker la hace el programa antes de cada consulta, no la interfaz.
+- Las personalizaciones trabajan con el historial importado y las funciones de la interfaz.
 - Si un script falla, el error aparece en **Ayuda → Personalización** y el resto de la app sigue funcionando.
 - Lo que no está en la tabla de arriba es interno y puede cambiar en cualquier actualización.
 

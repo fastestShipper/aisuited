@@ -1,4 +1,4 @@
-/* Diálogos de estudio, práctica, pausa pospartida y paletas personales. */
+/* Diálogos de estudio, práctica y paletas personales. */
 .actions,.study-head{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
 .study-head{justify-content:space-between;gap:.5rem 1rem}
 .study-head form{display:flex;margin:0}
@@ -24,13 +24,6 @@
 .study-error{color:var(--loss)}
 #curve-dialog canvas{border:1px solid var(--mv-borde);border-radius:var(--radius-s);background:var(--pozo);touch-action:none}
 #curve-dialog > button:last-child{justify-self:start}
-
-/* Con el cliente de poker abierto solo se ve el aviso de pausa: una hoja de cristal
-   sobre el fondo (el material llega de vidrio.css). */
-html:is([data-play-state="blocked"],[data-play-state="checking"]) :is(.shell,.skip-link,dialog){display:none!important}
-#play-lock{width:min(36rem,calc(100% - 2rem));margin:clamp(1rem,8vh,5rem) auto;padding:1.6rem 1.75rem;border:1px solid var(--mv-borde);border-radius:24px;box-shadow:var(--mv-sombra),var(--vd-filo)}
-#play-lock p{margin:.6rem 0 1rem;color:var(--text-2)}
-[data-theme="inkpaper"] #play-lock{border-width:3px;border-radius:4px}
 
 /* La práctica no importa, exporta ni administra la biblioteca personal. */
 [data-practice="true"] :is(#drop-zone,#btn-import,#btn-csv,#btn-library-tools){display:none!important}

@@ -702,7 +702,7 @@ async function start() {
     clearTourTarget();
     if (tourMoved) showView("resumen");
     tourMoved = false;
-    if(document.documentElement.dataset.playState!=="blocked")store(preference.tour, "1");
+    store(preference.tour, "1");
   });
   if (!stored(preference.tour)) startTour();
 
