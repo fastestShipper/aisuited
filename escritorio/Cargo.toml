@@ -32,7 +32,7 @@ serde_json = { version = "1", features = ["float_roundtrip", "raw_value"] }
 indexmap = { version = "2", features = ["serde"] }
 toml_edit = "0.25"
 tauri = { version = "2", optional = true }
-zip = { version = "2", default-features = false, features = ["deflate"] }
+zip = { version = "9", default-features = false, features = ["deflate"] }
 
 [target.'cfg(windows)'.dependencies]
 windows-sys = { version = "0.61.2", features = ["Win32_Foundation", "Win32_System_Console", "Win32_System_SystemInformation"] }
