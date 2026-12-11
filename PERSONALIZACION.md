@@ -125,7 +125,7 @@ aiSuited.alListo(api => {
 **Lo que debes saber de los scripts:**
 
 - Tienen los mismos permisos que la interfaz: pueden leer tu biblioteca. Instala solo scripts que entiendas o que vengan de alguien de confianza.
-- **No pueden conectarse a internet ni cargar nada de fuera**: la política de contenido de la app solo permite cargar estilos y scripts desde tu carpeta, y las conexiones solo van a la propia app.
+- Pueden llamar a los comandos de la ventana, cambiar datos y usar el destino de pedidos. La política de contenido limita las conexiones habituales de la ventana. Instalar un script no garantiza que tus datos permanezcan en el equipo.
 - Las personalizaciones trabajan con el historial importado y las funciones de la interfaz.
 - Si un script falla, el error aparece en **Ayuda → Personalización** y el resto de la app sigue funcionando.
 - Lo que no está en la tabla de arriba es interno y puede cambiar en cualquier actualización.

@@ -49,7 +49,7 @@ scripts/  Extensiones de interfaz en JavaScript que usan window.aiSuited.
 Los nombres de archivo usan letras sin tildes, números, punto, guion y guion bajo.
 Cada archivo pesa como máximo 256 KB y se leen hasta 64 por carpeta, en orden alfabético.
 
-Los scripts tienen los mismos permisos que la interfaz y no pueden conectarse a internet.
+Instala solo scripts de confianza. Pueden leer tus manos, cambiar datos y usar el destino de pedidos.
 Para arrancar sin personalización, abre aiSuited con AISUITED_SIN_PERSONALIZACION=1.
 Guía completa: PERSONALIZACION.md en el repositorio de aiSuited.
 ";

@@ -4,7 +4,7 @@ Uso: dbus-run-session -- xvfb-run -a python3 -B qa/personalizacion-linux.py EJEC
 
 Arranca aiSuited con una carpeta de personalización de prueba y comprueba que carga el
 tema, la regla, la hoja de estilo y los scripts por el protocolo aisuited-personal; que
-un script no puede conectarse fuera ni romper la app; que los archivos inválidos se
+el navegador bloquea el fetch al destino externo de prueba; que los archivos inválidos se
 explican, y que el modo seguro no carga nada. Usa un perfil temporal, sin manos reales.
 """
 
