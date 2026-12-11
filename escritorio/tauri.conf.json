@@ -1,0 +1,69 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "aiSuited",
+  "version": "0.3.0",
+  "identifier": "app.aisuited.solo.hito1",
+  "build": {
+    "frontendDist": "../ui"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "main",
+        "create": false,
+        "url": "index.html",
+        "dragDropEnabled": true,
+        "title": "aiSuited",
+        "width": 1280,
+        "height": 840,
+        "minWidth": 480,
+        "minHeight": 480
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self' aisuited-personal: http://aisuited-personal.localhost; style-src 'self' aisuited-personal: http://aisuited-personal.localhost; font-src 'self' data:; img-src 'self' data:; connect-src 'self' ipc: http://ipc.localhost https://aisuited.app/api/pedidos; object-src 'none'; base-uri 'none'",
+      "capabilities": [
+        {
+          "identifier": "study-window",
+          "windows": [
+            "main"
+          ],
+          "permissions": [
+            "core:event:allow-listen",
+            "core:event:allow-unlisten"
+          ]
+        }
+      ]
+    }
+  },
+  "bundle": {
+    "active": true,
+    "icon": [
+      "icons/icon.png",
+      "icons/icon.ico"
+    ],
+    "category": "Education",
+    "shortDescription": "Tracker personal de poker para estudiar después de jugar.",
+    "resources": {
+      "../LICENSE": "licenses/aiSuited-LICENSE.txt",
+      "LICENSE-MOTOR": "licenses/motor.txt",
+      "../ui/fonts/OFL-plus-jakarta.txt": "licenses/Plus-Jakarta-OFL.txt",
+      "../ui/fonts/OFL-space-grotesk.txt": "licenses/Space-Grotesk-OFL.txt",
+      "../ui/fonts/OFL-geist.txt": "licenses/Geist-OFL.txt",
+      "licencias/rar-reader/LICENSE": "licenses/rar-reader-LICENSE.txt",
+      "licencias/rar-reader/NOTICE": "licenses/rar-reader-NOTICE.txt"
+    },
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser",
+        "languages": [
+          "Spanish",
+          "English",
+          "PortugueseBR"
+        ],
+        "displayLanguageSelector": false
+      }
+    }
+  }
+}

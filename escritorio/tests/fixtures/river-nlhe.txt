@@ -1,0 +1,28 @@
+PokerStars Hand #810001: Hold'em No Limit ($0.50/$1.00 USD) - 2026/12/07 08:00:00 ET
+Table 'Mesa Ficticia' 6-max Seat #1 is the button
+Seat 1: Jugador Demo ($20.00 in chips)
+Seat 2: Rival Demo ($20.00 in chips)
+Jugador Demo: posts small blind $0.50
+Rival Demo: posts big blind $1.00
+*** HOLE CARDS ***
+Dealt to Jugador Demo [As Kd]
+Jugador Demo: calls $0.50
+Rival Demo: checks
+*** FLOP *** [2c 3h 7d]
+Rival Demo: checks
+Jugador Demo: checks
+*** TURN *** [2c 3h 7d] [8s]
+Rival Demo: checks
+Jugador Demo: checks
+*** RIVER *** [2c 3h 7d 8s] [9c]
+Rival Demo: bets $1.25
+Jugador Demo: calls $1.25
+*** SHOW DOWN ***
+Rival Demo: shows [Qs Qd]
+Jugador Demo: mucks hand
+Rival Demo collected $4.50 from pot
+*** SUMMARY ***
+Total pot $4.50 | Rake $0.00
+Board [2c 3h 7d 8s 9c]
+Seat 1: Jugador Demo (button) (small blind) mucked [As Kd]
+Seat 2: Rival Demo (big blind) showed [Qs Qd] and won ($4.50) with a pair of Queens

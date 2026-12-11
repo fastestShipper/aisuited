@@ -1,0 +1,22 @@
+[
+  {
+    "id":"pokerstars","title":"PokerStars","text":"En el cliente de escritorio abre Settings → Playing History → Hand History. Activa Save My Hand History, anota la carpeta y guarda los cambios. Después de jugar, elige el TXT en inglés de esa carpeta. Para una sesión anterior que no se guardó, usa la ayuda de la sala para solicitar el historial. Un resumen de torneo por sí solo no contiene las acciones.",
+    "source":"https://www.pokerstars.com/help/articles/win-hh-not-saving-initial/48926/"
+  },
+  {
+    "id":"ggpoker","title":"GGPoker","text":"Abre PokerCraft desde el cliente y elige la modalidad y las fechas. Selecciona tus sesiones y descarga sus Hand Histories. Para revisar una mano necesitas el historial de acciones, además de cualquier resumen de torneo. La descarga la hace el jugador en PokerCraft. Consulta las condiciones de tu región para el estudio personal de archivos ya descargados.",
+    "source":"https://help.ggpoker.com/article/Can-I-share-my-results-or-data-online-1717473484875"
+  },
+  {
+    "id":"acr","title":"ACR / WPN","text":"En ACR abre el engranaje de configuración y elige Hand Histories. Configura las carpetas para historiales y resúmenes, confirma con OK y localiza el archivo de una sesión terminada. En otras marcas de WPN verifica los nombres del menú en la ayuda del operador.",
+    "source":"https://faq.acrpoker.eu/gameplay/tables-features/how-do-i-export-my-hand-histories/"
+  },
+  {
+    "id":"ipoker","title":"iPoker","text":"El menú depende del operador. Busca en los ajustes del cliente la opción Store Hand History Locally y consulta dónde guarda los archivos. Termina la sesión y busca el historial XML que contenga partidas, asientos y acciones. Si el operador solo ofrece un visor, pide a su soporte la exportación de tus propias manos.",
+    "source":"https://help.gtowizard.com/where-to-get-your-hand-histories/"
+  },
+  {
+    "id":"coinpoker","title":"CoinPoker","text":"En escritorio abre el menú junto a tu nombre y entra en PokerIntel. Consulta las opciones de historial y exportación de tu cliente. Si no ofrece exportar, solicita a soporte una copia de tus propias manos con acciones y cartas personales. Una captura de la mesa o de la gráfica no contiene un historial importable.",
+    "source":"https://coinpoker.com/help/pokerintel/"
+  }
+]

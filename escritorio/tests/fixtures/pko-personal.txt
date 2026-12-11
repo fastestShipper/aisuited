@@ -1,0 +1,30 @@
+PokerStars Hand #260000000102: Tournament #8001, $5+$5+$1 USD Hold'em No Limit - Level II (15/30) - 2026/11/04 22:30:00 CET [2026/11/04 16:30:00 ET]
+Table '8001 1' 9-max Seat #1 is the button
+Seat 1: Hero (1500 in chips, $5 bounty)
+Seat 2: Cometa_9 (300 in chips, $5 bounty)
+Seat 3: Grillo (1500 in chips, $5 bounty)
+Cometa_9: posts small blind 15
+Grillo: posts big blind 30
+*** HOLE CARDS ***
+Dealt to Hero [Ac Ad]
+Hero: raises 60 to 90
+Cometa_9: raises 210 to 300 and is all-in
+Grillo: folds
+Hero: calls 210
+*** FLOP *** [9c 4h 2s]
+*** TURN *** [9c 4h 2s] [Td]
+*** RIVER *** [9c 4h 2s Td] [5c]
+*** SHOW DOWN ***
+Hero: shows [Ac Ad] (a pair of Aces)
+Cometa_9: shows [Kh Qh] (high card King)
+Hero collected 630 from pot
+Hero wins the $5 bounty for eliminating Cometa_9
+Cometa_9 finished the tournament in 9th place
+*** SUMMARY ***
+Total pot 630 | Rake 0
+Board [9c 4h 2s Td 5c]
+Seat 1: Hero (button) showed [Ac Ad] and won (630) with a pair of Aces
+Seat 2: Cometa_9 (small blind) showed [Kh Qh] and lost with high card King
+Seat 3: Grillo (big blind) folded before Flop
+
+

@@ -1,0 +1,32 @@
+[
+  {
+    "id": "pokerstars",
+    "title": "PokerStars",
+    "text": "In the desktop client, open Settings → Playing History → Hand History. Turn on Save My Hand History, note the folder and save your changes. After playing, choose the English TXT from that folder. For an earlier session that wasn’t saved, use the room’s help to request your hand history. A tournament summary on its own doesn’t contain the actions.",
+    "source": "https://www.pokerstars.com/help/articles/win-hh-not-saving-initial/48926/"
+  },
+  {
+    "id": "ggpoker",
+    "title": "GGPoker",
+    "text": "Open PokerCraft from the client and pick the game and the dates. Select your sessions and download their Hand Histories. To review a hand you need the action history, not just a tournament summary. The player downloads it in PokerCraft. Check the terms in your region for personal study of files you’ve already downloaded.",
+    "source": "https://help.ggpoker.com/article/Can-I-share-my-results-or-data-online-1717473484875"
+  },
+  {
+    "id": "acr",
+    "title": "ACR / WPN",
+    "text": "In ACR, open the settings gear and choose Hand Histories. Set the folders for hand histories and summaries, confirm with OK and find the file for a finished session. On other WPN skins, check the menu names in the operator’s help.",
+    "source": "https://faq.acrpoker.eu/gameplay/tables-features/how-do-i-export-my-hand-histories/"
+  },
+  {
+    "id": "ipoker",
+    "title": "iPoker",
+    "text": "The menu depends on the operator. Look in the client settings for the Store Hand History Locally option and check where it saves the files. Finish the session and look for the XML hand history that contains games, seats and actions. If the operator only offers a viewer, ask their support to export your own hands.",
+    "source": "https://help.gtowizard.com/where-to-get-your-hand-histories/"
+  },
+  {
+    "id": "coinpoker",
+    "title": "CoinPoker",
+    "text": "On desktop, open the menu next to your name and go to PokerIntel. Check the hand history and export options in your client. If it doesn’t offer an export, ask support for a copy of your own hands with the actions and your hole cards. A screenshot of the table or of the graph doesn’t contain an importable hand history.",
+    "source": "https://coinpoker.com/help/pokerintel/"
+  }
+]

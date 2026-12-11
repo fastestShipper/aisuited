@@ -1,0 +1,889 @@
+{
+  "lista": [
+    {
+      "bb": 2000.0,
+      "bbAssumed": false,
+      "currency": "chips",
+      "format": "tournament",
+      "game": "NLHE",
+      "hero": "Hero",
+      "heroCards": [
+        "Ks",
+        "Kd"
+      ],
+      "id": "h1-3d006abc01",
+      "result": 49750.0
+    },
+    {
+      "bb": 1.0,
+      "bbAssumed": false,
+      "currency": "USD",
+      "format": "cash",
+      "game": "NLHE",
+      "hero": "Hero",
+      "heroCards": [
+        "Ah",
+        "Qd"
+      ],
+      "id": "h1-3d006abc65",
+      "result": 3.0
+    }
+  ],
+  "manos": [
+    {
+      "bb": 2000.0,
+      "bbAssumed": false,
+      "currency": "chips",
+      "format": "tournament",
+      "game": "NLHE",
+      "hero": "Hero",
+      "heroCards": [
+        "Ks",
+        "Kd"
+      ],
+      "id": "h1-3d006abc01",
+      "seats": [
+        {
+          "name": "Hero",
+          "seat": 1,
+          "stack": 48250.0
+        },
+        {
+          "name": "Nube_7",
+          "seat": 2,
+          "stack": 125400.0
+        },
+        {
+          "name": "Caracol",
+          "seat": 3,
+          "stack": 1250000.0
+        },
+        {
+          "name": "Faro",
+          "seat": 4,
+          "stack": 96300.0
+        }
+      ],
+      "steps": [
+        {
+          "action": "Pone el ante",
+          "actor": "Nube_7",
+          "amount": 250.0,
+          "board": [],
+          "pot": 250.0,
+          "street": "preflop"
+        },
+        {
+          "action": "Pone el ante",
+          "actor": "Caracol",
+          "amount": 250.0,
+          "board": [],
+          "pot": 500.0,
+          "street": "preflop"
+        },
+        {
+          "action": "Pone el ante",
+          "actor": "Faro",
+          "amount": 250.0,
+          "board": [],
+          "pot": 750.0,
+          "street": "preflop"
+        },
+        {
+          "action": "Pone el ante",
+          "actor": "Hero",
+          "amount": 250.0,
+          "board": [],
+          "pot": 1000.0,
+          "street": "preflop"
+        },
+        {
+          "action": "Pone la ciega pequeña",
+          "actor": "Faro",
+          "amount": 1000.0,
+          "board": [],
+          "pot": 2000.0,
+          "street": "preflop"
+        },
+        {
+          "action": "Pone la ciega grande",
+          "actor": "Hero",
+          "amount": 2000.0,
+          "board": [],
+          "pot": 4000.0,
+          "street": "preflop"
+        },
+        {
+          "action": "Sube",
+          "actor": "Nube_7",
+          "amount": 4500.0,
+          "board": [],
+          "pot": 8500.0,
+          "street": "preflop"
+        },
+        {
+          "action": "Se retira",
+          "actor": "Caracol",
+          "amount": 0.0,
+          "board": [],
+          "pot": 8500.0,
+          "street": "preflop"
+        },
+        {
+          "action": "Se retira",
+          "actor": "Faro",
+          "amount": 0.0,
+          "board": [],
+          "pot": 8500.0,
+          "street": "preflop"
+        },
+        {
+          "action": "Sube",
+          "actor": "Hero",
+          "amount": 12000.0,
+          "board": [],
+          "pot": 20500.0,
+          "street": "preflop"
+        },
+        {
+          "action": "Iguala",
+          "actor": "Nube_7",
+          "amount": 9500.0,
+          "board": [],
+          "pot": 30000.0,
+          "street": "preflop"
+        },
+        {
+          "action": "Se reparten cartas comunitarias",
+          "actor": "",
+          "amount": 0.0,
+          "board": [
+            "Kh",
+            "7d",
+            "2c"
+          ],
+          "pot": 30000.0,
+          "street": "flop"
+        },
+        {
+          "action": "Apuesta",
+          "actor": "Hero",
+          "amount": 9000.0,
+          "board": [
+            "Kh",
+            "7d",
+            "2c"
+          ],
+          "pot": 39000.0,
+          "street": "flop"
+        },
+        {
+          "action": "Iguala",
+          "actor": "Nube_7",
+          "amount": 9000.0,
+          "board": [
+            "Kh",
+            "7d",
+            "2c"
+          ],
+          "pot": 48000.0,
+          "street": "flop"
+        },
+        {
+          "action": "Se reparten cartas comunitarias",
+          "actor": "",
+          "amount": 0.0,
+          "board": [
+            "Kh",
+            "7d",
+            "2c",
+            "5s"
+          ],
+          "pot": 48000.0,
+          "street": "turn"
+        },
+        {
+          "action": "Apuesta (all-in)",
+          "actor": "Hero",
+          "amount": 25000.0,
+          "board": [
+            "Kh",
+            "7d",
+            "2c",
+            "5s"
+          ],
+          "pot": 73000.0,
+          "street": "turn"
+        },
+        {
+          "action": "Iguala",
+          "actor": "Nube_7",
+          "amount": 25000.0,
+          "board": [
+            "Kh",
+            "7d",
+            "2c",
+            "5s"
+          ],
+          "pot": 98000.0,
+          "street": "turn"
+        },
+        {
+          "action": "Se reparten cartas comunitarias",
+          "actor": "",
+          "amount": 0.0,
+          "board": [
+            "Kh",
+            "7d",
+            "2c",
+            "5s",
+            "Jd"
+          ],
+          "pot": 98000.0,
+          "street": "river"
+        },
+        {
+          "action": "Cobra del bote",
+          "actor": "Hero",
+          "amount": 98000.0,
+          "board": [
+            "Kh",
+            "7d",
+            "2c",
+            "5s",
+            "Jd"
+          ],
+          "pot": 0.0,
+          "street": "river"
+        }
+      ],
+      "table": [
+        {
+          "bets": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "stacks": [
+            48250.0,
+            125150.0,
+            1250000.0,
+            96300.0
+          ]
+        },
+        {
+          "bets": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "stacks": [
+            48250.0,
+            125150.0,
+            1249750.0,
+            96300.0
+          ]
+        },
+        {
+          "bets": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "stacks": [
+            48250.0,
+            125150.0,
+            1249750.0,
+            96050.0
+          ]
+        },
+        {
+          "bets": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "stacks": [
+            48000.0,
+            125150.0,
+            1249750.0,
+            96050.0
+          ]
+        },
+        {
+          "bets": [
+            0.0,
+            0.0,
+            0.0,
+            1000.0
+          ],
+          "stacks": [
+            48000.0,
+            125150.0,
+            1249750.0,
+            95050.0
+          ]
+        },
+        {
+          "bets": [
+            2000.0,
+            0.0,
+            0.0,
+            1000.0
+          ],
+          "stacks": [
+            46000.0,
+            125150.0,
+            1249750.0,
+            95050.0
+          ]
+        },
+        {
+          "bets": [
+            2000.0,
+            4500.0,
+            0.0,
+            1000.0
+          ],
+          "stacks": [
+            46000.0,
+            120650.0,
+            1249750.0,
+            95050.0
+          ]
+        },
+        {
+          "bets": [
+            2000.0,
+            4500.0,
+            0.0,
+            1000.0
+          ],
+          "stacks": [
+            46000.0,
+            120650.0,
+            1249750.0,
+            95050.0
+          ]
+        },
+        {
+          "bets": [
+            2000.0,
+            4500.0,
+            0.0,
+            1000.0
+          ],
+          "stacks": [
+            46000.0,
+            120650.0,
+            1249750.0,
+            95050.0
+          ]
+        },
+        {
+          "bets": [
+            14000.0,
+            4500.0,
+            0.0,
+            1000.0
+          ],
+          "stacks": [
+            34000.0,
+            120650.0,
+            1249750.0,
+            95050.0
+          ]
+        },
+        {
+          "bets": [
+            14000.0,
+            14000.0,
+            0.0,
+            1000.0
+          ],
+          "stacks": [
+            34000.0,
+            111150.0,
+            1249750.0,
+            95050.0
+          ]
+        },
+        {
+          "bets": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "stacks": [
+            34000.0,
+            111150.0,
+            1249750.0,
+            95050.0
+          ]
+        },
+        {
+          "bets": [
+            9000.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "stacks": [
+            25000.0,
+            111150.0,
+            1249750.0,
+            95050.0
+          ]
+        },
+        {
+          "bets": [
+            9000.0,
+            9000.0,
+            0.0,
+            0.0
+          ],
+          "stacks": [
+            25000.0,
+            102150.0,
+            1249750.0,
+            95050.0
+          ]
+        },
+        {
+          "bets": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "stacks": [
+            25000.0,
+            102150.0,
+            1249750.0,
+            95050.0
+          ]
+        },
+        {
+          "bets": [
+            25000.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "stacks": [
+            0.0,
+            102150.0,
+            1249750.0,
+            95050.0
+          ]
+        },
+        {
+          "bets": [
+            25000.0,
+            25000.0,
+            0.0,
+            0.0
+          ],
+          "stacks": [
+            0.0,
+            77150.0,
+            1249750.0,
+            95050.0
+          ]
+        },
+        {
+          "bets": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "stacks": [
+            0.0,
+            77150.0,
+            1249750.0,
+            95050.0
+          ]
+        },
+        {
+          "bets": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "stacks": [
+            98000.0,
+            77150.0,
+            1249750.0,
+            95050.0
+          ]
+        }
+      ]
+    },
+    {
+      "bb": 1.0,
+      "bbAssumed": false,
+      "currency": "USD",
+      "format": "cash",
+      "game": "NLHE",
+      "hero": "Hero",
+      "heroCards": [
+        "Ah",
+        "Qd"
+      ],
+      "id": "h1-3d006abc65",
+      "seats": [
+        {
+          "name": "Hero",
+          "seat": 1,
+          "stack": 87.35
+        },
+        {
+          "name": "Grillo",
+          "seat": 2,
+          "stack": 100.0
+        },
+        {
+          "name": "Quipu",
+          "seat": 3,
+          "stack": 142.6
+        }
+      ],
+      "steps": [
+        {
+          "action": "Pone la ciega pequeña",
+          "actor": "Grillo",
+          "amount": 0.5,
+          "board": [],
+          "pot": 0.5,
+          "street": "preflop"
+        },
+        {
+          "action": "Pone la ciega grande",
+          "actor": "Quipu",
+          "amount": 1.0,
+          "board": [],
+          "pot": 1.5,
+          "street": "preflop"
+        },
+        {
+          "action": "Sube",
+          "actor": "Hero",
+          "amount": 2.5,
+          "board": [],
+          "pot": 4.0,
+          "street": "preflop"
+        },
+        {
+          "action": "Se retira",
+          "actor": "Grillo",
+          "amount": 0.0,
+          "board": [],
+          "pot": 4.0,
+          "street": "preflop"
+        },
+        {
+          "action": "Iguala",
+          "actor": "Quipu",
+          "amount": 1.5,
+          "board": [],
+          "pot": 5.5,
+          "street": "preflop"
+        },
+        {
+          "action": "Se reparten cartas comunitarias",
+          "actor": "",
+          "amount": 0.0,
+          "board": [
+            "Qs",
+            "8h",
+            "3c"
+          ],
+          "pot": 5.5,
+          "street": "flop"
+        },
+        {
+          "action": "Pasa",
+          "actor": "Quipu",
+          "amount": 0.0,
+          "board": [
+            "Qs",
+            "8h",
+            "3c"
+          ],
+          "pot": 5.5,
+          "street": "flop"
+        },
+        {
+          "action": "Apuesta",
+          "actor": "Hero",
+          "amount": 3.4,
+          "board": [
+            "Qs",
+            "8h",
+            "3c"
+          ],
+          "pot": 8.9,
+          "street": "flop"
+        },
+        {
+          "action": "Se retira",
+          "actor": "Quipu",
+          "amount": 0.0,
+          "board": [
+            "Qs",
+            "8h",
+            "3c"
+          ],
+          "pot": 8.9,
+          "street": "flop"
+        },
+        {
+          "action": "Recupera la apuesta no igualada",
+          "actor": "Hero",
+          "amount": 3.4,
+          "board": [
+            "Qs",
+            "8h",
+            "3c"
+          ],
+          "pot": 5.5,
+          "street": "flop"
+        },
+        {
+          "action": "Cobra del bote",
+          "actor": "Hero",
+          "amount": 5.5,
+          "board": [
+            "Qs",
+            "8h",
+            "3c"
+          ],
+          "pot": 0.0,
+          "street": "flop"
+        }
+      ],
+      "table": [
+        {
+          "bets": [
+            0.0,
+            0.5,
+            0.0
+          ],
+          "stacks": [
+            87.35,
+            99.5,
+            142.6
+          ]
+        },
+        {
+          "bets": [
+            0.0,
+            0.5,
+            1.0
+          ],
+          "stacks": [
+            87.35,
+            99.5,
+            141.6
+          ]
+        },
+        {
+          "bets": [
+            2.5,
+            0.5,
+            1.0
+          ],
+          "stacks": [
+            84.85,
+            99.5,
+            141.6
+          ]
+        },
+        {
+          "bets": [
+            2.5,
+            0.5,
+            1.0
+          ],
+          "stacks": [
+            84.85,
+            99.5,
+            141.6
+          ]
+        },
+        {
+          "bets": [
+            2.5,
+            0.5,
+            2.5
+          ],
+          "stacks": [
+            84.85,
+            99.5,
+            140.1
+          ]
+        },
+        {
+          "bets": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "stacks": [
+            84.85,
+            99.5,
+            140.1
+          ]
+        },
+        {
+          "bets": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "stacks": [
+            84.85,
+            99.5,
+            140.1
+          ]
+        },
+        {
+          "bets": [
+            3.4,
+            0.0,
+            0.0
+          ],
+          "stacks": [
+            81.45,
+            99.5,
+            140.1
+          ]
+        },
+        {
+          "bets": [
+            3.4,
+            0.0,
+            0.0
+          ],
+          "stacks": [
+            81.45,
+            99.5,
+            140.1
+          ]
+        },
+        {
+          "bets": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "stacks": [
+            84.85,
+            99.5,
+            140.1
+          ]
+        },
+        {
+          "bets": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "stacks": [
+            90.35,
+            99.5,
+            140.1
+          ]
+        }
+      ]
+    }
+  ],
+  "nota": "Respuesta de get_hand para escritorio/tests/fixtures/montos.txt (manos ficticias). La genera escritorio/tests/montos.rs.",
+  "sesiones": [
+    {
+      "currency": "USD",
+      "filter": {
+        "all": [],
+        "any": [],
+        "currency": "USD",
+        "exclude": [],
+        "format": "cash",
+        "from": 1796180400,
+        "game": "NLHE",
+        "groupBy": null,
+        "groupLimit": null,
+        "groupOffset": null,
+        "handIds": null,
+        "outcome": null,
+        "period": null,
+        "position": null,
+        "riverCallLost": false,
+        "sample": null,
+        "site": "pokerstars",
+        "stake": null,
+        "startingHand": null,
+        "stat": null,
+        "streetActions": {},
+        "tableSize": null,
+        "to": 1796180401,
+        "tournament": ""
+      },
+      "format": "cash",
+      "from": 1796180400,
+      "game": "NLHE",
+      "hands": 1,
+      "handsWithoutBb": 0,
+      "result": 3.0,
+      "resultBb": 3.0,
+      "site": "pokerstars",
+      "to": 1796180401,
+      "tournament": ""
+    },
+    {
+      "currency": "chips",
+      "filter": {
+        "all": [],
+        "any": [],
+        "currency": "chips",
+        "exclude": [],
+        "format": "tournament",
+        "from": 1796176800,
+        "game": null,
+        "groupBy": null,
+        "groupLimit": null,
+        "groupOffset": null,
+        "handIds": null,
+        "outcome": null,
+        "period": null,
+        "position": null,
+        "riverCallLost": false,
+        "sample": null,
+        "site": "pokerstars",
+        "stake": null,
+        "startingHand": null,
+        "stat": null,
+        "streetActions": {},
+        "tableSize": null,
+        "to": 1796176801,
+        "tournament": "9100100"
+      },
+      "format": "tournament",
+      "from": 1796176800,
+      "game": "",
+      "hands": 1,
+      "handsWithoutBb": 0,
+      "result": 49750.0,
+      "resultBb": 24.875,
+      "site": "pokerstars",
+      "to": 1796176801,
+      "tournament": "9100100"
+    }
+  ]
+}

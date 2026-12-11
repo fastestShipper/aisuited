@@ -1,0 +1,22 @@
+{
+  "schema": "aiSuited.palette/v2",
+  "name": "Aurora boreal",
+  "author": "aiSuited",
+  "license": "CC0-1.0",
+  "version": "1",
+  "colors": {
+    "background": "#101423",
+    "foreground": "#EDF9EF",
+    "accent": "#79F5C4",
+    "selection": "#223F4C",
+    "muted": "#B2C2D0",
+    "border": "#5BA897",
+    "red": "#FF808B",
+    "orange": "#F2AA70",
+    "yellow": "#F5D68A",
+    "green": "#85E4B6",
+    "cyan": "#68D7EB",
+    "blue": "#809AFE",
+    "magenta": "#B99BFF"
+  }
+}

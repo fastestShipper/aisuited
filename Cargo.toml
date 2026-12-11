@@ -1,0 +1,6 @@
+[workspace]
+members = ["escritorio"]
+resolver = "3"
+
+[profile.release]
+strip = true

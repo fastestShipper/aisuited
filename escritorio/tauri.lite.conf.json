@@ -1,0 +1,28 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "aiSuited Lite",
+  "mainBinaryName": "aisuited-lite",
+  "identifier": "app.aisuited.lite",
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "create": false,
+        "url": "index.html",
+        "dragDropEnabled": true,
+        "title": "aiSuited Lite",
+        "width": 1280,
+        "height": 840,
+        "minWidth": 480,
+        "minHeight": 480
+      }
+    ]
+  },
+  "bundle": {
+    "icon": [
+      "icons-lite/icon.png",
+      "icons-lite/icon.ico"
+    ],
+    "shortDescription": "aiSuited Lite: el tracker de poker para estudiar después de jugar, con la interfaz Ultra Light para computadoras con pocos recursos."
+  }
+}

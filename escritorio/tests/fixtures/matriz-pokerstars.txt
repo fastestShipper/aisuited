@@ -1,0 +1,45 @@
+PokerStars Hand #254789123456: Tournament #3712345678, $10+$1 USD Hold'em No Limit - Level IV (50/100) - 2026/07/14 21:03:11 CET [2026/07/14 15:03:11 ET]
+Table '3712345678 12' 9-max Seat #3 is the button
+Seat 1: alpha (4,210 in chips)
+Seat 2: bravo (3,000 in chips) is sitting out
+Seat 3: charlie (5,535 in chips)
+Seat 4: delta (1,210 in chips)
+Seat 5: echo (8,960 in chips)
+Seat 7: fox trot (2,085 in chips)
+alpha: posts the ante 10
+bravo: posts the ante 10
+charlie: posts the ante 10
+delta: posts the ante 10
+echo: posts the ante 10
+fox trot: posts the ante 10
+delta: posts small blind 50
+echo: posts big blind 100
+*** HOLE CARDS ***
+Dealt to charlie [Kd Ah]
+fox trot: folds
+alpha: raises 150 to 250
+bravo: folds
+charlie: calls 250
+delta: raises 950 to 1200 and is all-in
+echo: folds
+alpha: calls 950
+charlie: folds
+*** FLOP *** [2c 7h Td]
+alpha: checks
+*** TURN *** [2c 7h Td] [Js]
+alpha: checks
+*** RIVER *** [2c 7h Td Js] [3s]
+alpha: checks
+*** SHOW DOWN ***
+delta: shows [Qs Qh] (a pair of Queens)
+alpha: shows [Ac 9c] (high card Ace)
+delta collected 2810 from pot
+*** SUMMARY ***
+Total pot 2810 | Rake 0
+Board [2c 7h Td Js 3s]
+Seat 1: alpha showed [Ac 9c] and lost with high card Ace
+Seat 2: bravo folded before Flop (didn't bet)
+Seat 3: charlie (button) folded before Flop
+Seat 4: delta (small blind) showed [Qs Qh] and won (2810) with a pair of Queens
+Seat 5: echo (big blind) folded before Flop
+Seat 7: fox trot folded before Flop (didn't bet)

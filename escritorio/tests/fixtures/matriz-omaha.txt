@@ -1,0 +1,78 @@
+PokerStars Hand #260000000004:  Omaha Hi/Lo Pot Limit ($0.05/$0.10 USD) - 2026/11/03 21:15:00 CET [2026/11/03 15:15:00 ET]
+Table 'Achird V' 6-max Seat #1 is the button
+Seat 1: Cometa_9 ($10 in chips)
+Seat 2: Hero ($10 in chips)
+Seat 3: Grillo ($10 in chips)
+Hero: posts small blind $0.05
+Grillo: posts big blind $0.10
+*** HOLE CARDS ***
+Dealt to Hero [Ac 2d Kh Qh]
+Cometa_9: folds
+Hero: raises $0.20 to $0.30
+Grillo: calls $0.20
+*** FLOP *** [3s 7h Kd]
+Hero: bets $0.60
+Grillo: calls $0.60
+*** TURN *** [3s 7h Kd] [8c]
+Hero: checks
+Grillo: checks
+*** RIVER *** [3s 7h Kd 8c] [Js]
+Hero: checks
+Grillo: checks
+*** SHOW DOWN ***
+Hero: shows [Ac 2d Kh Qh] (HI: a pair of Kings; LO: 8,7,3,2,A)
+Grillo: shows [Kc 9c 9d Ts] (HI: a pair of Kings)
+Hero collected $0.86 from pot
+Hero collected $0.86 from pot
+*** SUMMARY ***
+Total pot $1.80 | Rake $0.08
+Board [3s 7h Kd 8c Js]
+Seat 1: Cometa_9 (button) folded before Flop (didn't bet)
+Seat 2: Hero (small blind) showed [Ac 2d Kh Qh] and won ($0.86) with HI: a pair of Kings, and won ($0.86) with LO: 8,7,3,2,A
+Seat 3: Grillo (big blind) showed [Kc 9c 9d Ts] and lost with HI: a pair of Kings
+
+PokerStars Hand #260000000002:  6 Card Omaha Pot Limit ($0.05/$0.10 USD) - 2026/11/03 21:05:00 CET [2026/11/03 15:05:00 ET]
+Table 'Achird IV' 6-max Seat #2 is the button
+Seat 1: Cometa_9 ($10 in chips)
+Seat 2: Hero ($10 in chips)
+Seat 3: Grillo ($10 in chips)
+Grillo: posts small blind $0.05
+Cometa_9: posts big blind $0.10
+*** HOLE CARDS ***
+Dealt to Hero [Ah Kh Qh Js Td 9c]
+Hero: raises $0.25 to $0.35
+Grillo: folds
+Cometa_9: folds
+Uncalled bet ($0.25) returned to Hero
+Hero collected $0.25 from pot
+Hero: doesn't show hand
+*** SUMMARY ***
+Total pot $0.25 | Rake $0
+Seat 1: Cometa_9 (big blind) folded before Flop
+Seat 2: Hero (button) collected ($0.25)
+Seat 3: Grillo (small blind) folded before Flop
+
+PokerStars Hand #260000000001:  5 Card Omaha Pot Limit ($0.05/$0.10 USD) - 2026/11/03 21:00:00 CET [2026/11/03 15:00:00 ET]
+Table 'Achird III' 6-max Seat #1 is the button
+Seat 1: Cometa_9 ($10 in chips)
+Seat 2: Hero ($10 in chips)
+Seat 3: Grillo ($10 in chips)
+Hero: posts small blind $0.05
+Grillo: posts big blind $0.10
+*** HOLE CARDS ***
+Dealt to Hero [As Ad Kc Qh 7s]
+Cometa_9: raises $0.20 to $0.30
+Hero: calls $0.25
+Grillo: folds
+*** FLOP *** [Ah 9c 4d]
+Hero: bets $0.65
+Cometa_9: folds
+Uncalled bet ($0.65) returned to Hero
+Hero collected $0.67 from pot
+Hero: doesn't show hand
+*** SUMMARY ***
+Total pot $0.70 | Rake $0.03
+Board [Ah 9c 4d]
+Seat 1: Cometa_9 (button) folded on the Flop
+Seat 2: Hero (small blind) collected ($0.67)
+Seat 3: Grillo (big blind) folded before Flop

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Informar de un problema de seguridad
+    url: https://github.com/fastestShipper/aisuited/security/advisories/new
+    about: En privado, para que no se publiquen los detalles hasta corregirlo.
+  - name: Guía para agentes y para aportar código
+    url: https://github.com/fastestShipper/aisuited/blob/main/AGENTS.md
+    about: Cómo compilar, probar y dónde está cada cosa.

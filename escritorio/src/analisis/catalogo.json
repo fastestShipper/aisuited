@@ -1,0 +1,452 @@
+[
+  {
+    "id": "vpip",
+    "label": "VPIP",
+    "description": "Pone dinero voluntariamente antes del flop (paga o sube). Oportunidad: cada mano con alguna decisión preflop; un walk en la BB no cuenta, ni quedar all-in al poner la ciega.",
+    "group": "preflop",
+    "minimumSample": 200,
+    "function": "vpip",
+    "positions": null
+  },
+  {
+    "id": "pfr",
+    "label": "PFR",
+    "description": "Sube antes del flop. Oportunidad: en su primera decisión preflop podía subir (frente a un all-in que cubre su stack, o con todos los rivales all-in, no), o subió más tarde.",
+    "group": "preflop",
+    "minimumSample": 200,
+    "function": "pfr",
+    "positions": null
+  },
+  {
+    "id": "rfi",
+    "label": "RFI",
+    "description": "Abre subiendo cuando antes solo hubo folds (primero en entrar), pudiendo subir.",
+    "group": "preflop",
+    "minimumSample": 150,
+    "function": "rfi",
+    "positions": null
+  },
+  {
+    "id": "rfi_ep",
+    "label": "RFI EP",
+    "description": "Abres subiendo desde EP o MP1 cuando todos los jugadores anteriores se retiraron y podías subir.",
+    "group": "preflop",
+    "minimumSample": 100,
+    "function": "rfi",
+    "positions": "TEMPRANAS"
+  },
+  {
+    "id": "rfi_mp",
+    "label": "RFI MP1",
+    "description": "RFI desde MP1 (el tercer asiento antes del botón; en mesas de 6, el primero en hablar).",
+    "group": "preflop",
+    "minimumSample": 100,
+    "function": "rfi",
+    "positions": "MP1"
+  },
+  {
+    "id": "rfi_hj",
+    "label": "RFI MP2",
+    "description": "RFI desde MP2 (el segundo asiento antes del botón; antes se llamaba HJ).",
+    "group": "preflop",
+    "minimumSample": 100,
+    "function": "rfi",
+    "positions": "MP2"
+  },
+  {
+    "id": "rfi_co",
+    "label": "RFI CO",
+    "description": "RFI desde CO (el asiento antes del botón).",
+    "group": "preflop",
+    "minimumSample": 100,
+    "function": "rfi",
+    "positions": "CO"
+  },
+  {
+    "id": "btnOpen",
+    "label": "RFI BTN",
+    "description": "RFI desde BTN.",
+    "group": "preflop",
+    "minimumSample": 100,
+    "function": "rfi",
+    "positions": "BTN"
+  },
+  {
+    "id": "rfi_sb",
+    "label": "RFI SB",
+    "description": "RFI desde SB (en mesas de 2, el botón es la SB).",
+    "group": "preflop",
+    "minimumSample": 100,
+    "function": "rfi",
+    "positions": "SB"
+  },
+  {
+    "id": "robo",
+    "label": "Robo",
+    "description": "Abre subiendo desde BTN o SB con todos retirados antes (en mesas de 2, desde la SB, que es el botón).",
+    "group": "preflop",
+    "minimumSample": 100,
+    "function": "rfi",
+    "positions": "ROBO"
+  },
+  {
+    "id": "limp",
+    "label": "Limp",
+    "description": "Paga la ciega grande en su primera decisión sin subidas antes (fuera de las ciegas), con más fichas que lo que paga.",
+    "group": "preflop",
+    "minimumSample": 200,
+    "function": "limp",
+    "positions": null
+  },
+  {
+    "id": "iso_raise",
+    "label": "Subida de aislamiento",
+    "description": "Sube en su primera decisión sin subidas, justo después de un limp de verdad: el call de 0,9 bb o más de alguien que no es ciega y no queda all-in (la SB que completa no es un limper). Sin tope de limpers.",
+    "group": "preflop",
+    "minimumSample": 100,
+    "function": "iso_raise",
+    "positions": null
+  },
+  {
+    "id": "threeBet",
+    "label": "3-bet",
+    "description": "Resube en su primera decisión frente a una sola subida (con o sin llamadores), pudiendo subir. No hace falta que sea su primera acción: también cuenta después de un limp o de completar la SB.",
+    "group": "preflop",
+    "minimumSample": 300,
+    "function": "tresbet",
+    "positions": null
+  },
+  {
+    "id": "fold_a_3bet",
+    "label": "Fold a 3-bet",
+    "description": "Abrió subiendo (puede haber limpers antes), la siguiente acción fue un 3-bet de un rival y después solo hubo folds hasta él: se retira. Un call en medio (squeeze, o alguien que paga el 3-bet antes) quita la oportunidad.",
+    "group": "preflop",
+    "minimumSample": 70,
+    "function": "fold_a_3bet",
+    "positions": null
+  },
+  {
+    "id": "call_a_3bet",
+    "label": "Call a 3-bet",
+    "description": "La misma oportunidad que Fold a 3-bet: paga.",
+    "group": "preflop",
+    "minimumSample": 70,
+    "function": "call_a_3bet",
+    "positions": null
+  },
+  {
+    "id": "cuatrobet",
+    "label": "4-bet",
+    "description": "Después de abrir y enfrentar un 3-bet, vuelves a subir. La oportunidad requiere que puedas subir y que los demás jugadores hayan pasado su turno retirándose tras el 3-bet.",
+    "group": "preflop",
+    "minimumSample": 70,
+    "function": "cuatrobet",
+    "positions": null
+  },
+  {
+    "id": "fold_a_4bet",
+    "label": "Fold a 4-bet",
+    "description": "Un rival abrió, la siguiente acción fue su 3-bet, la siguiente un 4-bet de un rival y después solo folds hasta él: se retira. Si hubo un call entre la apertura y su 3-bet (squeeze) o antes de que hable, no cuenta.",
+    "group": "preflop",
+    "minimumSample": 40,
+    "function": "fold_a_4bet",
+    "positions": null
+  },
+  {
+    "id": "squeeze",
+    "label": "Squeeze",
+    "description": "Resube en su primera decisión frente a una subida con uno a cuatro llamadores, pudiendo subir (también después de un limp).",
+    "group": "preflop",
+    "minimumSample": 100,
+    "function": "squeeze",
+    "positions": null
+  },
+  {
+    "id": "cold_call",
+    "label": "Cold call",
+    "description": "Paga una subida en su primera decisión, sin limpers antes.",
+    "group": "preflop",
+    "minimumSample": 200,
+    "function": "cold_call",
+    "positions": null
+  },
+  {
+    "id": "fold_bb_vs_robo",
+    "label": "Fold BB ante robo",
+    "description": "En la BB frente a un robo (apertura primero en entrar desde BTN o SB; en mesas de 2, desde la SB) y solo folds hasta la BB: se retira.",
+    "group": "preflop",
+    "minimumSample": 80,
+    "function": "fold_bb_vs_robo",
+    "positions": null
+  },
+  {
+    "id": "fold_sb_vs_robo",
+    "label": "Fold SB ante robo",
+    "description": "En la SB frente a una apertura primero en entrar desde el BTN: se retira.",
+    "group": "preflop",
+    "minimumSample": 60,
+    "function": "fold_sb_vs_robo",
+    "positions": null
+  },
+  {
+    "id": "defensa_bb",
+    "label": "Defensa de BB",
+    "description": "En la BB frente a una apertura (puede haber limpers antes) con solo folds después hasta la BB: paga o resube. Un call entre la apertura y la BB quita la oportunidad.",
+    "group": "preflop",
+    "minimumSample": 200,
+    "function": "defensa_bb",
+    "positions": null
+  },
+  {
+    "id": "bbDefend",
+    "label": "Defensa de BB ante robo",
+    "description": "La misma oportunidad que Fold BB ante robo (robo desde BTN o SB, también en mesas de 2): paga o resube.",
+    "group": "preflop",
+    "minimumSample": 80,
+    "function": "defensa_bb_vs_robo",
+    "positions": null
+  },
+  {
+    "id": "tresbet_bb_vs_robo",
+    "label": "3-bet de BB ante robo",
+    "description": "En la BB frente a un robo (desde BTN o SB, también en mesas de 2), pudiendo subir: resube. Un robo all-in que la BB no puede superar no da oportunidad.",
+    "group": "preflop",
+    "minimumSample": 80,
+    "function": "tresbet_bb_vs_robo",
+    "positions": null
+  },
+  {
+    "id": "cbet_flop",
+    "label": "C-bet flop",
+    "description": "Fue el último agresor preflop y en el flop decide sin apuesta pendiente: apuesta.",
+    "group": "postflop",
+    "minimumSample": 150,
+    "function": "cbet_flop",
+    "positions": null
+  },
+  {
+    "id": "cbet_turn",
+    "label": "C-bet turn",
+    "description": "Su última acción del flop fue apuesta o subida y en el turn decide sin apuesta pendiente: apuesta.",
+    "group": "postflop",
+    "minimumSample": 100,
+    "function": "cbet_turn",
+    "positions": null
+  },
+  {
+    "id": "cbet_river",
+    "label": "C-bet river",
+    "description": "Tercer barril: su última acción del flop fue apuesta o subida, la del turn una apuesta (no una subida) y en el river decide sin apuesta pendiente: apuesta.",
+    "group": "postflop",
+    "minimumSample": 50,
+    "function": "cbet_river",
+    "positions": null
+  },
+  {
+    "id": "fold_a_cbet_flop",
+    "label": "Fold a c-bet flop",
+    "description": "El agresor preflop (otro jugador) hace la primera apuesta del flop y después solo hay folds hasta él: se retira. Un call (o una subida) antes de que hable quita la oportunidad.",
+    "group": "postflop",
+    "minimumSample": 100,
+    "function": "fold_a_cbet_flop",
+    "positions": null
+  },
+  {
+    "id": "call_a_cbet_flop",
+    "label": "Call a c-bet flop",
+    "description": "La misma oportunidad que Fold a c-bet flop: paga.",
+    "group": "postflop",
+    "minimumSample": 100,
+    "function": "call_a_cbet_flop",
+    "positions": null
+  },
+  {
+    "id": "raise_a_cbet_flop",
+    "label": "Raise a c-bet flop",
+    "description": "La misma oportunidad que Fold a c-bet flop, pudiendo subir: sube.",
+    "group": "postflop",
+    "minimumSample": 100,
+    "function": "raise_a_cbet_flop",
+    "positions": null
+  },
+  {
+    "id": "fold_a_cbet_turn",
+    "label": "Fold a c-bet turn",
+    "description": "El agresor del flop (otro jugador) hace la primera apuesta del turn y después solo hay folds hasta él: se retira.",
+    "group": "postflop",
+    "minimumSample": 80,
+    "function": "fold_a_cbet_turn",
+    "positions": null
+  },
+  {
+    "id": "check_raise_flop",
+    "label": "Check-raise flop",
+    "description": "Pasó en el flop, un rival apostó y le toca hablar: sube.",
+    "group": "postflop",
+    "minimumSample": 100,
+    "function": "checkRaiseFlop",
+    "positions": null
+  },
+  {
+    "id": "donk_flop",
+    "label": "Donk bet flop",
+    "description": "Su última acción preflop fue un call en el que puso 2 bb o más, y en el flop habla primero (con algún rival con fichas): apuesta.",
+    "group": "postflop",
+    "minimumSample": 40,
+    "function": "donk_flop",
+    "positions": null
+  },
+  {
+    "id": "probe_turn",
+    "label": "Probe turn",
+    "description": "El flop se pasó entero sin c-bet del agresor; en el turn nadie apostó antes: apuesta.",
+    "group": "postflop",
+    "minimumSample": 80,
+    "function": "probe_turn",
+    "positions": null
+  },
+  {
+    "id": "vio_flop",
+    "label": "Vio el flop",
+    "description": "Manos con al menos una decisión en el flop, sobre todas las manos. Un all-in preflop no cuenta, ni llegar al flop sin poder decidir. Es la base de WTSD y WWSF.",
+    "group": "postflop",
+    "minimumSample": 200,
+    "function": "vio_flop",
+    "positions": null
+  },
+  {
+    "id": "wwsf",
+    "label": "WWSF",
+    "description": "Manos ganadas sobre las manos con alguna decisión en el flop. Ganar es cobrar y, si hubo showdown, tener la mejor mano mostrada (un bote lateral con peor mano no cuenta).",
+    "group": "postflop",
+    "minimumSample": 200,
+    "function": "wwsf",
+    "positions": null
+  },
+  {
+    "id": "wtsd",
+    "label": "WTSD",
+    "description": "Llegó al showdown sobre las manos con alguna decisión en el flop. Un all-in preflop no cuenta.",
+    "group": "showdown",
+    "minimumSample": 300,
+    "function": "wtsd",
+    "positions": null
+  },
+  {
+    "id": "wsd",
+    "label": "W$SD",
+    "description": "Ganó la mano sobre las manos en que decidió preflop algo que no fue fold (también un all-in) y llegó al showdown. Ganar es cobrar y tener la mejor mano mostrada (el empate cuenta; un bote lateral con peor mano no).",
+    "group": "showdown",
+    "minimumSample": 150,
+    "function": "wsd",
+    "positions": null
+  },
+  {
+    "id": "showdown",
+    "label": "Fue al showdown",
+    "description": "Manos en las que llegó al showdown, sobre el total.",
+    "group": "showdown",
+    "minimumSample": 200,
+    "function": "showdown",
+    "positions": null
+  },
+  {
+    "id": "apuesta_o_sube_flop",
+    "label": "Apuesta o sube flop",
+    "description": "Tuvo en el flop una decisión en la que podía apostar o subir, y apostó o subió al menos una vez.",
+    "group": "agresion",
+    "minimumSample": 100,
+    "function": "apuesta_o_sube_flop",
+    "positions": null
+  },
+  {
+    "id": "apuesta_o_sube_turn",
+    "label": "Apuesta o sube turn",
+    "description": "Tuvo en el turn una decisión en la que podía apostar o subir, y apostó o subió al menos una vez.",
+    "group": "agresion",
+    "minimumSample": 100,
+    "function": "apuesta_o_sube_turn",
+    "positions": null
+  },
+  {
+    "id": "apuesta_o_sube_river",
+    "label": "Apuesta o sube river",
+    "description": "Tuvo en el river una decisión en la que podía apostar o subir, y apostó o subió al menos una vez.",
+    "group": "agresion",
+    "minimumSample": 100,
+    "function": "apuesta_o_sube_river",
+    "positions": null
+  },
+  {
+    "id": "paga_flop",
+    "label": "Paga flop",
+    "description": "Enfrentó una apuesta en el flop y pagó al menos una vez. Solo cuenta las manos con una apuesta que pagar.",
+    "group": "agresion",
+    "minimumSample": 70,
+    "function": "paga_flop",
+    "positions": null
+  },
+  {
+    "id": "paga_turn",
+    "label": "Paga turn",
+    "description": "Enfrentó una apuesta en el turn y pagó al menos una vez. Solo cuenta las manos con una apuesta que pagar.",
+    "group": "agresion",
+    "minimumSample": 70,
+    "function": "paga_turn",
+    "positions": null
+  },
+  {
+    "id": "paga_river",
+    "label": "Paga river",
+    "description": "Enfrentó una apuesta en el river y pagó al menos una vez. Solo cuenta las manos con una apuesta que pagar.",
+    "group": "agresion",
+    "minimumSample": 70,
+    "function": "paga_river",
+    "positions": null
+  },
+  {
+    "id": "fold_flop",
+    "label": "Fold flop",
+    "description": "Te retiraste frente a una apuesta en el flop. La oportunidad cuenta una mano en la que tuviste una apuesta que pagar en esa calle.",
+    "group": "agresion",
+    "minimumSample": 70,
+    "function": "fold_flop",
+    "positions": null
+  },
+  {
+    "id": "fold_turn",
+    "label": "Fold turn",
+    "description": "Te retiraste frente a una apuesta en el turn. La oportunidad cuenta una mano en la que tuviste una apuesta que pagar en esa calle.",
+    "group": "agresion",
+    "minimumSample": 70,
+    "function": "fold_turn",
+    "positions": null
+  },
+  {
+    "id": "fold_river",
+    "label": "Fold river",
+    "description": "Te retiraste frente a una apuesta en el river. La oportunidad cuenta una mano en la que tuviste una apuesta que pagar en esa calle.",
+    "group": "agresion",
+    "minimumSample": 70,
+    "function": "fold_river",
+    "positions": null
+  },
+  {
+    "id": "sbDefend",
+    "label": "Defensa de SB ante robo",
+    "description": "Pagaste o resubiste desde la SB frente a la apertura de BTN, sin un call ni una subida intermedia.",
+    "group": "preflop",
+    "minimumSample": 50,
+    "function": "sbDefend",
+    "positions": null
+  },
+  {
+    "id": "bbCallBtnSteal",
+    "label": "Call de BB frente a BTN",
+    "description": "Desde BB pagaste la apertura de BTN, con todos los demás retirados. En heads-up el botón es la SB.",
+    "group": "preflop",
+    "minimumSample": 50,
+    "function": "bbCallBtnSteal",
+    "positions": null
+  }
+]

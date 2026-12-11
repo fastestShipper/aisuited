@@ -1,0 +1,94 @@
+Poker Hand #TM5000000101: Tournament #300000001, Daily Practice $5.40 Hold'em No Limit - Level12(600/1,200(150)) - 2026/06/03 18:16:03
+Table '42' 6-max Seat #4 is the button
+Seat 1: 1a2b3c4d (30,000 in chips)
+Seat 2: Hero (18,500 in chips)
+Seat 3: 5e6f7a8b (41,200 in chips)
+Seat 4: 9c0d1e2f (25,750 in chips)
+Seat 5: 3a4b5c6d (12,900 in chips)
+Seat 6: 7e8f9a0b (22,400 in chips)
+1a2b3c4d: posts the ante 150
+Hero: posts the ante 150
+5e6f7a8b: posts the ante 150
+9c0d1e2f: posts the ante 150
+3a4b5c6d: posts the ante 150
+7e8f9a0b: posts the ante 150
+3a4b5c6d: posts small blind 600
+7e8f9a0b: posts big blind 1,200
+*** HOLE CARDS ***
+Dealt to 1a2b3c4d
+Dealt to Hero [Kh Ks]
+Dealt to 5e6f7a8b
+Dealt to 9c0d1e2f
+Dealt to 3a4b5c6d
+Dealt to 7e8f9a0b
+1a2b3c4d: folds
+Hero: raises 1,200 to 2,400
+5e6f7a8b: folds
+9c0d1e2f: calls 2,400
+3a4b5c6d: folds
+7e8f9a0b: folds
+*** FLOP *** [Qd 7c 2s]
+Hero: bets 2,000
+9c0d1e2f: calls 2,000
+*** TURN *** [Qd 7c 2s] [9h]
+Hero: bets 13,950 and is all-in
+9c0d1e2f: calls 13,950
+Hero: shows [Kh Ks]
+9c0d1e2f: shows [Qh Jh]
+*** RIVER *** [Qd 7c 2s 9h] [3d]
+*** SHOWDOWN ***
+Hero collected 39,400 from pot
+*** SUMMARY ***
+Total pot 39,400 | Rake 0 | Jackpot 0 | Bingo 0 | Fortune 0 | Tax 0
+Board [Qd 7c 2s 9h 3d]
+Seat 1: 1a2b3c4d folded before Flop
+Seat 2: Hero showed [Kh Ks] and won (39,400) with a pair of Kings
+Seat 3: 5e6f7a8b folded before Flop
+Seat 4: 9c0d1e2f (button) showed [Qh Jh] and lost with a pair of Queens
+Seat 5: 3a4b5c6d (small blind) folded before Flop
+Seat 6: 7e8f9a0b (big blind) folded before Flop
+
+Poker Hand #TM5000000102: Tournament #300000001, Daily Practice $5.40 Hold'em No Limit - Level12(600/1,200(150)) - 2026/06/03 18:17:10
+Table '42' 6-max Seat #5 is the button
+Seat 1: 1a2b3c4d (29,850 in chips)
+Seat 2: Hero (39,400 in chips)
+Seat 3: 5e6f7a8b (41,050 in chips)
+Seat 4: 9c0d1e2f (7,250 in chips)
+Seat 5: 3a4b5c6d (12,150 in chips)
+Seat 6: 7e8f9a0b (21,050 in chips)
+1a2b3c4d: posts the ante 150
+Hero: posts the ante 150
+5e6f7a8b: posts the ante 150
+9c0d1e2f: posts the ante 150
+3a4b5c6d: posts the ante 150
+7e8f9a0b: posts the ante 150
+7e8f9a0b: posts small blind 600
+1a2b3c4d: posts big blind 1,200
+*** HOLE CARDS ***
+Dealt to 1a2b3c4d
+Dealt to Hero [7d 2c]
+Dealt to 5e6f7a8b
+Dealt to 9c0d1e2f
+Dealt to 3a4b5c6d
+Dealt to 7e8f9a0b
+Hero: folds
+5e6f7a8b: folds
+9c0d1e2f: folds
+3a4b5c6d: raises 1,200 to 2,400
+7e8f9a0b: folds
+1a2b3c4d: calls 1,200
+*** FLOP *** [Ac 8d 4h]
+1a2b3c4d: checks
+3a4b5c6d: bets 1,800
+1a2b3c4d: folds
+Uncalled bet (1,800) returned to 3a4b5c6d
+3a4b5c6d collected 6,300 from pot
+*** SUMMARY ***
+Total pot 6,300 | Rake 0 | Jackpot 0 | Bingo 0 | Fortune 0 | Tax 0
+Board [Ac 8d 4h]
+Seat 1: 1a2b3c4d (big blind) folded on the Flop
+Seat 2: Hero folded before Flop
+Seat 3: 5e6f7a8b folded before Flop
+Seat 4: 9c0d1e2f folded before Flop
+Seat 5: 3a4b5c6d (button) collected (6,300)
+Seat 6: 7e8f9a0b (small blind) folded before Flop

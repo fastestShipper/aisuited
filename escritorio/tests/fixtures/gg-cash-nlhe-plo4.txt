@@ -1,0 +1,62 @@
+Poker Hand #RC98040001: Hold'em No Limit ($0.05/$0.10) - 2026/12/08 10:00:00
+Table 'GG Ficticia A' 6-max Seat #1 is the button
+Seat 1: Hero ($10.00 in chips)
+Seat 2: DemoRivalA ($10.00 in chips)
+Hero: posts small blind $0.05
+DemoRivalA: posts big blind $0.10
+*** HOLE CARDS ***
+Dealt to Hero [As Qs]
+Dealt to DemoRivalA
+Hero: raises $0.20 to $0.30
+DemoRivalA: calls $0.20
+*** FLOP *** [2h 5d 8s]
+DemoRivalA: checks
+Hero: checks
+*** TURN *** [2h 5d 8s] [9c]
+DemoRivalA: bets $0.25
+Hero: calls $0.25
+*** RIVER *** [2h 5d 8s 9c] [Jd]
+DemoRivalA: bets $0.40
+Hero: calls $0.40
+*** SHOWDOWN ***
+DemoRivalA: shows [Ks Kd]
+Hero: shows [As Qs]
+DemoRivalA collected $1.82 from pot
+*** SUMMARY ***
+Total pot $1.90 | Rake $0.08
+Board [2h 5d 8s 9c Jd]
+Seat 1: Hero (button) (small blind) showed [As Qs] and lost with Ace high
+Seat 2: DemoRivalA (big blind) showed [Ks Kd] and won ($1.82) with a pair of Kings
+
+
+Poker Hand #RC98040002: Omaha Pot Limit ($0.05/$0.10) - 2026/12/08 10:05:00
+Table 'GG Ficticia B' 6-max Seat #1 is the button
+Seat 1: DemoRivalB ($10.00 in chips)
+Seat 2: Hero ($10.00 in chips)
+DemoRivalB: posts small blind $0.05
+Hero: posts big blind $0.10
+*** HOLE CARDS ***
+Dealt to DemoRivalB
+Dealt to Hero [Ad Ac Kh Kc]
+DemoRivalB: calls $0.05
+Hero: checks
+*** FLOP *** [3s 6h 7d]
+Hero: checks
+DemoRivalB: bets $0.10
+Hero: calls $0.10
+*** TURN *** [3s 6h 7d] [Tc]
+Hero: checks
+DemoRivalB: checks
+*** RIVER *** [3s 6h 7d Tc] [Qs]
+Hero: checks
+DemoRivalB: bets $0.20
+Hero: calls $0.20
+*** SHOWDOWN ***
+DemoRivalB: shows [Jc Jh 5c 2h]
+Hero: shows [Ad Ac Kh Kc]
+Hero collected $0.77 from pot
+*** SUMMARY ***
+Total pot $0.80 | Rake $0.03
+Board [3s 6h 7d Tc Qs]
+Seat 1: DemoRivalB (button) (small blind) showed [Jc Jh 5c 2h] and lost with a pair of Jacks
+Seat 2: Hero (big blind) showed [Ad Ac Kh Kc] and won ($0.77) with a pair of Aces

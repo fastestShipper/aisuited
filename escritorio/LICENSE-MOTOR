@@ -1,0 +1,9 @@
+Procedencia del motor de aiSuited
+
+Los lectores de historiales, el modelo de mano y parte de los cálculos de este
+programa se adaptaron del motor de aiSuited (commit 92f9736), obra del mismo
+titular, Ewald Mahr. En el repositorio privado del motor ese código lleva la
+licencia MIT. En aiSuited se publica bajo la Licencia Comunitaria de aiSuited,
+cuyo texto está en el archivo LICENSE de la raíz del repositorio.
+
+Copyright (c) 2026 Ewald Mahr

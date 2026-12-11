@@ -1,0 +1,30 @@
+name: Una idea
+description: Algo que te gustaría que aiSuited hiciera.
+title: "Idea · "
+labels: ["idea"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: ¿Qué necesitas que aiSuited haga?
+      description: Cuéntalo como se lo dirías a un amigo en la mesa. Explica para qué te serviría al estudiar.
+    validations:
+      required: true
+  - type: textarea
+    id: como
+    attributes:
+      label: ¿Cómo te lo imaginas? (opcional)
+      description: Una pantalla, un filtro, una estadística, un ejemplo.
+  - type: dropdown
+    id: personalizacion
+    attributes:
+      label: ¿Podría resolverse con la carpeta de personalización?
+      description: Temas, reglas, estilos y scripts propios. Ver PERSONALIZACION.md.
+      options: ["No lo sé", "Sí, pero me gustaría que fuera oficial", "No, necesita cambiar el programa"]
+  - type: checkboxes
+    id: juego-limpio
+    attributes:
+      label: Juego limpio
+      options:
+        - label: La idea es para estudiar después de jugar, no mientras juego, y no analiza a otros jugadores.
+          required: true

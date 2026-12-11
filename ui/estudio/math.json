@@ -1,0 +1,56 @@
+{
+  "pot-odds": {
+    "title": "Pot odds",
+    "es": "El bote era 100. Tras una apuesta de 50, pagar cuesta 50 y el bote final sería 200. Si el call cierra la acción, sin rake ni apuestas futuras, el umbral es 50 / 200 = 25 %.",
+    "en": "The pot was 100. After a bet of 50, calling costs 50 and the final pot would be 200. If the call closes the action, with no rake or future bets, the threshold is 50 / 200 = 25%.",
+    "pt": "O pote era 100. Após uma aposta de 50, pagar custa 50 e o pote final seria 200. Se o call encerra a ação, sem rake nem apostas futuras, o limiar é 50 / 200 = 25%.",
+    "de": "Im Pot lagen 100. Nach einem Einsatz von 50 kostet der Call 50 und der endgültige Pot wäre 200. Schließt der Call die Aktion ab, liegt die Schwelle ohne Rake und weitere Einsätze bei 50 / 200 = 25 %.",
+    "zh": "底池原有 100。对手下注 50 后，跟注需付 50，最终底池为 200。假设跟注结束所有行动，且没有抽水，盈亏平衡所需的底池权益为 50 / 200 = 25%。",
+    "ru": "В банке было 100. После ставки 50 колл стоит 50, а итоговый банк составит 200. Если колл завершает торговлю и рейка нет, порог равен 50 / 200 = 25 %."
+  },
+  "equity": {
+    "title":"Equity",
+    "es":"La equity cuenta la parte del bote que corresponde a cada resultado. En 100 repartos igualmente probables entre dos jugadores, 40 victorias, 10 empates y 50 derrotas equivalen al 45 % del bote: (40 + 10 / 2) / 100.",
+    "en":"Equity counts the share of the pot in each outcome. Across 100 equally likely heads-up outcomes, 40 wins, 10 ties and 50 losses give (40 + 10 / 2) / 100 = 45%.",
+    "pt":"A equidade conta a parte do pote em cada resultado. Em 100 resultados igualmente prováveis entre dois jogadores, 40 vitórias, 10 empates e 50 derrotas dão (40 + 10 / 2) / 100 = 45%.",
+    "de":"Equity ist der erwartete Anteil am Pot. Bei 100 gleich wahrscheinlichen Ausgängen zu zweit ergeben 40 Siege, 10 geteilte Pots und 50 Niederlagen (40 + 10 / 2) / 100 = 45 %.",
+    "zh":"底池权益计入平局时分到的份额。在 100 种等概率的单挑结果中，赢 40 次、平 10 次、输 50 次，权益为 (40 + 10 / 2) / 100 = 45%。",
+    "ru":"Эквити учитывает долю банка при каждом исходе. При 100 равновероятных исходах один на один 40 побед, 10 дележей и 50 поражений дают (40 + 10 / 2) / 100 = 45 %."
+  },
+  "outs": {
+    "title":"Outs",
+    "es":"En Hold’em, con cuatro corazones entre tus dos cartas y el flop, quedan 9 corazones entre 47 cartas desconocidas. La probabilidad de completar el color en el turn es 9 / 47 ≈ 19,1 %. Completar el color no garantiza ganar.",
+    "en":"In Hold’em, four hearts across your two cards and the flop leave 9 hearts among 47 unseen cards. The chance of making a flush on the turn is 9 / 47 ≈ 19.1%. A flush can still lose.",
+    "pt":"No Hold’em, quatro copas entre suas cartas e o flop deixam 9 copas entre 47 cartas desconhecidas. A chance de completar o flush no turn é 9 / 47 ≈ 19,1 %. Um flush ainda pode perder.",
+    "de":"Vier Herzen unter den beiden eigenen Karten und dem Flop lassen beim Hold’em 9 Herzen unter 47 unbekannten Karten übrig. Die Chance auf den Flush am Turn beträgt 9 / 47 ≈ 19,1 %. Auch ein Flush kann verlieren.",
+    "zh":"在德州扑克中，若两张底牌和翻牌中共有四张红桃，47 张未知牌里还有 9 张红桃。转牌完成同花的概率约为 9 / 47 = 19.1%。同花仍可能输牌。",
+    "ru":"Если в холдеме среди двух своих карт и флопа четыре червы, из 47 неизвестных карт 9 червовые. Вероятность собрать флеш на тёрне равна 9 / 47 ≈ 19,1 %. Флеш не гарантирует победу."
+  },
+  "spr": {
+    "title":"SPR",
+    "es":"El SPR compara el stack efectivo con el bote al inicio de una calle. Si dos jugadores conservan 300 y 450 fichas ante un bote de 100, el stack efectivo es 300 y el SPR es 3.",
+    "en":"SPR compares the effective stack to the pot at the start of a street. With stacks of 300 and 450 in a heads-up pot of 100, the effective stack is 300 and SPR is 3.",
+    "pt":"O SPR compara o stack efetivo com o pote no início de uma rua. Com dois stacks de 300 e 450 e um pote de 100, o stack efetivo é 300 e o SPR é 3.",
+    "de":"SPR setzt den effektiven Stack zu Beginn einer Setzrunde ins Verhältnis zum Pot. Bei zwei Stacks von 300 und 450 und einem Pot von 100 beträgt der effektive Stack 300 und das SPR 3.",
+    "zh":"SPR 是每条街开始时有效筹码与底池的比值。单挑时双方剩余 300 和 450，底池 100，有效筹码为 300，SPR 为 3。",
+    "ru":"SPR — отношение эффективного стека к банку в начале улицы. При стеках 300 и 450 и банке 100 в игре один на один эффективный стек равен 300, а SPR равен 3."
+  },
+  "bluff": {
+    "title":"Break-even bluff",
+    "es":"Un farol de 50 para ganar un bote de 100 que siempre pierde si le pagan necesita que el rival se retire 50 / (100 + 50) = 33,3 % para quedar a cero, sin rake ni apuestas posteriores.",
+    "en":"A bluff of 50 into a pot of 100 that always loses when called breaks even at a fold frequency of 50 / (100 + 50) = 33.3%, ignoring rake and further betting.",
+    "pt":"Um blefe de 50 em um pote de 100 que sempre perde quando recebe call precisa de 50 / (100 + 50) = 33,3 % de folds para empatar, sem rake nem apostas posteriores.",
+    "de":"Ein Bluff von 50 in einen Pot von 100, der bei einem Call immer verliert, ist bei 50 / (100 + 50) = 33,3 % Folds kostendeckend, ohne Rake und spätere Einsätze.",
+    "zh":"底池为 100，诈唬下注 50，若被跟注就必输。不计抽水和后续下注，盈亏平衡所需的弃牌率为 50 / (100 + 50) = 33.3%。",
+    "ru":"Блеф размером 50 в банк 100, который всегда проигрывает после колла, выходит в ноль при частоте фолда 50 / (100 + 50) = 33,3 % без рейка и дальнейших ставок."
+  },
+  "plo4": {
+    "title":"PLO4",
+    "es":"En Omaha de cuatro cartas usas exactamente dos cartas propias y tres comunitarias. Con cuatro corazones en la mesa y un solo corazón en tu mano no puedes formar un color de corazones.",
+    "en":"Four-card Omaha requires exactly two hole cards and three board cards. Four hearts on the board and only one heart in your hand cannot make a heart flush.",
+    "pt":"No Omaha de quatro cartas são usadas exatamente duas cartas da mão e três da mesa. Quatro copas na mesa e só uma na mão não formam um flush de copas.",
+    "de":"Beim Omaha mit vier Startkarten zählen genau zwei eigene Karten und drei Gemeinschaftskarten. Vier Herzen auf dem Board und nur ein Herz auf der Hand ergeben keinen Herz-Flush.",
+    "zh":"四张奥马哈必须恰好使用两张底牌和三张公共牌。如果公共牌中有四张红桃，而底牌中只有一张红桃，就无法组成红桃同花。",
+    "ru":"В четырёхкарточной омахе используют ровно две свои карты и три общие. Четыре червы на доске и только одна на руке не образуют червовый флеш."
+  }
+}

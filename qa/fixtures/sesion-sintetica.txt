@@ -1,0 +1,118 @@
+PokerStars Hand #700000000001:  Hold'em No Limit ($0.50/$1.00 USD) - 2026/01/01 12:01:00 ET
+Table 'aiSuited example' 2-max Seat #1 is the button
+Seat 1: Hero ($100 in chips)
+Seat 2: Sample ($100 in chips)
+Hero: posts small blind $0.50
+Sample: posts big blind $1
+*** HOLE CARDS ***
+Dealt to Hero [As Ad]
+Hero: calls $0.50
+Sample: checks
+*** FLOP *** [2c 3d 5s]
+Sample: checks
+Hero: checks
+*** TURN *** [2c 3d 5s] [Th]
+Sample: checks
+Hero: checks
+*** RIVER *** [2c 3d 5s Th] [Kc]
+Sample: bets $2
+Hero: calls $2
+*** SHOW DOWN ***
+Sample: shows [Ks Kd]
+Hero: shows [As Ad]
+Sample collected $6 from pot
+*** SUMMARY ***
+Total pot $6 | Rake $0
+Board [2c 3d 5s Th Kc]
+Seat 1: Hero (button) (small blind) showed [As Ad] and lost
+Seat 2: Sample (big blind) showed [Ks Kd] and won ($6)
+
+
+PokerStars Hand #700000000002:  Omaha Pot Limit ($0.50/$1.00 USD) - 2026/01/01 12:02:00 ET
+Table 'aiSuited example' 2-max Seat #1 is the button
+Seat 1: Hero ($100 in chips)
+Seat 2: Sample ($100 in chips)
+Hero: posts small blind $0.50
+Sample: posts big blind $1
+*** HOLE CARDS ***
+Dealt to Hero [As Ad 9h 8h]
+Hero: calls $0.50
+Sample: checks
+*** FLOP *** [2c 3d 5s]
+Sample: checks
+Hero: checks
+*** TURN *** [2c 3d 5s] [Th]
+Sample: checks
+Hero: checks
+*** RIVER *** [2c 3d 5s Th] [Kc]
+Sample: bets $2
+Hero: calls $2
+*** SHOW DOWN ***
+Sample: shows [Ks Kd 7h 6h]
+Hero: shows [As Ad 9h 8h]
+Sample collected $6 from pot
+*** SUMMARY ***
+Total pot $6 | Rake $0
+Board [2c 3d 5s Th Kc]
+Seat 1: Hero (button) (small blind) showed [As Ad 9h 8h] and lost
+Seat 2: Sample (big blind) showed [Ks Kd 7h 6h] and won ($6)
+
+
+PokerStars Hand #700000000003:  Hold'em No Limit ($0.50/$1.00 USD) - 2026/01/01 12:03:00 ET
+Table 'aiSuited example' 2-max Seat #1 is the button
+Seat 1: Hero ($100 in chips)
+Seat 2: Sample ($100 in chips)
+Hero: posts small blind $0.50
+Sample: posts big blind $1
+*** HOLE CARDS ***
+Dealt to Hero [As Ad]
+Hero: calls $0.50
+Sample: checks
+*** FLOP *** [2c 3d 5s]
+Sample: checks
+Hero: checks
+*** TURN *** [2c 3d 5s] [Th]
+Sample: checks
+Hero: checks
+*** RIVER *** [2c 3d 5s Th] [Ac]
+Sample: bets $2
+Hero: calls $2
+*** SHOW DOWN ***
+Sample: shows [Ks Kd]
+Hero: shows [As Ad]
+Hero collected $6 from pot
+*** SUMMARY ***
+Total pot $6 | Rake $0
+Board [2c 3d 5s Th Ac]
+Seat 1: Hero (button) (small blind) showed [As Ad] and won ($6)
+Seat 2: Sample (big blind) showed [Ks Kd] and lost
+
+
+PokerStars Hand #700000000004:  Omaha Pot Limit ($0.50/$1.00 USD) - 2026/01/01 12:04:00 ET
+Table 'aiSuited example' 2-max Seat #1 is the button
+Seat 1: Hero ($100 in chips)
+Seat 2: Sample ($100 in chips)
+Hero: posts small blind $0.50
+Sample: posts big blind $1
+*** HOLE CARDS ***
+Dealt to Hero [As Ad 9h 8h]
+Hero: calls $0.50
+Sample: checks
+*** FLOP *** [2c 3d 5s]
+Sample: checks
+Hero: checks
+*** TURN *** [2c 3d 5s] [Th]
+Sample: checks
+Hero: checks
+*** RIVER *** [2c 3d 5s Th] [Ac]
+Sample: bets $2
+Hero: calls $2
+*** SHOW DOWN ***
+Sample: shows [Ks Kd 7h 6h]
+Hero: shows [As Ad 9h 8h]
+Hero collected $6 from pot
+*** SUMMARY ***
+Total pot $6 | Rake $0
+Board [2c 3d 5s Th Ac]
+Seat 1: Hero (button) (small blind) showed [As Ad 9h 8h] and won ($6)
+Seat 2: Sample (big blind) showed [Ks Kd 7h 6h] and lost

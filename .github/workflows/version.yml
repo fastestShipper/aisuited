@@ -1,0 +1,338 @@
+name: Compilar y probar la versión
+# Compila aiSuited y aiSuited Lite para Windows y Linux, arma la carpeta de la versión con sus
+# sumas SHA-256 y los scripts de instalación, y la prueba de punta a punta: instala cada edición
+# como lo haría una persona (irm | iex en Windows con un usuario sin permisos de administrador,
+# curl | sh en Linux, y los paquetes .deb) y recorre la app instalada.
+#
+# No publica nada: la versión queda como artefacto de esta ejecución, no como release. Para publicarla,
+# PUBLICAR.md de fastestShipper/aisuited-descargas (publicar.sh con el número de esta ejecución).
+#
+# Los scripts de instalación salen de fastestShipper/aisuited-descargas: de la rama con el mismo
+# nombre que esta, si existe, o de main (o de la que se indique al lanzarlo a mano).
+on:
+  push:
+    branches: ["lanzamiento/**"]
+  workflow_dispatch:
+    inputs:
+      descargas_ref:
+        description: "Rama o commit de fastestShipper/aisuited-descargas con install.sh, install.ps1, lite.sh y lite.ps1"
+        required: false
+        default: ""
+        type: string
+concurrency:
+  group: version-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+  actions: read
+env:
+  RUST_TOOLCHAIN: 1.100.1
+  TAURI_CLI: "@tauri-apps/cli@2.13.0"
+jobs:
+  linux:
+    name: Compilar en Linux
+    # 22.04: glibc 2.35, así el binario abre también en distribuciones algo más viejas.
+    runs-on: ubuntu-22.04
+    timeout-minutes: 60
+    env:
+      CARGO_INCREMENTAL: 0
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Dependencias del sistema
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libwebkit2gtk-4.1-dev libgtk-3-dev librsvg2-dev patchelf file rpm desktop-file-utils >/dev/null
+      - name: Herramientas
+        run: |
+          rustup toolchain install "$RUST_TOOLCHAIN" --profile minimal
+          rustup override set "$RUST_TOOLCHAIN"
+          cargo --version; node --version
+          # Que los binarios no lleven rutas del runner.
+          echo "RUSTFLAGS=--remap-path-prefix=$GITHUB_WORKSPACE=/aisuited --remap-path-prefix=$HOME/.cargo=/cargo --remap-path-prefix=$HOME/.rustup=/rustup" >> "$GITHUB_ENV"
+      - name: Pruebas del programa
+        run: cargo test --workspace --locked
+      - name: Pruebas de la interfaz
+        run: node --test "qa/*.test.cjs"
+      - name: Compilar aiSuited y aiSuited Lite
+        working-directory: escritorio
+        run: |
+          set -eu
+          out="$GITHUB_WORKSPACE/dist"; mkdir -p "$out"
+          bundle=../target/release/bundle
+          one() { set -- $1; [ $# -eq 1 ] && [ -f "$1" ] || { echo "Se esperaba un archivo: $*" >&2; exit 1; }; echo "$1"; }
+          build() { npx --yes --package "$TAURI_CLI" tauri build --ci --bundles deb,rpm,appimage "$@" -- --locked; }
+          collect() { # collect PREFIJO BINARIO
+            cp "../target/release/$2" "$out/$1-linux-x86_64"
+            cp "$(one "$bundle/deb/*.deb")" "$out/$1-linux-amd64.deb"
+            cp "$(one "$bundle/rpm/*.rpm")" "$out/$1-linux-x86_64.rpm"
+            cp "$(one "$bundle/appimage/*.AppImage")" "$out/$1-linux-x86_64.AppImage"
+            rm -rf "$bundle"
+          }
+          build; collect aiSuited aisuited
+          build --config tauri.lite.conf.json; collect aiSuited-Lite aisuited-lite
+          chmod 755 "$out"/*-linux-x86_64 "$out"/*.AppImage
+          cd "$out"; ls -la
+          for f in aiSuited-linux-x86_64 aiSuited-Lite-linux-x86_64; do
+            if grep -c "/home/runner" "$f"; then echo "$f lleva rutas del runner" >&2; exit 1; fi
+          done
+          dpkg-deb -f aiSuited-linux-amd64.deb Package Version Depends
+          dpkg-deb -f aiSuited-Lite-linux-amd64.deb Package Version Depends
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: compilado-linux
+          path: dist/
+          retention-days: 7
+
+  windows:
+    name: Compilar en Windows
+    runs-on: windows-2025
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      CARGO_BUILD_JOBS: 2
+      CARGO_INCREMENTAL: 0
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Herramientas
+        run: |
+          rustup toolchain install $env:RUST_TOOLCHAIN --profile minimal
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          rustup override set $env:RUST_TOOLCHAIN
+          cargo --version; node --version
+          "RUSTFLAGS=--remap-path-prefix=$env:GITHUB_WORKSPACE=C:\aisuited --remap-path-prefix=$env:USERPROFILE\.cargo=C:\cargo --remap-path-prefix=$env:USERPROFILE\.rustup=C:\rustup" | Add-Content $env:GITHUB_ENV
+      - name: Pruebas del programa
+        run: cargo test --workspace --locked
+      - name: Compilar aiSuited y aiSuited Lite
+        working-directory: escritorio
+        run: |
+          $out = New-Item -ItemType Directory -Force (Join-Path $env:GITHUB_WORKSPACE 'dist')
+          $bundle = '../target/release/bundle'
+          function Build([string[]]$extra) {
+            npx --yes --package $env:TAURI_CLI tauri build --ci --bundles nsis @extra -- --locked
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+          function Collect([string]$name) {
+            $exe = @(Get-ChildItem "$bundle/nsis/*.exe" -ErrorAction Stop)
+            if ($exe.Count -ne 1) { throw "Se esperaba un instalador y hay $($exe.Count)" }
+            Copy-Item -LiteralPath $exe[0].FullName -Destination (Join-Path $out $name)
+            Remove-Item -Recurse -Force $bundle
+          }
+          Build @(); Collect 'aiSuited-windows-x64-setup.exe'
+          Build @('--config','tauri.lite.conf.json'); Collect 'aiSuited-Lite-windows-x64-setup.exe'
+          Get-ChildItem $out | Format-Table Name,Length
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: compilado-windows
+          path: dist/
+          retention-days: 7
+
+  macos:
+    name: Probar la configuración del MCP en macOS
+    runs-on: macos-15
+    timeout-minutes: 45
+    env:
+      CARGO_INCREMENTAL: 0
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Herramientas
+        run: rustup toolchain install "$RUST_TOOLCHAIN" --profile minimal
+      # macOS no tiene instalador ni verificación de clientes de poker en esta versión.
+      - name: Pruebas de rutas y configuración de agentes
+        run: cargo +"$RUST_TOOLCHAIN" test --locked --no-default-features --lib mcp::instalar
+
+  armar:
+    name: Armar la versión
+    needs: [linux, windows]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      version: ${{ steps.armar.outputs.version }}
+      descargas: ${{ steps.descargas.outputs.sha }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - id: descargas
+        name: Elegir la revisión de los scripts de instalación
+        env:
+          PEDIDA: ${{ inputs.descargas_ref }}
+        run: |
+          set -eu
+          url=https://github.com/fastestShipper/aisuited-descargas
+          ref=${PEDIDA:-}
+          if [ -z "$ref" ]; then
+            if git ls-remote --exit-code --heads "$url" "$GITHUB_REF_NAME" >/dev/null; then ref=$GITHUB_REF_NAME; else ref=main; fi
+          fi
+          sha=$(git ls-remote "$url" "refs/heads/$ref" | cut -f1)
+          [ -n "$sha" ] || sha=$ref
+          echo "Scripts de aisuited-descargas: $ref ($sha)"
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+      - name: Scripts de instalación (repositorio público aisuited-descargas)
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: fastestShipper/aisuited-descargas
+          ref: ${{ steps.descargas.outputs.sha }}
+          path: descargas
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: compilado-*
+          path: compilado
+          merge-multiple: true
+      - id: armar
+        name: Carpeta de la versión y SHA256SUMS
+        run: |
+          set -eu
+          version=$(python3 -c 'import json;print(json.load(open("escritorio/tauri.conf.json"))["version"])')
+          rel="aiSuited-$version"; mkdir "$rel"
+          cp compilado/* "$rel/"
+          (cd descargas && sh generar-lite.sh >/dev/null && git diff --exit-code -- lite.sh lite.ps1) || { echo "lite.sh o lite.ps1 no están al día" >&2; exit 1; }
+          cp descargas/install.sh descargas/install.ps1 descargas/lite.sh descargas/lite.ps1 "$rel/"
+          cp escritorio/icons/icon.png "$rel/aiSuited-icon.png"
+          cp escritorio/icons-lite/icon.png "$rel/aiSuited-Lite-icon.png"
+          for f in aiSuited-windows-x64-setup.exe aiSuited-Lite-windows-x64-setup.exe \
+                   aiSuited-linux-x86_64 aiSuited-Lite-linux-x86_64 aiSuited-linux-amd64.deb aiSuited-Lite-linux-amd64.deb \
+                   aiSuited-linux-x86_64.rpm aiSuited-Lite-linux-x86_64.rpm aiSuited-linux-x86_64.AppImage aiSuited-Lite-linux-x86_64.AppImage \
+                   install.sh install.ps1 lite.sh lite.ps1 aiSuited-icon.png aiSuited-Lite-icon.png; do
+            test -s "$rel/$f" || { echo "Falta $f" >&2; exit 1; }
+          done
+          (cd "$rel" && sha256sum $(ls | sort) > ../SHA256SUMS && mv ../SHA256SUMS .)
+          {
+            echo "producto=aiSuited $version"
+            echo "commit=$GITHUB_SHA"
+            echo "ejecucion=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+            echo "descargas=$(git -C descargas rev-parse HEAD)"
+          } > "$rel/ORIGEN.txt"
+          cat "$rel/SHA256SUMS"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: version-${{ steps.armar.outputs.version }}
+          path: aiSuited-${{ steps.armar.outputs.version }}/
+          retention-days: 30
+
+  probar-linux:
+    name: Instalar y recorrer en Linux
+    needs: armar
+    # Otra distribución que la de compilación: Ubuntu 24.04 limpia.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: fastestShipper/aisuited-descargas
+          ref: ${{ needs.armar.outputs.descargas }}
+          path: descargas
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: version-${{ needs.armar.outputs.version }}
+          path: rel
+      - name: Dependencias para abrir la app y probarla
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libwebkit2gtk-4.1-0 libgtk-3-0 webkit2gtk-driver xvfb xdotool dbus-x11 imagemagick desktop-file-utils dash busybox >/dev/null
+      - name: Sumas de la versión
+        working-directory: rel
+        run: |
+          sha256sum -c SHA256SUMS
+          # Los artefactos de Actions no guardan permisos.
+          chmod 755 *-linux-x86_64 *.AppImage
+      - name: Pruebas de los scripts (install.sh, lite.sh, install.ps1 y lite.ps1)
+        run: |
+          set -eu
+          bash descargas/pruebas/probar.sh "$PWD/rel/aiSuited-linux-x86_64" "$PWD/rel/aiSuited-Lite-linux-x86_64"
+          bash descargas/pruebas/probar-ps.sh "$(command -v pwsh)"
+      - name: install.sh y lite.sh en contenedores (Debian, Ubuntu, Fedora)
+        run: |
+          set -eu
+          for imagen in docker.io/library/debian:12 docker.io/library/ubuntu:24.04 docker.io/library/fedora:41; do
+            echo "::group::$imagen"
+            MOTOR=docker IMAGEN=$imagen bash descargas/pruebas/probar-debian.sh "$PWD/rel/aiSuited-linux-x86_64" "$PWD/rel/aiSuited-Lite-linux-x86_64"
+            echo "::endgroup::"
+          done
+      - name: curl | sh y recorrido de la app instalada
+        run: |
+          set -euo pipefail
+          python3 qa/servir-version.py rel 8765 2>servidor.log &
+          for _ in $(seq 50); do curl -fs http://127.0.0.1:8765/SHA256SUMS >/dev/null && break; sleep 0.2; done
+          export AISUITED_BASE_URL=http://127.0.0.1:8765
+          mkdir -p evidencia
+          curl -fsSL http://127.0.0.1:8765/install.sh | sh | tee evidencia/install-sh.txt
+          curl -fsSL http://127.0.0.1:8765/lite.sh | sh | tee evidencia/lite-sh.txt
+          cmp rel/aiSuited-linux-x86_64 "$HOME/.local/bin/aisuited"
+          cmp rel/aiSuited-Lite-linux-x86_64 "$HOME/.local/bin/aisuited-lite"
+          desktop-file-validate "$HOME/.local/share/applications/aisuited.desktop" "$HOME/.local/share/applications/aisuited-lite.desktop"
+          if grep -q "faltan estas librerías" evidencia/*-sh.txt; then echo "Faltan librerías del sistema" >&2; exit 1; fi
+          dbus-run-session -- xvfb-run -a -s "-screen 0 1600x1000x24" python3 -B qa/e2e.py --binary "$HOME/.local/bin/aisuited" --results evidencia/linux-aisuited
+          dbus-run-session -- xvfb-run -a -s "-screen 0 1600x1000x24" python3 -B qa/e2e.py --binary "$HOME/.local/bin/aisuited-lite" --results evidencia/linux-lite --lite
+          dbus-run-session -- xvfb-run -a -s "-screen 0 1600x1000x24" python3 -B qa/personalizacion-linux.py "$HOME/.local/bin/aisuited" evidencia/linux-personalizacion
+          python3 -B qa/mcp-instalado.py "$HOME/.local/bin/aisuited" | tee evidencia/mcp.txt
+          python3 -B qa/mcp-instalado.py "$HOME/.local/bin/aisuited-lite" --lite | tee -a evidencia/mcp.txt
+      - name: Paquetes .deb juntos, .rpm y AppImage
+        run: |
+          set -euo pipefail
+          sudo apt-get install -y -qq "$PWD/rel/aiSuited-linux-amd64.deb" "$PWD/rel/aiSuited-Lite-linux-amd64.deb"
+          for p in $(dpkg-deb -f rel/aiSuited-linux-amd64.deb Package) $(dpkg-deb -f rel/aiSuited-Lite-linux-amd64.deb Package); do dpkg -L "$p" | grep -v '/$' | tee -a evidencia/deb-archivos.txt; done
+          test -x /usr/bin/aisuited && test -x /usr/bin/aisuited-lite
+          if ldd /usr/bin/aisuited /usr/bin/aisuited-lite | grep "not found"; then exit 1; fi
+          desktop-file-validate /usr/share/applications/*aiSuited*.desktop
+          rpm -qip rel/aiSuited-linux-x86_64.rpm | tee evidencia/rpm.txt
+          rpm -qip rel/aiSuited-Lite-linux-x86_64.rpm | tee -a evidencia/rpm.txt
+          for a in aiSuited aiSuited-Lite; do
+            d=$(mktemp -d); (cd "$d" && "$GITHUB_WORKSPACE/rel/$a-linux-x86_64.AppImage" --appimage-extract >/dev/null)
+            ls "$d"/squashfs-root/usr/bin/ | tee -a evidencia/appimage.txt
+            rm -rf "$d"
+          done
+          grep -qx aisuited evidencia/appimage.txt && grep -qx aisuited-lite evidencia/appimage.txt
+          dbus-run-session -- xvfb-run -a -s "-screen 0 1600x1000x24" python3 -B qa/e2e.py --binary /usr/bin/aisuited-lite --results evidencia/deb-lite --lite
+          python3 -B qa/mcp-instalado.py /usr/bin/aisuited | tee -a evidencia/mcp.txt
+      - name: Conservar evidencia
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: evidencia-linux
+          path: |
+            evidencia/
+            servidor.log
+          retention-days: 14
+
+  probar-windows:
+    name: Instalar con irm | iex y recorrer en Windows
+    needs: armar
+    runs-on: windows-2025
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: version-${{ needs.armar.outputs.version }}
+          path: rel
+      - name: Sumas de la versión
+        run: |
+          foreach ($line in Get-Content rel/SHA256SUMS) {
+            $want, $name = $line -split '\s+\*?', 2
+            $got = (Get-FileHash -Algorithm SHA256 -LiteralPath "rel/$name").Hash.ToLowerInvariant()
+            if ($got -ne $want) { throw "La suma de $name no coincide" }
+          }
+      - name: Instalar como usuario sin permisos y recorrer aiSuited y aiSuited Lite
+        run: |
+          $server = Start-Process python -ArgumentList @('qa/servir-version.py','rel','8765') -PassThru -RedirectStandardError servidor.log
+          try {
+            for ($i = 0; $i -lt 50; $i++) { try { Invoke-WebRequest http://127.0.0.1:8765/SHA256SUMS -UseBasicParsing | Out-Null; break } catch { Start-Sleep -Milliseconds 200 } }
+            & ./qa/usuario-windows.ps1 -InstallUrl http://127.0.0.1:8765/install.ps1 -BaseUrl http://127.0.0.1:8765 -Results evidencia/windows-aisuited
+            & ./qa/usuario-windows.ps1 -InstallUrl http://127.0.0.1:8765/lite.ps1 -BaseUrl http://127.0.0.1:8765 -Results evidencia/windows-lite -Lite
+          } finally {
+            Stop-Process -Id $server.Id -ErrorAction SilentlyContinue
+          }
+      - name: Conservar evidencia
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: evidencia-windows
+          path: |
+            evidencia/
+            servidor.log
+          retention-days: 14

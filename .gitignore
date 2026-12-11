@@ -1,0 +1,6 @@
+/target/
+/escritorio/gen/
+
+__pycache__/
+# Personalización local de quien clona el repo (PERSONALIZACION.md): git nunca la toca.
+/custom/

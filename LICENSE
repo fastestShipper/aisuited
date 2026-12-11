@@ -1,0 +1,231 @@
+LICENCIA COMUNITARIA DE AISUITED
+Versión 1.0 · 9 de diciembre de 2026
+
+Copyright (c) 2026 Ewald Mahr
+
+«aiSuited es gratis para que lo uses tú, con tus amigos, tus alumnos, tu escuela
+o tu abuelita. Puedes adaptarlo y compartirlo. Lo que no puedes hacer es ponerle
+tu logo y venderlo como tuyo.» Esta licencia pone esa intención por escrito.
+
+
+1. DEFINICIONES
+
+1.1. «El titular» es Ewald Mahr.
+
+1.2. «El Software» es aiSuited: el código fuente, la documentación, los recursos
+     y los programas compilados que el titular publica bajo esta licencia, con la
+     excepción de los componentes de terceros de la sección 10.
+
+1.3. «Versión modificada» es cualquier obra que contenga el Software o una parte
+     de su código, con o sin cambios, incluida una traducción, una adaptación o
+     una bifurcación («fork»).
+
+1.4. «Compartir» es entregar a otra persona una copia del Software o de una
+     versión modificada, en código fuente o compilada, o ponerla a su
+     disposición, por cualquier medio.
+
+1.5. «Uso interno» es el uso que haces tú, tu equipo u organización y tus propios
+     alumnos dentro de tus clases o de tu escuela.
+
+1.6. «Compartir públicamente» es compartir fuera del uso interno: por ejemplo,
+     en una página de descarga, un repositorio público, una tienda de
+     aplicaciones o un grupo abierto.
+
+1.7. «Tú» es la persona o la organización que recibe el Software bajo esta
+     licencia.
+
+
+2. LO QUE PUEDES HACER
+
+El titular te concede, en todo el mundo, de forma gratuita, no exclusiva y sin
+regalías, el derecho de:
+
+2.1. Usar el Software con cualquier propósito, personal o profesional.
+
+2.2. Estudiar y auditar el código, por tu cuenta, con otras personas o con
+     agentes de inteligencia artificial, y publicar los resultados de tus
+     auditorías.
+
+2.3. Modificar el Software y crear versiones modificadas.
+
+2.4. Compartir el Software y tus versiones modificadas, de forma gratuita y con
+     las condiciones de la sección 4.
+
+2.5. Aportar cambios al proyecto oficial, con las condiciones de la sección 8.
+
+
+3. USO PROFESIONAL Y SERVICIOS
+
+3.1. Puedes usar el Software en tu trabajo. Un jugador profesional, un coach, una
+     escuela o una empresa pueden usarlo y adaptarlo para sí mismos y para sus
+     alumnos o miembros.
+
+3.2. Puedes cobrar por tu trabajo aunque se haga con el Software o sobre él:
+     clases, coaching, revisión de manos, instalación, configuración,
+     mantenimiento, adaptaciones a medida, traducciones e integraciones. Lo que
+     cobras es tu servicio, no el Software.
+
+3.3. Un coach o una escuela puede entregar su propia versión modificada a sus
+     alumnos dentro de sus clases, aunque esas clases sean de pago. Esa versión
+     se entrega gratis, con esta licencia y con los avisos de la sección 4.3.
+
+3.4. Quien recibe una adaptación a medida la recibe con esta licencia y conserva
+     todos los derechos que ella da, también el de compartirla gratis.
+
+
+4. CONDICIONES PARA COMPARTIR
+
+Cuando compartas el Software o una versión modificada:
+
+4.1. Gratis. No cobres por la copia ni por obtenerla, descargarla, activarla,
+     actualizarla o usarla, ni por acceder a ella, tampoco como servicio en línea.
+     Un paquete, una suscripción o una membresía cuyo valor dependa
+     principalmente del Software cuenta como cobrar por él. Cobrar por las clases
+     y los servicios de la sección 3 está permitido.
+
+4.2. Con esta licencia. Incluye el texto completo de esta licencia. Las versiones
+     modificadas que compartas quedan bajo esta misma licencia. No añadas
+     condiciones que quiten a los demás alguno de los derechos que da.
+
+4.3. Con los avisos. Conserva los avisos de autoría, de licencia y de procedencia
+     del código y de la aplicación. En el uso interno basta con conservar los que
+     ya trae el Software, incluido el crédito de su pie de página.
+
+Cuando compartas públicamente una versión modificada, además:
+
+4.4. Con nombre y logo propios. Usa un nombre y un logo distintos de «aiSuited»,
+     que no se confundan con ellos.
+
+4.5. Con aviso de origen visible. Indica en la aplicación (por ejemplo, en su
+     pantalla de créditos o en su pie) y en el lugar de descarga que es una
+     versión modificada basada en aiSuited, de Ewald Mahr, con un enlace a
+     https://aisuited.app. No la presentes como la versión oficial.
+
+4.6. Con su código fuente. Pon gratis el código fuente completo de tu versión
+     modificada, bajo esta licencia, a disposición de quien reciba sus programas
+     compilados.
+
+Las copias sin cambios se pueden compartir con el nombre aiSuited.
+
+
+5. LO QUE NO SE PERMITE
+
+Salvo autorización escrita del titular, no puedes:
+
+5.1. Vender el Software o una versión modificada, ni cobrar por obtenerlos,
+     activarlos, usarlos o acceder a ellos, incluido ofrecerlos como servicio en
+     línea de pago.
+
+5.2. Incorporar el código del Software, entero o en parte, en un programa que no
+     esté bajo esta licencia: por ejemplo, un tracker comercial o de código
+     cerrado, o un parche, un complemento, un módulo o una actualización de otro
+     producto.
+
+5.3. Distribuir una copia como marca blanca: el Software, o una versión con
+     cambios mínimos o solo cosméticos (nombre, logo, colores o textos),
+     presentada como un producto propio o sin el aviso de origen.
+
+5.4. Quitar u ocultar los avisos de autoría, de licencia o de procedencia.
+
+5.5. Presentar una versión modificada como oficial o dar a entender que el
+     titular la respalda.
+
+Las autorizaciones se piden en https://aisuited.app o en el repositorio oficial.
+
+
+6. LO QUE ESTA LICENCIA NO RECLAMA
+
+6.1. El titular no reclama la propiedad de ideas, fórmulas matemáticas,
+     estadísticas habituales del poker, formatos de historiales de las salas ni
+     programas escritos de forma independiente sin copiar código del Software.
+
+6.2. Un programa independiente, también comercial, que solo se comunica con
+     aiSuited por sus interfaces documentadas (el conector MCP, los archivos
+     exportados, las reglas y paletas portables y la carpeta de personalización),
+     sin copiar ni redistribuir código del Software, no es una versión modificada
+     y no queda sujeto a esta licencia.
+
+6.3. Los temas, reglas, estilos y scripts que crees para la carpeta de
+     personalización son tuyos y los compartes con las condiciones que elijas,
+     siempre que no copien código del Software.
+
+6.4. Tus historiales de manos, tu biblioteca y tus notas son tuyos. Esta licencia
+     no da al titular ningún derecho sobre ellos.
+
+
+7. MARCA
+
+El nombre «aiSuited» y su logo no se licencian, salvo para indicar con
+veracidad el origen de una copia o de una versión modificada («basado en
+aiSuited»). Las descargas oficiales son gratuitas y se publican en
+https://aisuited.app y en el repositorio oficial, con sus sumas de verificación.
+
+
+8. APORTES
+
+8.1. Si envías un aporte al proyecto oficial (un cambio, un parche, una solicitud
+     de cambios, una traducción, un tema o una regla), aceptas que se publique bajo
+     esta licencia.
+
+8.2. Conservas tus derechos de autor y puedes usar tu aporte como quieras. Además,
+     concedes al titular una licencia mundial, perpetua, irrevocable, gratuita y
+     no exclusiva para usarlo, modificarlo, sublicenciarlo y distribuirlo, también
+     en otras ediciones de aiSuited (incluidas Party, Squad y Teams) y con otras
+     condiciones. Así un aporte puede llegar a todas las ediciones sin pedir
+     permiso de nuevo a cada autor.
+
+8.3. Declaras que tienes derecho a aportarlo, que no incluye código de terceros
+     con condiciones incompatibles con esta licencia y que no incluye datos
+     privados, como historiales de manos de otras personas.
+
+8.4. Los aportes aceptados quedan con su autoría en el historial público del
+     repositorio.
+
+
+9. FIN DE LOS DERECHOS
+
+Si incumples esta licencia, tus derechos terminan. Si es tu primer
+incumplimiento y lo corriges dentro de los 30 días siguientes a recibir aviso
+del titular, tus derechos se restablecen. Las personas que recibieron copias de
+ti conservan sus derechos mientras cumplan esta licencia.
+
+
+10. COMPONENTES DE TERCEROS Y PROCEDENCIA
+
+Estos componentes conservan su propia licencia y no quedan sujetos a esta:
+
+- Glosario de WikiPoker (ui/estudio/glosario.json): Creative Commons
+  Atribución-CompartirIgual 4.0 (CC BY-SA 4.0), con su fuente indicada en el
+  archivo.
+- Tipografías Plus Jakarta Sans, Space Grotesk y Geist (ui/fonts/): SIL Open
+  Font License 1.1, cuyos textos están junto a cada fuente.
+- Biblioteca rar-reader: licencia BSD de dos cláusulas, con su aviso en
+  escritorio/licencias/rar-reader/.
+- Paletas oficiales de ui/temas/: dominio público (CC0 1.0), como indica cada
+  archivo.
+- Las dependencias de Rust listadas en Cargo.lock y los componentes de Tauri y
+  WebView: cada uno con su licencia.
+
+Los lectores de historiales y los cálculos adaptados del motor de aiSuited son
+obra del mismo titular y se publican bajo esta licencia
+(escritorio/LICENSE-MOTOR). El material de cristal líquido de ui/vidrio.css y
+ui/vidrio.js se adaptó de Control App y se publica bajo esta licencia con
+autorización de su titular.
+
+
+11. SIN GARANTÍA
+
+EL SOFTWARE SE ENTREGA «TAL CUAL», SIN GARANTÍAS DE NINGÚN TIPO, EXPRESAS O
+IMPLÍCITAS, INCLUIDAS LAS DE COMERCIABILIDAD, IDONEIDAD PARA UN FIN DETERMINADO Y
+NO INFRACCIÓN. EN NINGÚN CASO EL TITULAR NI LOS AUTORES DE LOS APORTES SERÁN
+RESPONSABLES DE RECLAMACIONES, DAÑOS U OTRAS OBLIGACIONES, YA SEA POR CONTRATO,
+POR ACTO ILÍCITO O POR OTRA CAUSA, DERIVADOS DEL SOFTWARE O DE SU USO, O
+RELACIONADOS CON ELLOS.
+
+
+12. VERSIONES DE ESTA LICENCIA
+
+El titular puede publicar nuevas versiones de esta licencia. Cada copia sigue
+bajo la versión con que la recibiste; si quieres, puedes acogerte a una versión
+posterior. Esta versión en español es la que vale; las traducciones son de
+referencia.

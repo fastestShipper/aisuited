@@ -1,0 +1,899 @@
+{
+  "edition": "2026.12.08",
+  "lang": "es",
+  "source": "WikiPoker · Volumen 17 · v1.1",
+  "url": "https://github.com/fastestShipper/WikiPoker/blob/v1.1/content/17_glosario.md",
+  "license": "CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/",
+  "entries": [
+    {
+      "id": "action",
+      "title": "Action",
+      "text": "Acción que corresponde a un jugador o actividad de apuestas; su sentido depende del contexto."
+    },
+    {
+      "id": "ante",
+      "title": "Ante",
+      "text": "Aportación obligatoria independiente de las ciegas. Puede pagarse individualmente o concentrarse en un asiento según las reglas."
+    },
+    {
+      "id": "big-blind-ante",
+      "title": "Big blind ante",
+      "text": "Ante de la mesa pagado por la ciega grande. El procedimiento con stacks insuficientes debe verificarse."
+    },
+    {
+      "id": "blind",
+      "title": "Blind",
+      "text": "Apuesta forzosa antes de conocer las cartas. Small blind y big blind también designan posiciones."
+    },
+    {
+      "id": "button",
+      "title": "Button",
+      "text": "Marcador del repartidor teórico. Ayuda a determinar el orden, pero no es automáticamente la última acción en toda variante o situación."
+    },
+    {
+      "id": "bring-in",
+      "title": "Bring-in",
+      "text": "Apuesta obligatoria inicial de ciertas variantes de stud, asignada mediante las cartas expuestas y las reglas del juego."
+    },
+    {
+      "id": "buy-in",
+      "title": "Buy-in",
+      "text": "Importe de entrada. En torneos debe distinguirse la parte destinada a premios de comisiones y otros componentes."
+    },
+    {
+      "id": "cash-game",
+      "title": "Cash game",
+      "text": "Partida en la que las fichas representan importes monetarios conforme a las reglas de la mesa."
+    },
+    {
+      "id": "cap",
+      "title": "Cap",
+      "text": "Límite que puede referirse a rake, número de apuestas o cantidad máxima arriesgada. Debe especificarse cuál."
+    },
+    {
+      "id": "effective-stack",
+      "title": "Effective stack",
+      "text": "Cantidad que dos jugadores pueden enfrentarse mutuamente. En multiway no existe siempre un único efectivo útil para todos los botes."
+    },
+    {
+      "id": "freezeout",
+      "title": "Freezeout",
+      "text": "Torneo sin nuevas entradas del jugador eliminado, salvo que el reglamento utilice el término de otra forma."
+    },
+    {
+      "id": "re-entry",
+      "title": "Re-entry",
+      "text": "Nueva entrada conforme a las condiciones del evento después de terminar una participación anterior."
+    },
+    {
+      "id": "rebuy",
+      "title": "Rebuy",
+      "text": "Compra adicional de fichas bajo condiciones específicas. No es necesariamente equivalente a re-entry."
+    },
+    {
+      "id": "add-on",
+      "title": "Add-on",
+      "text": "Compra adicional de fichas permitida en un momento o condición definidos por un torneo."
+    },
+    {
+      "id": "straddle",
+      "title": "Straddle",
+      "text": "Apuesta ciega adicional cuya posición y efectos sobre la acción dependen de las reglas de la mesa."
+    },
+    {
+      "id": "table-stakes",
+      "title": "Table stakes",
+      "text": "Principio por el que se juega con las fichas disponibles para la mano, sin añadir arbitrariamente dinero a mitad de ella."
+    },
+    {
+      "id": "side-pot",
+      "title": "Side pot",
+      "text": "Bote separado disputado solo por quienes igualaron su nivel de aportación."
+    },
+    {
+      "id": "uncalled-bet",
+      "title": "Uncalled bet",
+      "text": "Parte de una apuesta no igualada; normalmente se devuelve, no se adjudica como beneficio contra nadie."
+    },
+    {
+      "id": "rake",
+      "title": "Rake",
+      "text": "Comisión del organizador sobre el juego, cuya estructura puede variar por formato, bote y sala."
+    },
+    {
+      "id": "dead-money",
+      "title": "Dead money",
+      "text": "Fichas ya presentes que pueden ganarse; no significa dinero sin dueño ni ausencia de costes anteriores."
+    },
+    {
+      "id": "check",
+      "title": "Check",
+      "text": "Pasar sin apostar cuando no hay una apuesta pendiente que igualar."
+    },
+    {
+      "id": "bet",
+      "title": "Bet",
+      "text": "Primera apuesta de una ronda cuando la acción permite abrirla."
+    },
+    {
+      "id": "call",
+      "title": "Call",
+      "text": "Igualar el importe pendiente, limitado por el stack si se está all-in."
+    },
+    {
+      "id": "raise",
+      "title": "Raise",
+      "text": "Aumentar una apuesta previa. El mínimo y la reapertura dependen de las reglas y del tamaño de la subida anterior."
+    },
+    {
+      "id": "fold",
+      "title": "Fold",
+      "text": "Abandonar la mano y la posibilidad de ganar los botes de los que se era participante."
+    },
+    {
+      "id": "open-raise-rfi",
+      "title": "Open-raise / RFI",
+      "text": "Primera subida voluntaria en un bote aún no abierto por una subida."
+    },
+    {
+      "id": "limp",
+      "title": "Limp",
+      "text": "Entrar pagando la ciega grande sin subir cuando no existe una subida previa."
+    },
+    {
+      "id": "overlimp",
+      "title": "Overlimp",
+      "text": "Pagar después de uno o más limpers sin subir."
+    },
+    {
+      "id": "isolation-raise",
+      "title": "Isolation raise",
+      "text": "Subida que busca jugar un bote favorable contra un participante concreto; no garantiza quedar heads-up."
+    },
+    {
+      "id": "3-bet",
+      "title": "3-bet",
+      "text": "Resubida a una primera subida. La ciega grande cuenta como primera apuesta en la nomenclatura preflop habitual."
+    },
+    {
+      "id": "4-bet",
+      "title": "4-bet",
+      "text": "Nueva subida después de una 3-bet."
+    },
+    {
+      "id": "squeeze",
+      "title": "Squeeze",
+      "text": "Resubida después de una apertura y al menos un call."
+    },
+    {
+      "id": "cold-call",
+      "title": "Cold call",
+      "text": "Call de una subida sin haber realizado la aportación voluntaria previa relevante; las definiciones estadísticas exactas deben revisarse."
+    },
+    {
+      "id": "continuation-bet",
+      "title": "Continuation bet",
+      "text": "Apuesta del agresor previo en la calle siguiente bajo las condiciones definidas por el análisis o tracker."
+    },
+    {
+      "id": "delayed-c-bet",
+      "title": "Delayed c-bet",
+      "text": "Apuesta de continuación pospuesta tras no apostar la primera calle disponible."
+    },
+    {
+      "id": "donk-bet",
+      "title": "Donk bet",
+      "text": "Apuesta del jugador que no fue el agresor de la calle anterior, antes de que ese agresor actúe en la nueva calle."
+    },
+    {
+      "id": "probe",
+      "title": "Probe",
+      "text": "Ataque de una calle posterior tras un check del agresor previo; conviene fijar posición y secuencia para estadísticas."
+    },
+    {
+      "id": "stab",
+      "title": "Stab",
+      "text": "Apuesta oportunista tras recibir checks. No tiene una definición estadística única entre productos."
+    },
+    {
+      "id": "check-raise",
+      "title": "Check-raise",
+      "text": "Pasar y después subir una apuesta de otro jugador en la misma ronda."
+    },
+    {
+      "id": "barrel",
+      "title": "Barrel",
+      "text": "Apuesta en una calle posterior de una secuencia agresiva; double y triple barrel indican continuidad entre calles."
+    },
+    {
+      "id": "float",
+      "title": "Float",
+      "text": "Call con intención de aprovechar decisiones futuras; no implica necesariamente ausencia total de equity actual."
+    },
+    {
+      "id": "block-bet",
+      "title": "Block bet",
+      "text": "Apuesta pequeña que intenta fijar un precio o capturar valor fino. El nombre no garantiza que sea correcta."
+    },
+    {
+      "id": "air",
+      "title": "Air",
+      "text": "Mano con poco valor de showdown en el contexto concreto; no significa exactamente cero equity en todas las calles."
+    },
+    {
+      "id": "backdoor",
+      "title": "Backdoor",
+      "text": "Proyecto que necesita completar condiciones en las dos calles restantes, como dos cartas sucesivas del mismo palo."
+    },
+    {
+      "id": "bluffcatcher",
+      "title": "Bluffcatcher",
+      "text": "Mano que vence a los faroles considerados y pierde contra el rango de valor relevante."
+    },
+    {
+      "id": "combo-draw",
+      "title": "Combo draw",
+      "text": "Mano con varias formas de mejorar, como proyecto de color y escalera; los outs compartidos no se suman dos veces."
+    },
+    {
+      "id": "counterfeit",
+      "title": "Counterfeit",
+      "text": "Carta que reduce la utilidad relativa de una combinación, especialmente en lows y manos que dependían de un componente específico."
+    },
+    {
+      "id": "dominated-hand",
+      "title": "Dominated hand",
+      "text": "Mano cuyo potencial favorable se solapa de forma desventajosa con el de otra, como un as con peor kicker."
+    },
+    {
+      "id": "draw",
+      "title": "Draw",
+      "text": "Proyecto de mejora a una mano determinada. Su rentabilidad depende de precio, limpieza de outs y acciones futuras."
+    },
+    {
+      "id": "flush-draw",
+      "title": "Flush draw",
+      "text": "Proyecto de color. Debe indicarse si es al máximo y cómo exige utilizar cartas la variante."
+    },
+    {
+      "id": "gutshot",
+      "title": "Gutshot",
+      "text": "Proyecto de escalera con un rango interior necesario en la descripción estándar de Hold’em."
+    },
+    {
+      "id": "open-ended-straight-draw",
+      "title": "Open-ended straight draw",
+      "text": "Proyecto con completaciones en ambos extremos; no siempre todos sus outs son ganadores."
+    },
+    {
+      "id": "double-gutshot",
+      "title": "Double gutshot",
+      "text": "Dos huecos distintos que pueden completar una escalera, sujetos a card removal y calidad de los outs."
+    },
+    {
+      "id": "wrap",
+      "title": "Wrap",
+      "text": "Proyecto de Omaha en el que varias combinaciones de cartas propias generan numerosas completaciones de escalera."
+    },
+    {
+      "id": "kicker",
+      "title": "Kicker",
+      "text": "Carta secundaria que puede desempatar manos de la misma categoría cuando entra en las mejores cinco cartas."
+    },
+    {
+      "id": "nuts",
+      "title": "Nuts",
+      "text": "Mejor mano posible según las cartas conocidas y las reglas en ese momento; no garantiza conservarla en otra calle."
+    },
+    {
+      "id": "nut-potential",
+      "title": "Nut potential",
+      "text": "Capacidad de formar manos máximas en runouts futuros, distinta de la fuerza actual."
+    },
+    {
+      "id": "redraw",
+      "title": "Redraw",
+      "text": "Posibilidad adicional de mejorar una mano hecha o recuperar ventaja frente a una mejora rival."
+    },
+    {
+      "id": "rainbow",
+      "title": "Rainbow",
+      "text": "Textura con palos distintos en el flop, sin proyecto inmediato de color de dos cartas propias en Hold’em."
+    },
+    {
+      "id": "two-tone",
+      "title": "Two-tone",
+      "text": "Flop con dos cartas de un palo y una de otro."
+    },
+    {
+      "id": "monotone",
+      "title": "Monotone",
+      "text": "Flop con sus tres cartas del mismo palo."
+    },
+    {
+      "id": "paired-board",
+      "title": "Paired board",
+      "text": "Board que contiene al menos un rango repetido."
+    },
+    {
+      "id": "connected-board",
+      "title": "Connected board",
+      "text": "Textura cuyos rangos facilitan escaleras o proyectos cercanos; es una clasificación gradual, no binaria universal."
+    },
+    {
+      "id": "runout",
+      "title": "Runout",
+      "text": "Secuencia de cartas comunitarias posteriores. En análisis puede referirse a una carta o a toda la continuación."
+    },
+    {
+      "id": "ev",
+      "title": "EV",
+      "text": "Valor esperado: promedio ponderado de resultados posibles bajo un modelo."
+    },
+    {
+      "id": "chip-ev-cev",
+      "title": "Chip EV / cEV",
+      "text": "Valor esperado expresado en fichas, sin una transformación no lineal a premios."
+    },
+    {
+      "id": "money-ev-ev",
+      "title": "Money EV / $EV",
+      "text": "Valor esperado monetario, por ejemplo después de valorar posiciones finales de un torneo."
+    },
+    {
+      "id": "equity",
+      "title": "Equity",
+      "text": "Fracción esperada del bote adjudicada al showdown bajo rangos, cartas y reglas definidos."
+    },
+    {
+      "id": "equity-realization",
+      "title": "Equity realization",
+      "text": "Relación entre lo que una mano consigue mediante acciones y una referencia de equity; su definición exacta debe declararse."
+    },
+    {
+      "id": "pot-odds",
+      "title": "Pot odds",
+      "text": "Relación entre el coste adicional de continuar y la recompensa disputada; en un call terminal produce un umbral de equity."
+    },
+    {
+      "id": "implied-odds",
+      "title": "Implied odds",
+      "text": "Valor esperado de ganancias futuras que no están todavía en el bote."
+    },
+    {
+      "id": "reverse-implied-odds",
+      "title": "Reverse implied odds",
+      "text": "Riesgo de pérdidas futuras cuando una mejora aparente sigue dominada o conduce a pagos negativos."
+    },
+    {
+      "id": "fold-equity",
+      "title": "Fold equity",
+      "text": "Componente del EV que depende de que los rivales abandonen, no una cantidad de outs."
+    },
+    {
+      "id": "alpha",
+      "title": "Alpha",
+      "text": "Frecuencia de fold de indiferencia de un farol sin equity en un modelo definido de riesgo y recompensa."
+    },
+    {
+      "id": "mdf",
+      "title": "MDF",
+      "text": "Frecuencia mínima de defensa de un modelo simplificado para impedir beneficio automático a ciertos faroles; no una obligación universal de call."
+    },
+    {
+      "id": "spr",
+      "title": "SPR",
+      "text": "Relación entre stack efectivo restante y bote, medida en un punto de la mano."
+    },
+    {
+      "id": "geometric-sizing",
+      "title": "Geometric sizing",
+      "text": "Secuencia de apuestas con una fracción constante del bote que produce una trayectoria concreta de crecimiento."
+    },
+    {
+      "id": "weighted-combo",
+      "title": "Weighted combo",
+      "text": "Combinación de cartas multiplicada por su frecuencia de llegada o de acción."
+    },
+    {
+      "id": "card-removal",
+      "title": "Card removal",
+      "text": "Reducción de combinaciones posibles por cartas conocidas."
+    },
+    {
+      "id": "variance",
+      "title": "Variance",
+      "text": "Dispersión de resultados respecto a su media; no es sinónimo de mala suerte ni de error estratégico."
+    },
+    {
+      "id": "standard-deviation",
+      "title": "Standard deviation",
+      "text": "Raíz de la varianza, expresada en las unidades del resultado medido."
+    },
+    {
+      "id": "standard-error",
+      "title": "Standard error",
+      "text": "Incertidumbre de una estimación como una media, bajo supuestos de muestreo; no es la volatilidad de una mano."
+    },
+    {
+      "id": "winrate",
+      "title": "Winrate",
+      "text": "Tasa de ganancias definida sobre una unidad de volumen, normalmente bb/100 en cash."
+    },
+    {
+      "id": "roi",
+      "title": "ROI",
+      "text": "Beneficio dividido por inversión; debe especificar comisiones, reentradas, premios y periodo."
+    },
+    {
+      "id": "bb-100",
+      "title": "bb/100",
+      "text": "Ciegas grandes de ganancia por cien manos. No debe confundirse con big bets de limit."
+    },
+    {
+      "id": "all-in-adjusted",
+      "title": "All-in adjusted",
+      "text": "Ajuste que sustituye ciertos resultados all-in por valores de equity según el programa; no elimina toda la varianza."
+    },
+    {
+      "id": "range",
+      "title": "Range",
+      "text": "Distribución de combinaciones privadas compatibles con información y acciones, no solo una lista sin pesos."
+    },
+    {
+      "id": "range-advantage",
+      "title": "Range advantage",
+      "text": "Ventaja de una distribución frente a otra según una métrica; no identifica por sí sola el tamaño óptimo."
+    },
+    {
+      "id": "nut-advantage",
+      "title": "Nut advantage",
+      "text": "Mayor presencia relativa de manos muy fuertes o máximas relevantes para la presión del nodo."
+    },
+    {
+      "id": "capped-range",
+      "title": "Capped range",
+      "text": "Rango al que le faltan ciertas manos superiores por la secuencia o el modelo; no significa automáticamente débil."
+    },
+    {
+      "id": "polarized-range",
+      "title": "Polarized range",
+      "text": "Distribución de apuesta concentrada en manos fuertes y faroles, con menos peso de manos intermedias."
+    },
+    {
+      "id": "merged-range",
+      "title": "Merged range",
+      "text": "Distribución de apuesta que incluye una banda continua más amplia de manos con valor relativo."
+    },
+    {
+      "id": "linear-range",
+      "title": "Linear range",
+      "text": "Selección aproximadamente ordenada desde las manos más fuertes hacia otras menos fuertes en el contexto."
+    },
+    {
+      "id": "indifference",
+      "title": "Indifference",
+      "text": "Igualdad de valor entre acciones para un tipo de mano dentro de un modelo."
+    },
+    {
+      "id": "mixed-strategy",
+      "title": "Mixed strategy",
+      "text": "Uso probabilístico de varias acciones. No significa tomar decisiones aleatorias sin estructura."
+    },
+    {
+      "id": "nash-equilibrium",
+      "title": "Nash equilibrium",
+      "text": "Perfil en el que ningún jugador puede mejorar unilateralmente su utilidad manteniendo fijas las estrategias de los demás."
+    },
+    {
+      "id": "gto",
+      "title": "GTO",
+      "text": "Etiqueta habitual para estrategias orientadas al equilibrio; conviene especificar juego, aproximaciones y métrica de precisión."
+    },
+    {
+      "id": "best-response",
+      "title": "Best response",
+      "text": "Estrategia que maximiza utilidad contra una estrategia rival fijada."
+    },
+    {
+      "id": "exploitability",
+      "title": "Exploitability",
+      "text": "Vulnerabilidad a una respuesta adversaria óptima, cuya definición y normalización dependen del juego."
+    },
+    {
+      "id": "exploit",
+      "title": "Exploit",
+      "text": "Desviación elegida para aprovechar un error o patrón rival identificado, con exposición a errores de modelo o contraadaptación."
+    },
+    {
+      "id": "counterexploit",
+      "title": "Counterexploit",
+      "text": "Respuesta que aprovecha la vulnerabilidad creada por una desviación del oponente."
+    },
+    {
+      "id": "blocker",
+      "title": "Blocker",
+      "text": "Carta propia que elimina combos rivales relevantes. Puede mejorar o empeorar una acción según lo que retire."
+    },
+    {
+      "id": "unblocker",
+      "title": "Unblocker",
+      "text": "Ausencia de una carta que preserva combinaciones adversarias deseadas, como faroles contra nuestro call."
+    },
+    {
+      "id": "balance",
+      "title": "Balance",
+      "text": "Organización de acciones y rangos que limita respuestas rentables del rival; no equivale a usar frecuencias iguales."
+    },
+    {
+      "id": "metagame",
+      "title": "Metagame",
+      "text": "Contexto de expectativas, historia y adaptación que cambia cómo se interpretan o eligen estrategias."
+    },
+    {
+      "id": "leveling",
+      "title": "Leveling",
+      "text": "Razonamiento sobre lo que otro cree que creemos. Sin evidencia puede convertirse en una cadena de suposiciones vacía."
+    },
+    {
+      "id": "robust-exploit",
+      "title": "Robust exploit",
+      "text": "Adaptación que mantiene un desempeño aceptable frente a varios modelos plausibles del rival."
+    },
+    {
+      "id": "reversion-trigger",
+      "title": "Reversion trigger",
+      "text": "Condición previamente definida para reducir o retirar un exploit al cambiar la evidencia."
+    },
+    {
+      "id": "bubble",
+      "title": "Bubble",
+      "text": "Frontera próxima a un premio o salto relevante. Su presión depende de todos los stacks y pagos."
+    },
+    {
+      "id": "icm",
+      "title": "ICM",
+      "text": "Modelo de valoración de fichas mediante probabilidades de posiciones finales basadas en stacks, con supuestos específicos."
+    },
+    {
+      "id": "bubble-factor",
+      "title": "Bubble factor",
+      "text": "Relación entre daño y beneficio monetario de escenarios comparables; no es una constante personal."
+    },
+    {
+      "id": "risk-premium",
+      "title": "Risk premium",
+      "text": "Equity adicional requerida respecto al precio de fichas por una valoración no lineal de resultados, cuando se define así el spot."
+    },
+    {
+      "id": "fgs",
+      "title": "FGS",
+      "text": "Simulación de juego futuro para valorar secuencias de posiciones, ciegas y decisiones antes de una valoración terminal."
+    },
+    {
+      "id": "pay-jump",
+      "title": "Pay jump",
+      "text": "Aumento de premio entre posiciones de eliminación."
+    },
+    {
+      "id": "coverage",
+      "title": "Coverage",
+      "text": "Capacidad de eliminar a un rival al tener un stack suficiente para enfrentarlo; es una relación entre jugadores."
+    },
+    {
+      "id": "bounty",
+      "title": "Bounty",
+      "text": "Premio asociado a eliminar a un participante según las reglas del evento."
+    },
+    {
+      "id": "pko",
+      "title": "PKO",
+      "text": "Formato de eliminación progresiva en el que una parte de la recompensa puede aumentar la cabeza del ganador de la mano."
+    },
+    {
+      "id": "mystery-bounty",
+      "title": "Mystery bounty",
+      "text": "Formato en el que ciertos premios de eliminación se revelan mediante un mecanismo definido por el torneo."
+    },
+    {
+      "id": "satellite",
+      "title": "Satellite",
+      "text": "Clasificatorio cuyo premio puede ser una entrada o asiento, a menudo con pagos iguales a varios clasificados."
+    },
+    {
+      "id": "seat-equity",
+      "title": "Seat equity",
+      "text": "Probabilidad o valor de obtener uno de esos asientos bajo un modelo."
+    },
+    {
+      "id": "chip-leader",
+      "title": "Chip leader",
+      "text": "Jugador con más fichas en el ámbito indicado: mesa o torneo. No son necesariamente la misma persona."
+    },
+    {
+      "id": "short-stack",
+      "title": "Short stack",
+      "text": "Stack pequeño respecto a ciegas, rivales o estructura; no tiene un umbral universal."
+    },
+    {
+      "id": "push-fold",
+      "title": "Push/fold",
+      "text": "Modelo o estrategia que restringe ciertas decisiones a all-in o fold."
+    },
+    {
+      "id": "reshove",
+      "title": "Reshove",
+      "text": "All-in por encima de una apertura o apuesta previa."
+    },
+    {
+      "id": "min-cash",
+      "title": "Min-cash",
+      "text": "Premio más pequeño dentro de una estructura de cobros."
+    },
+    {
+      "id": "deal",
+      "title": "Deal",
+      "text": "Acuerdo de reparto permitido por el evento. Su valoración necesita premios, stacks y términos completos."
+    },
+    {
+      "id": "abi",
+      "title": "ABI",
+      "text": "Entrada media de torneos, con una convención explícita sobre comisiones y reentradas."
+    },
+    {
+      "id": "itm",
+      "title": "ITM",
+      "text": "Proporción de participaciones que alcanzan premio. No determina por sí sola la rentabilidad."
+    },
+    {
+      "id": "hand-history",
+      "title": "Hand history",
+      "text": "Registro de una mano con acciones y otros datos disponibles; su formato y permisos dependen de la plataforma."
+    },
+    {
+      "id": "tracker",
+      "title": "Tracker",
+      "text": "Software que organiza historiales y calcula resultados o estadísticas."
+    },
+    {
+      "id": "hud",
+      "title": "HUD",
+      "text": "Presentación de estadísticas durante la partida, solo utilizable donde las reglas lo permitan."
+    },
+    {
+      "id": "mda",
+      "title": "MDA",
+      "text": "Mass Data Analysis: análisis agregado de un conjunto amplio de manos o decisiones con una población y metodología definidas."
+    },
+    {
+      "id": "opportunity",
+      "title": "Opportunity",
+      "text": "Situación en la que una acción podía ocurrir; determina el denominador de una frecuencia."
+    },
+    {
+      "id": "vpip",
+      "title": "VPIP",
+      "text": "Frecuencia de inversión voluntaria preflop según la definición del programa; excluye normalmente aportaciones forzosas por sí solas."
+    },
+    {
+      "id": "pfr",
+      "title": "PFR",
+      "text": "Frecuencia de manos con subida preflop según el denominador utilizado."
+    },
+    {
+      "id": "af",
+      "title": "AF",
+      "text": "Factor de agresión, comúnmente apuestas más subidas dividido por calls, bajo la convención indicada."
+    },
+    {
+      "id": "afq",
+      "title": "AFq",
+      "text": "Frecuencia de agresión con un denominador diferente de AF; no es intercambiable con él."
+    },
+    {
+      "id": "wtsd",
+      "title": "WTSD",
+      "text": "Frecuencia de llegar al showdown desde una población de manos definida, habitualmente las que vieron flop en Hold’em."
+    },
+    {
+      "id": "wwsf",
+      "title": "WWSF",
+      "text": "Frecuencia de ganar la mano entre las que vieron flop, con matices de implementación."
+    },
+    {
+      "id": "nodelock",
+      "title": "Nodelock",
+      "text": "Restricción impuesta a la estrategia de uno o varios nodos antes de recalcular respuestas."
+    },
+    {
+      "id": "frequency-lock",
+      "title": "Frequency lock",
+      "text": "Restricción sobre frecuencias agregadas, que no necesariamente fija cada combo."
+    },
+    {
+      "id": "tree-abstraction",
+      "title": "Tree abstraction",
+      "text": "Reducción del conjunto de acciones o estados representados; puede cambiar la solución."
+    },
+    {
+      "id": "information-set",
+      "title": "Information set",
+      "text": "Conjunto de situaciones que un jugador no puede distinguir con la información que posee."
+    },
+    {
+      "id": "counterfactual-regret",
+      "title": "Counterfactual regret",
+      "text": "Medida de pérdida por no haber utilizado una acción alternativa con una ponderación contrafactual específica."
+    },
+    {
+      "id": "cfr",
+      "title": "CFR",
+      "text": "Familia de algoritmos que utiliza minimización de arrepentimiento contrafactual para aprender estrategias en juegos extensivos."
+    },
+    {
+      "id": "qre",
+      "title": "QRE",
+      "text": "Equilibrio de respuesta cuantal: modelo de respuestas probabilísticas relacionadas con utilidades y un parámetro de sensibilidad."
+    },
+    {
+      "id": "holdout",
+      "title": "Holdout",
+      "text": "Datos separados para evaluar una hipótesis que no se utilizó para seleccionarlos o diseñarla."
+    },
+    {
+      "id": "shrinkage",
+      "title": "Shrinkage",
+      "text": "Regularización de estimaciones hacia una referencia, especialmente útil con muestras pequeñas o muchos segmentos."
+    },
+    {
+      "id": "bootstrap",
+      "title": "Bootstrap",
+      "text": "Remuestreo para estudiar la distribución de una estimación; debe respetar la estructura de dependencia relevante."
+    },
+    {
+      "id": "drift",
+      "title": "Drift",
+      "text": "Cambio temporal de distribución, comportamiento o condiciones del entorno."
+    },
+    {
+      "id": "off-policy-evaluation",
+      "title": "Off-policy evaluation",
+      "text": "Estimación del desempeño de una política distinta de la que produjo los datos, bajo supuestos exigentes."
+    },
+    {
+      "id": "selection-bias",
+      "title": "Selection bias",
+      "text": "Distorsión creada por cómo entran observaciones en la muestra, como estudiar únicamente manos mostradas."
+    },
+    {
+      "id": "simpsons-paradox",
+      "title": "Simpson’s paradox",
+      "text": "Cambio o inversión en una asociación agregada debido a la composición de subgrupos."
+    },
+    {
+      "id": "leakage",
+      "title": "Leakage",
+      "text": "Uso accidental de información de evaluación o futura durante la construcción del modelo o hipótesis."
+    },
+    {
+      "id": "lowball",
+      "title": "Lowball",
+      "text": "Familia de juegos que premia manos bajas conforme a un orden específico; ace-to-five y deuce-to-seven no coinciden."
+    },
+    {
+      "id": "wheel",
+      "title": "Wheel",
+      "text": "A2345, cuyo valor depende del juego: escalera alta al cinco o low máximo en determinadas variantes."
+    },
+    {
+      "id": "scoop",
+      "title": "Scoop",
+      "text": "Ganar todas las partes relevantes de un bote dividido."
+    },
+    {
+      "id": "quartering",
+      "title": "Quartering",
+      "text": "Recibir aproximadamente un cuarto de un bote al compartir una mitad y perder la otra, en un reparto estándar."
+    },
+    {
+      "id": "freeroll",
+      "title": "Freeroll",
+      "text": "Puede nombrar un torneo sin entrada monetaria o una situación estratégica con potencial adicional sin una desventaja simétrica; son sentidos distintos."
+    },
+    {
+      "id": "pat-hand",
+      "title": "Pat hand",
+      "text": "Mano que un jugador conserva sin pedir cartas en una ronda de descarte."
+    },
+    {
+      "id": "snow",
+      "title": "Snow",
+      "text": "Representación de una mano fuerte en draw mediante una línea como quedarse pat con una mano inadecuada para el showdown."
+    },
+    {
+      "id": "upcard",
+      "title": "Upcard",
+      "text": "Carta privada de un jugador que está expuesta a los demás en variantes como stud."
+    },
+    {
+      "id": "dead-card",
+      "title": "Dead card",
+      "text": "Carta conocida que ya no puede aparecer en futuros repartos relevantes."
+    },
+    {
+      "id": "bomb-pot",
+      "title": "Bomb pot",
+      "text": "Mano con una aportación colectiva y un comienzo de acción alterado, frecuentemente directamente en flop; exige reglas propias."
+    },
+    {
+      "id": "run-it-twice",
+      "title": "Run it twice",
+      "text": "Repartir dos continuaciones para dividir un bote ya establecido, donde esté permitido y acordado."
+    },
+    {
+      "id": "rta",
+      "title": "RTA",
+      "text": "Asistencia en tiempo real para decidir jugadas. Su prohibición y alcance deben revisarse en las normas aplicables."
+    },
+    {
+      "id": "collusion",
+      "title": "Collusion",
+      "text": "Cooperación indebida entre jugadores que deberían competir independientemente."
+    },
+    {
+      "id": "ghosting",
+      "title": "Ghosting",
+      "text": "Intervención de otra persona en decisiones de una cuenta o jugador durante la partida, según el uso habitual del término."
+    },
+    {
+      "id": "multi-accounting",
+      "title": "Multi-accounting",
+      "text": "Uso de múltiples cuentas en condiciones prohibidas por el operador."
+    },
+    {
+      "id": "datamining",
+      "title": "Datamining",
+      "text": "Recopilación de historiales de manos no jugadas por el usuario u otras extracciones amplias; los permisos no deben darse por supuestos."
+    },
+    {
+      "id": "staking",
+      "title": "Staking",
+      "text": "Financiación de entradas o juego a cambio de una participación en resultados bajo un acuerdo."
+    },
+    {
+      "id": "makeup",
+      "title": "Makeup",
+      "text": "Saldo contractual de pérdidas pendientes de compensación con beneficios futuros; su efecto depende del contrato, no de una definición coloquial universal."
+    },
+    {
+      "id": "markup",
+      "title": "Markup",
+      "text": "Multiplicador sobre el coste nominal de una participación vendida; no garantiza que el comprador tenga EV positivo."
+    },
+    {
+      "id": "tilt",
+      "title": "Tilt",
+      "text": "Deterioro de decisiones asociado a estados emocionales o de autorregulación, sin que todo error estratégico sea tilt."
+    },
+    {
+      "id": "stop-loss",
+      "title": "Stop-loss",
+      "text": "Límite operativo de pérdidas definido previamente; no cambia la probabilidad de la siguiente carta."
+    },
+    {
+      "id": "shot-taking",
+      "title": "Shot-taking",
+      "text": "Prueba controlada de un nivel o juego de mayor exposición, con criterios de entrada y retirada."
+    },
+    {
+      "id": "table-selection",
+      "title": "Table selection",
+      "text": "Elección legítima de condiciones de juego favorables dentro de las reglas del entorno."
+    },
+    {
+      "id": "game-integrity",
+      "title": "Game integrity",
+      "text": "Conjunto de prácticas y controles que protege la competencia independiente y el cumplimiento de reglas."
+    }
+  ]
+}

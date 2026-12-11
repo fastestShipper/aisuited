@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="grafito" data-play-state="checking" data-active-view="resumen" data-library="loading">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>aiSuited · Revisión pospartida</title>
+  <!-- vidrio.css: el material de cristal (reutilizado de Control App). Va antes que el tema. -->
+  <link rel="stylesheet" href="vidrio.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="study.css">
+  <script src="edicion.js" defer></script>
+  <script src="vidrio.js" defer></script>
+  <script src="locale.js" defer></script>
+  <script src="metric-locales.js" defer></script>
+  <script src="montos.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="study.js" defer></script>
+  <script src="recalculo.js" defer></script>
+  <script src="curva.js" defer></script>
+  <script src="apariencia.js" defer></script>
+  <script src="personalizacion.js" defer></script>
+  <script src="workspace.js" defer></script>
+  <script src="perfiles.js" defer></script>
+  <link rel="stylesheet" href="sesiones.css">
+  <script src="sesiones.js" defer></script>
+  <script src="marcas.js" defer></script>
+  <script src="pedido.js" defer></script>
+  <script src="inicio.js" defer></script>
+  <script src="presentacion.js" defer></script>
+  <link rel="stylesheet" href="estudio/lector.css">
+  <script src="estudio/lector.js" defer></script>
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="ic-grafico" viewBox="0 0 24 24"><path d="M4 4v16h16"/><path d="m7.5 15 3.5-4 3 2.5L19 8"/></symbol>
+    <symbol id="ic-calendario" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M8 3v4M16 3v4M4 10h16"/></symbol>
+    <symbol id="ic-cartas" viewBox="0 0 24 24"><rect x="3.5" y="6.5" width="10" height="14" rx="2" transform="rotate(-9 8.5 13.5)"/><rect x="10.5" y="3.5" width="10" height="14" rx="2" transform="rotate(9 15.5 10.5)"/></symbol>
+    <symbol id="ic-barras" viewBox="0 0 24 24"><path d="M4 20h16M7 20v-7M12 20V5M17 20V10"/></symbol>
+    <symbol id="ic-replay" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M10.2 8.6v6.8l5.6-3.4z"/></symbol>
+    <symbol id="ic-biblioteca" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v6c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 12v6c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8v-6"/></symbol>
+    <symbol id="ic-ayuda" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.7 2.2c-.8.5-1.3 1-1.3 2M12 16.8v.2"/></symbol>
+    <symbol id="ic-importar" viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="ic-marcador" viewBox="0 0 24 24"><path d="M7 4h10a1 1 0 0 1 1 1v15l-6-4.2L6 20V5a1 1 0 0 1 1-1z"/></symbol>
+    <symbol id="ic-continuar" viewBox="0 0 24 24"><path d="M6 5.5v13l9.5-6.5zM18.5 5.5v13"/></symbol>
+    <symbol id="ic-cristal" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5"/><path d="M8.5 13.5l5-5M12 16l4-4"/></symbol>
+    <symbol id="ic-luna" viewBox="0 0 24 24"><path d="M20 14.2A8 8 0 0 1 9.8 4 8 8 0 1 0 20 14.2z"/></symbol>
+    <symbol id="ic-sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.8"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></symbol>
+    <symbol id="ic-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="ic-filtro" viewBox="0 0 24 24"><path d="M4 5h16l-6.2 7.2v5.3L10.2 19v-6.8z"/></symbol>
+    <symbol id="ic-mas" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="ic-descargar" viewBox="0 0 24 24"><path d="M12 4v11M8 11l4 4 4-4M5 20h14"/></symbol>
+    <symbol id="ic-libro" viewBox="0 0 24 24"><path d="M5 5.5A1.5 1.5 0 0 1 6.5 4H19v13H6.5A1.5 1.5 0 0 0 5 18.5zM5 18.5A1.5 1.5 0 0 0 6.5 20H19M9 8h6"/></symbol>
+    <symbol id="ic-equipo" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="11.5" rx="2"/><path d="M9 20h6M12 16.5V20"/></symbol>
+    <!-- Símbolo de marca: el trébol del ícono de la app, plano. Lo usan Inkpaper y aiSuited Lite;
+         los demás temas muestran el trébol de metal (marca/trebol.png, escritorio/icons/exportar.sh). -->
+    <symbol id="marca-trebol" viewBox="-50.24 0 100.48 100"><path d="M22.86 31.48A24.04 24.04 0 1 0 -22.86 31.48A24.04 24.04 0 1 0 -9.11 72.19C-6.23 81.81 -5.29 95.19 -16.83 98.08Q-19.23 99.42 -17.07 100L17.07 100Q19.23 99.42 16.83 98.08C5.29 95.19 6.23 81.81 9.11 72.19A24.04 24.04 0 1 0 22.86 31.48Z"/></symbol>
+    <symbol id="ic-ajustes" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h3M13 17h7"/><circle cx="16" cy="7" r="2.5"/><circle cx="10" cy="17" r="2.5"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <noscript><p class="notice">Activa JavaScript para importar y revisar manos.</p></noscript>
+
+  <section id="play-lock" class="lock-panel" role="status" hidden>
+    <h2>Revisión pospartida en pausa</h2><p id="play-lock-message"></p><button type="button" id="retry-study">Comprobar de nuevo</button>
+  </section>
+
+  <div class="shell">
+    <aside class="sidebar">
+      <!-- Marca: el trébol de metal del ícono de la app sobre su placa grafito y el wordmark de
+           aisuited.app en texto (Space Grotesk 700, tracking -.02em). El trébol es decorativo. -->
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"><img class="marca-metal" src="marca/trebol.png" alt="" width="176" height="176" decoding="async" draggable="false"><svg class="marca-plana" focusable="false"><use href="#marca-trebol"/></svg></span>
+        <p class="brand-name"><strong id="app-title" class="wordmark" translate="no">aiSuited</strong><small class="sr-only">Solo</small></p>
+      </div>
+      <nav class="nav" aria-label="Navegación">
+        <button type="button" data-nav="resumen" aria-current="page"><svg class="ic" aria-hidden="true"><use href="#ic-grafico"/></svg><span>Resumen</span></button>
+        <button type="button" data-nav="sesiones"><svg class="ic" aria-hidden="true"><use href="#ic-calendario"/></svg><span>Sesiones</span></button>
+        <button type="button" data-nav="manos"><svg class="ic" aria-hidden="true"><use href="#ic-cartas"/></svg><span>Manos</span></button>
+        <button type="button" data-nav="estadisticas"><svg class="ic" aria-hidden="true"><use href="#ic-barras"/></svg><span>Estadísticas</span></button>
+        <button type="button" data-nav="replayer"><svg class="ic" aria-hidden="true"><use href="#ic-replay"/></svg><span>Replayer</span></button>
+      </nav>
+      <div class="side-tools">
+        <button type="button" id="btn-library-tools" aria-haspopup="dialog" aria-controls="tools-dialog"><svg class="ic" aria-hidden="true"><use href="#ic-biblioteca"/></svg><span>Biblioteca</span></button>
+        <button type="button" id="btn-help" aria-haspopup="dialog" aria-controls="help-dialog"><svg class="ic" aria-hidden="true"><use href="#ic-ayuda"/></svg><span>Ayuda</span></button>
+      </div>
+      <div class="side-foot">
+        <fieldset id="theme-switch" class="theme-switch">
+          <legend>Modo</legend>
+          <!-- El valor "grafito" es el identificador guardado del tema regular; su nombre es «Cristal». -->
+          <label><input type="radio" name="theme" id="theme-grafito" value="grafito" checked><svg class="ic" aria-hidden="true"><use href="#ic-cristal"/></svg><span>Regular · Cristal</span></label>
+          <label><input type="radio" name="theme" id="theme-inkpaper" value="inkpaper"><svg class="ic" aria-hidden="true"><use href="#ic-sol"/></svg><span>Ultra Light · Inkpaper</span></label>
+        </fieldset>
+      </div>
+    </aside>
+
+    <div class="content">
+      <header id="app-header" class="topbar">
+        <p class="ruta"><span class="ruta-camino"><span>Solo</span><em aria-hidden="true">/</em><b id="ruta">Resumen</b></span></p>
+        <p class="side-status"><span class="punto" aria-hidden="true"></span><span class="st-local">Biblioteca local</span><span class="st-practice">Práctica</span></p>
+        <div class="top-actions">
+          <button type="button" id="btn-continue" class="tonal" hidden disabled><svg class="ic" aria-hidden="true"><use href="#ic-continuar"/></svg><span>Seguir revisando</span></button>
+          <button type="button" id="review-queue" class="ghost"><svg class="ic" aria-hidden="true"><use href="#ic-marcador"/></svg><span class="btn-label">Decisiones marcadas</span><span class="badge" hidden></span></button>
+          <button type="button" id="btn-import" class="primario"><svg class="ic" aria-hidden="true"><use href="#ic-importar"/></svg><span>Importar manos</span></button>
+        </div>
+      </header>
+
+      <aside id="practice-bar" class="practice-bar" hidden><svg class="ic" aria-hidden="true"><use href="#ic-cartas"/></svg><strong>Práctica con cuatro manos de ejemplo</strong><button type="button" id="practice-end">Volver a mi biblioteca</button></aside>
+
+      <main id="main" class="main" tabindex="-1">
+        <header class="page-head">
+          <h1 id="view-title">Resumen</h1>
+          <section id="scope" class="scope" aria-label="Selección">
+            <p id="summary-meta" role="status">Cargando biblioteca…</p>
+            <div class="scope-bar">
+              <details id="period-picker">
+                <summary><svg class="ic" aria-hidden="true"><use href="#ic-calendario"/></svg><span>Período</span><strong id="period-value">Todo el historial</strong></summary>
+                <div class="scope-controls">
+                  <label>Desde<input type="date" id="date-from"></label>
+                  <label>Hasta<input type="date" id="date-to"></label>
+                </div>
+              </details>
+              <div class="scope-tools">
+                <button type="button" id="btn-spots" class="ghost"><svg class="ic" aria-hidden="true"><use href="#ic-filtro"/></svg><span>Mis filtros</span></button>
+                <button type="button" id="btn-builder" class="ghost"><svg class="ic" aria-hidden="true"><use href="#ic-mas"/></svg><span>Crear filtro</span></button>
+              </div>
+            </div>
+          </section>
+          <div id="study-selection" class="selection-bar" hidden>
+            <svg class="ic" aria-hidden="true"><use href="#ic-filtro"/></svg>
+            <span id="selection-label"></span>
+            <button type="button" id="scope-hands" class="text-action" data-go="manos">Ver manos</button>
+            <button type="button" id="clear-study">Quitar filtros</button>
+          </div>
+        </header>
+
+        <div id="notices" class="notices">
+          <p id="summary-error" class="aviso" role="status" hidden></p>
+          <p id="import-status" class="aviso import-status" role="status" hidden></p>
+          <details id="import-issues" class="aviso" hidden><summary>Detalles de importación</summary><ul class="item-list"></ul></details>
+          <p id="legacy-notice" class="aviso" hidden></p>
+          <div id="recalc-status" class="aviso recalc-status" role="status" hidden><span id="recalc-text"></span><progress id="recalc-progress" max="1" value="0" aria-labelledby="recalc-text"></progress></div>
+          <p id="recalc-kept" class="aviso" hidden></p>
+          <p id="time-notice" class="aviso" hidden><span></span> <button type="button" id="time-notice-ok" class="text-action">Entendido</button></p>
+        </div>
+
+        <!-- Resumen -->
+        <section id="summary" class="view" data-view="resumen" aria-labelledby="view-title" tabindex="-1">
+          <div id="home-kpis" class="kpis" role="group" aria-label="Resultado">
+            <div class="kpi" id="kpi-net"><span>Resultado neto</span><b>—</b><small></small></div>
+            <div class="kpi" id="kpi-hands"><span>Manos</span><b>—</b><small></small></div>
+            <div class="kpi" id="kpi-bb100"><span>bb/100</span><b>—</b><small></small></div>
+            <div class="kpi" id="kpi-ev"><span>All-in EV</span><b>—</b><small></small></div>
+          </div>
+
+          <div class="dos">
+            <article id="home-curve" class="panel" aria-labelledby="home-curve-title">
+              <header class="cab-panel">
+                <div class="cab-titulo"><h2 id="home-curve-title">Evolución del resultado</h2><p id="home-unit" class="meta"></p></div>
+                <div class="cab-actions">
+                  <div id="home-units" class="segmento" role="group" aria-label="Resultados de" hidden></div>
+                  <button type="button" id="home-curve-open" class="ghost" hidden>Explorar tramo</button>
+                </div>
+              </header>
+              <div class="primer-inicio">
+                <div class="pi-texto">
+                  <span class="vacio-ic" aria-hidden="true"><svg class="ic"><use href="#ic-importar"/></svg></span>
+                  <h3>Importa tu primera sesión</h3>
+                  <p>Elige los historiales de tus sesiones terminadas. Todo se analiza en este equipo.</p>
+                  <div id="first-import"></div>
+                  <button type="button" id="practice-try" class="text-link"><svg class="ic" aria-hidden="true"><use href="#ic-cartas"/></svg><span>Practicar con cuatro manos de ejemplo</span><svg class="ic" aria-hidden="true"><use href="#ic-chevron"/></svg></button>
+                </div>
+                <!-- Adelanto del resumen: decoración sin datos, para que la pantalla no quede muerta. -->
+                <div class="pi-vista" aria-hidden="true">
+                  <div class="pi-tarjeta">
+                    <div class="pi-kpis"><i></i><i></i><i></i></div>
+                    <svg class="pi-curva" viewBox="0 0 400 150" preserveAspectRatio="none" focusable="false">
+                      <path class="pi-rejilla" d="M0 30H400M0 75H400M0 120H400"/>
+                      <path class="pi-area" d="M0 118C28 112 44 96 70 100S112 124 140 104 176 62 204 70 246 92 272 66 318 28 346 34 382 20 400 12V150H0Z"/>
+                      <path class="pi-ev" d="M0 118C30 110 52 104 78 104S120 112 146 100 184 80 212 82 250 84 278 72 322 50 350 48 384 38 400 32"/>
+                      <path class="pi-linea" d="M0 118C28 112 44 96 70 100S112 124 140 104 176 62 204 70 246 92 272 66 318 28 346 34 382 20 400 12"/>
+                    </svg>
+                    <div class="pi-filas"><i></i><i></i><i></i></div>
+                  </div>
+                </div>
+                <ol class="flujo">
+                  <li><svg class="ic" aria-hidden="true"><use href="#ic-importar"/></svg><p><strong>Importa</strong><span>Los historiales de tus sesiones terminadas.</span></p></li>
+                  <li><svg class="ic" aria-hidden="true"><use href="#ic-replay"/></svg><p><strong>Repasa</strong><span>Cada mano en el replayer, acción por acción.</span></p></li>
+                  <li><svg class="ic" aria-hidden="true"><use href="#ic-marcador"/></svg><p><strong>Marca</strong><span>Las decisiones que quieres volver a estudiar.</span></p></li>
+                </ol>
+              </div>
+              <div id="home-chart" class="grafica" hidden></div>
+              <p id="home-chart-status" class="vacio" role="status" hidden></p>
+              <footer id="home-curve-foot" class="pie-panel" hidden>
+                <p class="leyenda"><span class="real">Resultado</span><span class="ev" id="home-legend-ev" hidden>All-in EV</span></p>
+                <p id="home-curve-range" class="meta"></p>
+              </footer>
+            </article>
+
+            <article id="home-stats-panel" class="panel" aria-labelledby="home-stats-title">
+              <header class="cab-panel">
+                <h2 id="home-stats-title">Mis números</h2>
+                <button type="button" class="text-link" data-go="estadisticas"><span>Ver estadísticas</span><svg class="ic" aria-hidden="true"><use href="#ic-chevron"/></svg></button>
+              </header>
+              <div id="home-stats" class="lista-stat"></div>
+              <p id="home-stats-empty" class="vacio" hidden>Tus frecuencias aparecerán aquí al importar manos.</p>
+              <p id="home-stats-note" class="pie-nota" hidden>Elige un número para ver sus manos.</p>
+            </article>
+          </div>
+
+          <article id="home-latest" class="panel" aria-labelledby="home-latest-title">
+            <header class="cab-panel">
+              <div class="cab-titulo"><h2 id="home-latest-title">Últimas manos</h2><p id="home-latest-meta" class="meta"></p></div>
+              <button type="button" id="home-latest-open" class="text-link" hidden><span>Ver manos</span><svg class="ic" aria-hidden="true"><use href="#ic-chevron"/></svg></button>
+            </header>
+            <div class="tabla-wrap">
+              <table id="home-hands" class="tabla" aria-labelledby="home-latest-title" hidden>
+                <thead><tr><th scope="col">Cartas</th><th scope="col">Mano</th><th scope="col" class="numero">Resultado</th><th scope="col"><span class="sr-only">Revisar</span></th></tr></thead>
+                <tbody id="home-hands-body"></tbody>
+              </table>
+            </div>
+            <p id="sessions-empty" class="vacio" hidden>Aún no hay manos importadas.</p>
+          </article>
+        </section>
+
+        <!-- Sesiones -->
+        <section id="sessions" class="view" data-view="sesiones" aria-labelledby="view-title" tabindex="-1" hidden>
+          <div id="library-import" class="import-area">
+            <div id="drop-zone" class="drop-zone">
+              <svg class="ic" aria-hidden="true"><use href="#ic-importar"/></svg>
+              <button type="button" id="btn-import-zone" class="primario" aria-describedby="drop-hint">Elegir archivos</button>
+              <p id="drop-hint">O arrastra aquí tus historiales de sesiones terminadas.</p>
+              <button type="button" id="btn-find-hands" class="text-action">¿Dónde consigo mis manos?</button>
+            </div>
+          </div>
+          <article class="panel">
+            <ul id="session-list" class="session-list" aria-label="Sesiones"></ul>
+            <div id="sessions-none" class="vacio-bloque" hidden>
+              <span class="vacio-ic" aria-hidden="true"><svg class="ic"><use href="#ic-calendario"/></svg></span>
+              <p>Aún no hay sesiones.</p>
+              <button type="button" class="tonal" data-go="resumen">Importa tu primera sesión</button>
+            </div>
+          </article>
+        </section>
+
+        <!-- Manos -->
+        <section id="library" class="view library" data-view="manos" aria-labelledby="view-title" tabindex="-1" hidden>
+          <article class="panel">
+            <header class="cab-panel">
+              <div id="hand-filters" class="filters" role="group" aria-label="Filtros de manos">
+                <label class="check"><input type="checkbox" id="filter-river-lost"> Pagué river y perdí</label>
+              </div>
+              <div class="cab-actions">
+                <button type="button" id="btn-replay-selection" class="tonal" disabled><svg class="ic" aria-hidden="true"><use href="#ic-replay"/></svg><span>Reproducir selección</span></button>
+                <button type="button" id="btn-csv" class="ghost" disabled><svg class="ic" aria-hidden="true"><use href="#ic-descargar"/></svg><span>Exportar selección CSV</span></button>
+              </div>
+            </header>
+            <div id="hands-wrap" class="table-wrap" role="region" aria-labelledby="view-title" tabindex="0">
+              <table id="hands-table" class="tabla" aria-labelledby="view-title">
+                <thead><tr>
+                  <th scope="col">Mano</th>
+                  <th scope="col">Cartas</th>
+                  <th scope="col">Resultado</th>
+                  <th scope="col">Estado</th>
+                </tr></thead>
+                <tbody id="hands-body"></tbody>
+              </table>
+            </div>
+            <p id="hands-empty" class="vacio" hidden>Sin manos que mostrar.</p>
+            <footer class="pie-panel">
+              <p id="hand-count" class="hand-count" role="status" hidden></p>
+              <div class="pager" role="group" aria-label="Paginación">
+                <button type="button" id="btn-page-prev" disabled>Página anterior</button>
+                <button type="button" id="btn-page-next" disabled>Página siguiente</button>
+              </div>
+            </footer>
+          </article>
+        </section>
+
+        <!-- Estadísticas -->
+        <section id="reports" class="view" data-view="estadisticas" aria-labelledby="view-title" tabindex="-1" hidden>
+          <article class="panel" aria-labelledby="stats-title">
+            <header class="cab-panel">
+              <h2 id="stats-title">Mis números</h2>
+              <button type="button" id="btn-prefs" class="ghost"><svg class="ic" aria-hidden="true"><use href="#ic-ajustes"/></svg><span>Personalizar</span></button>
+            </header>
+            <div id="stat-grid" class="stat-grid"></div>
+            <p id="stat-empty" class="vacio">Tus frecuencias aparecerán aquí al importar manos.</p>
+          </article>
+          <article class="panel" aria-labelledby="reports-title">
+            <header class="cab-panel">
+              <h2 id="reports-title">Reportes</h2>
+              <div class="cab-actions">
+                <label class="inline">Agrupar por<select id="group-dimension"><option value="game">Modalidad</option><option value="site">Sala</option><option value="stake">Nivel</option><option value="position">Posición</option><option value="format">Formato</option><option value="tournament">Torneo</option><option value="currency">Unidad</option><option value="period">Mes</option><option value="tableSize">Jugadores</option></select></label>
+                <button type="button" id="btn-curve" class="ghost"><svg class="ic" aria-hidden="true"><use href="#ic-grafico"/></svg><span>Curva de resultados</span></button>
+              </div>
+            </header>
+            <div class="report-scroll"><table class="report-table tabla"><thead><tr><th id="group-heading">Modalidad</th><th>Unidad</th><th>Manos</th><th>Resultado</th><th>bb/100</th><th>Showdown (bb)</th><th>Sin showdown (bb)</th><th>AF</th><th>AFq</th></tr></thead><tbody id="groups-body"></tbody></table></div>
+            <p id="report-empty" class="vacio" hidden>Sin manos para esta selección.</p>
+            <footer id="group-pager" class="pie-panel actions" hidden><button type="button" id="group-prev">Anterior</button><output id="group-page"></output><button type="button" id="group-next">Siguiente</button></footer>
+          </article>
+        </section>
+
+        <!-- Replayer -->
+        <section id="replayer" class="view replayer" data-view="replayer" aria-labelledby="replayer-title" tabindex="-1" hidden>
+          <header class="replayer-head">
+            <h2 id="replayer-title" class="sr-only">Replayer</h2>
+            <button type="button" class="text-link" data-go="manos"><span>Ver manos</span><svg class="ic" aria-hidden="true"><use href="#ic-chevron"/></svg></button>
+            <p id="hand-meta" class="hand-meta" aria-live="polite"></p>
+          </header>
+          <div id="replayer-empty" class="vacio-bloque">
+            <span class="vacio-ic" aria-hidden="true"><svg class="ic"><use href="#ic-replay"/></svg></span>
+            <p>Ninguna mano cargada. Importa manos o elige una en la tabla.</p>
+            <button type="button" class="tonal" data-go="manos">Ver manos</button>
+          </div>
+          <div id="table-panel" class="table-panel" role="group" aria-label="Mesa">
+            <ol id="seats" class="seats" aria-label="Asientos"></ol>
+            <ol id="board" class="board" aria-label="Board">
+              <li class="card-slot" data-street="flop"></li>
+              <li class="card-slot" data-street="flop"></li>
+              <li class="card-slot" data-street="flop"></li>
+              <li class="card-slot" data-street="turn"></li>
+              <li class="card-slot" data-street="river"></li>
+            </ol>
+            <p class="pot">Bote: <output id="pot">—</output></p>
+          </div>
+          <p id="action-status" class="action-status" role="status"></p>
+          <p id="replay-status" class="aviso" role="status" hidden></p>
+          <div id="replay-controls" class="replay-controls" role="group" aria-label="Controles del replayer">
+            <div class="control-group" role="group" aria-label="Acción">
+              <button type="button" id="btn-action-prev" aria-keyshortcuts="ArrowLeft" disabled>Acción anterior</button>
+              <button type="button" id="btn-action-next" aria-keyshortcuts="ArrowRight" disabled>Acción siguiente</button>
+            </div>
+            <div class="control-group" role="group" aria-label="Calle">
+              <button type="button" id="btn-street-prev" aria-keyshortcuts="Shift+ArrowLeft" disabled>Calle anterior</button>
+              <button type="button" id="btn-street-next" aria-keyshortcuts="Shift+ArrowRight" disabled>Calle siguiente</button>
+            </div>
+            <div class="control-group" role="group" aria-label="Mano">
+              <button type="button" id="btn-hand-prev" aria-keyshortcuts="PageUp" disabled>Mano anterior</button>
+              <button type="button" id="btn-hand-next" aria-keyshortcuts="PageDown" disabled>Mano siguiente</button>
+            </div>
+            <div class="control-group" role="group" aria-label="Marcas">
+              <button type="button" id="btn-mark" aria-pressed="false" aria-keyshortcuts="M" disabled>Marcar acción</button>
+              <button type="button" id="review-edit">Etiqueta y nota</button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer id="app-footer" class="app-footer"><p>Ewald Mahr (Spewtard), jugador, profesor y desarrollador. Hice aiSuited por mi cuenta, con el feedback de mis alumnos y amigos.</p></footer>
+    </div>
+  </div>
+
+  <dialog id="study-dialog" class="dialog wide-dialog" aria-labelledby="study-dialog-title">
+    <header class="study-head"><h2 id="study-dialog-title"></h2><form method="dialog"><button>Cerrar</button></form></header>
+    <div id="study-dialog-body"></div><p id="study-dialog-status" class="aviso" role="status" hidden></p>
+  </dialog>
+  <dialog id="tools-dialog" class="dialog wide-dialog" aria-labelledby="tools-title">
+    <header class="study-head"><h2 id="tools-title">Biblioteca</h2><form method="dialog"><button>Cerrar</button></form></header>
+    <section class="grupo"><div id="player-profiles"></div></section>
+    <section class="grupo">
+      <h3>Carpetas de historiales</h3><p class="subtle">Elige carpetas con sesiones terminadas. Al volver a abrir aiSuited se revisan los archivos nuevos.</p>
+      <ul id="source-list" class="item-list"></ul><div class="actions"><button type="button" id="source-add">Añadir carpeta</button><button type="button" id="source-refresh">Actualizar carpetas</button></div>
+    </section>
+    <section class="grupo">
+      <h3>Copias de seguridad</h3><p id="backup-detail" class="subtle"></p><div class="actions"><button type="button" id="backup">Guardar copia</button><button type="button" id="restore">Restaurar copia</button></div>
+    </section>
+    <section class="grupo"><h3>Torneos</h3><div id="tournament-report"></div></section>
+    <p role="status" id="tools-status" class="aviso" hidden></p>
+  </dialog>
+  <dialog id="restore-confirm" class="dialog" aria-labelledby="restore-title">
+    <h2 id="restore-title">Restaurar copia</h2><p>La copia elegida reemplazará la biblioteca abierta de este perfil.</p>
+    <form method="dialog" class="dialog-actions"><button value="cancel" autofocus>Cancelar</button><button value="choose">Elegir copia</button></form>
+  </dialog>
+  <template id="seat-template">
+    <li class="seat">
+      <span class="seat-name"></span>
+      <span class="seat-stack"></span>
+      <span class="seat-cards"></span>
+      <span class="seat-bet"></span>
+    </li>
+  </template>
+  <template id="hand-row-template">
+    <tr>
+      <th scope="row"><button type="button" class="hand-open"></button></th>
+      <td class="hand-cards"></td>
+      <td class="hand-result"></td>
+      <td class="hand-state"></td>
+    </tr>
+  </template>
+
+  <dialog id="tour-dialog" class="dialog" aria-labelledby="tour-title">
+    <h2 id="tour-title">Primeros pasos</h2>
+    <ol id="tour-steps" class="tour-steps">
+      <li data-target="btn-import">Pulsa «Importar manos» o arrastra tus archivos a la zona de arrastre.</li>
+      <li data-target="hands-wrap">Elige una mano de la lista; «Pagué river y perdí» acota la lista.</li>
+      <li data-target="replay-controls">Repasa la mano en el replayer por acción, calle o mano.</li>
+      <li data-target="btn-mark">Marca una acción y retómala con «Seguir revisando».</li>
+    </ol>
+    <p id="tour-progress" class="tour-progress" aria-live="polite"></p>
+    <div class="dialog-actions">
+      <button type="button" id="btn-tour-skip">Saltar tour</button>
+      <button type="button" id="btn-tour-prev">Anterior</button>
+      <button type="button" id="btn-tour-next">Siguiente</button>
+    </div>
+  </dialog>
+
+  <dialog id="help-dialog" class="dialog" aria-labelledby="help-title">
+    <header class="study-head"><h2 id="help-title">Ayuda</h2><form method="dialog"><button id="btn-help-close">Cerrar</button></form></header>
+    <div class="actions ayuda-accesos">
+      <button id="btn-pedido" type="button"><svg class="ic" aria-hidden="true"><use href="#ic-mas"/></svg><span>Pídele a spewtard</span></button>
+      <button id="btn-appearance" type="button"><svg class="ic" aria-hidden="true"><use href="#ic-cristal"/></svg><span>Apariencia</span></button>
+      <button id="btn-guide" type="button"><svg class="ic" aria-hidden="true"><use href="#ic-libro"/></svg><span>Guía de estudio</span></button>
+      <button id="practice-start" type="button"><svg class="ic" aria-hidden="true"><use href="#ic-cartas"/></svg><span>Practicar con cuatro manos de ejemplo</span></button>
+    </div>
+    <label class="locale-control">Idioma <select id="locale"><option value="es" lang="es">Español</option><option value="en" lang="en">English</option><option value="pt" lang="pt">Português</option><option value="de" lang="de">Deutsch</option><option value="zh" lang="zh">中文</option><option value="ru" lang="ru">Русский</option></select></label>
+    <section class="grupo">
+      <p class="subtle">Atajos con el foco en el replayer. Todos tienen botón equivalente bajo la mesa.</p>
+      <dl id="shortcuts" class="shortcuts">
+        <div><dt><kbd>←</kbd> / <kbd>→</kbd></dt><dd>Acción anterior / siguiente</dd></div>
+        <div><dt><kbd>Mayús</kbd> + <kbd>←</kbd> / <kbd>→</kbd></dt><dd>Calle anterior / siguiente</dd></div>
+        <div><dt><kbd>Re Pág</kbd> / <kbd>Av Pág</kbd></dt><dd>Mano anterior / siguiente</dd></div>
+        <div><dt><kbd>M</kbd></dt><dd>Marcar acción</dd></div>
+      </dl>
+    </section>
+    <div class="dialog-actions">
+      <button type="button" id="btn-tour-restart" class="ghost">Repetir tour</button>
+    </div>
+  </dialog>
+  <dialog id="pedido" class="dialog pedido" aria-labelledby="pedido-titulo" aria-describedby="pedido-intro">
+    <header class="study-head"><h2 id="pedido-titulo" class="pd-titulo"><span class="pd-avatar" aria-hidden="true">s</span>Pídele a spewtard</h2><form method="dialog"><button>Cerrar</button></form></header>
+    <p id="pedido-intro" class="pd-intro">¿Qué le falta a aiSuited? Cuéntalo como se lo dirías en la mesa.</p>
+    <form id="pedido-form" class="pd-form">
+      <label class="pd-caja">
+        <span class="pd-prefijo">spewtard, necesito que aiSuited…</span>
+        <textarea name="idea" rows="3" required maxlength="500" placeholder="me deje comparar dos sesiones" autocomplete="off"></textarea>
+        <span class="pd-cuenta" aria-hidden="true">0 / 500</span>
+      </label>
+      <label class="pd-adjuntar">
+        <input name="adjuntos" type="file" accept="image/png,image/jpeg,image/webp" multiple>
+        <span class="pd-clip" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M20.5 11.5l-8.2 8.2a5 5 0 0 1-7.1-7.1l8.6-8.6a3.4 3.4 0 0 1 4.8 4.8l-8.6 8.6a1.7 1.7 0 0 1-2.4-2.4l7.9-7.9"/></svg></span>
+        <span class="pd-adjuntar-txt"><b>Adjuntar capturas</b><small>Opcional · hasta 3 imágenes de 2 MB</small></span>
+      </label>
+      <ul class="pd-miniaturas" aria-label="Capturas elegidas"></ul>
+      <div class="pd-pie">
+        <small class="pd-privacidad"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>Solo se envían tu texto y las capturas que elijas.</small>
+        <button class="primario" type="submit">Enviar pedido</button>
+      </div>
+      <output role="status" aria-live="polite"></output>
+    </form>
+  </dialog>
+</body>
+</html>

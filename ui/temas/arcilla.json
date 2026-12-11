@@ -1,0 +1,22 @@
+{
+  "schema": "aiSuited.palette/v2",
+  "name": "Arcilla",
+  "author": "aiSuited",
+  "license": "CC0-1.0",
+  "version": "1",
+  "colors": {
+    "background": "#FFF0D8",
+    "foreground": "#342324",
+    "accent": "#9E3044",
+    "selection": "#F7CEAD",
+    "muted": "#72595A",
+    "border": "#AD7663",
+    "red": "#A42440",
+    "orange": "#D76B35",
+    "yellow": "#C29226",
+    "green": "#28664E",
+    "cyan": "#347580",
+    "blue": "#405D8A",
+    "magenta": "#904690"
+  }
+}

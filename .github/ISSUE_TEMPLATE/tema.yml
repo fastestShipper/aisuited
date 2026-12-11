@@ -1,0 +1,23 @@
+name: Proponer un tema
+description: Compartir una paleta para el tracker.
+title: "Tema · "
+body:
+  - type: input
+    id: nombre
+    attributes:
+      label: Nombre del tema
+    validations:
+      required: true
+  - type: textarea
+    id: paleta
+    attributes:
+      label: Paleta JSON
+      description: En Apariencia, usa Compartir y pega aquí la definición.
+      render: json
+    validations:
+      required: true
+  - type: textarea
+    id: captura
+    attributes:
+      label: Captura opcional
+      description: Muestra los colores con manos de ejemplo.

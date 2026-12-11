@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>aiSuited · icono con trébol</title>
+<!-- Escena del icono de aiSuited. Es la escena Three.js de la portada de aisuited.app
+     (render, tono, entorno RoomEnvironment, luces y material de las letras, sin tocar)
+     con un trébol extruido en metal verde pastel con brillo neón.
+     Cada capa (letras, trébol) se renderiza aparte con la misma cámara y se compone
+     sobre la placa grafito en un lienzo 2D. Lo exporta exportar.cjs (desde ../exportar.sh).
+     Variantes: A (el trébol es el punto de la «i»), B (trébol arriba, aiSuited debajo),
+     C (trébol grande detrás), C-aiS (la C con solo «aiS», la elegida), C-aiS-chico (su versión
+     reforzada para 16–32 px) y chico (solo el trébol, para 16–32 px y el riel de la app).
+     Para probar tonos: ?metal=RRGGBB&emisivo=RRGGBB&ei=0.2&solo=B,chico -->
+<script type="importmap">{"imports":{"three":"./three/build/three.module.js","three/addons/":"./three/examples/jsm/"}}</script>
+<style>html,body{margin:0;background:#0a0c12}canvas{display:none}</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<script type="module">
+import * as THREE from 'three';
+import { FontLoader } from 'three/addons/loaders/FontLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const params = new URLSearchParams(location.search);
+const SALIDA = Number(params.get('tam') || 1024);   // lado del PNG final
+const SS = 2;                                        // supermuestreo
+const S = SALIDA * SS;                               // lado de trabajo
+
+// Azar con semilla: la textura grabada de la portada usa Math.random; aquí se fija
+// para que cada exportación salga idéntica.
+function semilla(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+
+// ---- Igual que la portada (captura.html): textura de rugosidad grabada ----
+// `continua`: los trazos y textos que salen por un borde entran por el opuesto, para
+// repetirla sin costuras sobre una pieza más grande que una letra (el trébol).
+function makeEngraveTexture(azar, continua = false) {
+  const c = document.createElement('canvas');
+  c.width = c.height = 1024;
+  const x = c.getContext('2d');
+  x.fillStyle = '#7a7a7a'; x.fillRect(0, 0, 1024, 1024);
+  for (let i = 0; i < 9000; i++) {
+    const y = azar() * 1024;
+    const xs = azar() * 1024;
+    const len = 20 + azar() * 220;
+    const g = 70 + azar() * 150;
+    x.strokeStyle = 'rgba(' + g + ',' + g + ',' + g + ',' + (0.12 + azar() * 0.4) + ')';
+    x.lineWidth = azar() < 0.7 ? 1 : 2;
+    x.beginPath(); x.moveTo(xs, y); x.lineTo(xs + len, y); x.stroke();
+    if (continua && xs + len > 1024) { x.beginPath(); x.moveTo(xs - 1024, y); x.lineTo(xs + len - 1024, y); x.stroke(); }
+  }
+  const lines = ['EV = Σ P(x)·x', 'Equity 62.4%', 'Pot Odds 3:1', 'GTO ±EV', '4β 22bb', 'ICM Δ', 'Range vs Range', 'MDF = 1-α', 'SPR 4.2', 'Fold Eq.'];
+  x.font = '600 30px "IBM Plex Mono", monospace';
+  x.textAlign = 'left'; x.textBaseline = 'middle';
+  let li = 0;
+  for (let row = 0; row < 11; row++) {
+    const y = row * 96 + 40 + (azar() - 0.5) * 20;
+    for (let rep = 0; rep < 3; rep++) {
+      const txt = lines[li % lines.length]; li++;
+      const xpos = rep * 360 + azar() * 40;
+      const shade = 96 + azar() * 70;
+      x.fillStyle = 'rgba(' + shade + ',' + shade + ',' + shade + ',0.9)';
+      x.fillText(txt, xpos, y);
+      if (continua) x.fillText(txt, xpos - 1024, y);
+    }
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  return t;
+}
+
+// ---- Escena de la portada ----
+const cv = document.getElementById('gl');
+const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1);
+renderer.setSize(S, S, false);
+renderer.setClearColor(0x000000, 0);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.45;
+const scene = new THREE.Scene();
+scene.fog = new THREE.FogExp2(0x0a0c12, 0.04);
+const cam = new THREE.PerspectiveCamera(50, 1, 0.1, 100);
+cam.position.set(0, 0, 9);
+cam.lookAt(0, 0.65, 0);
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.add(new THREE.AmbientLight(0xc4c8d0, 1.2));
+const dir = new THREE.DirectionalLight(0xf0f2f6, 3);
+dir.position.set(-2, 3, 8); dir.target.position.set(0, 1.05, 0);
+scene.add(dir); scene.add(dir.target);
+const dir2 = new THREE.DirectionalLight(0x9098a4, 1.6);
+dir2.position.set(4, -2, 6); dir2.target.position.set(0, 1.05, 0);
+scene.add(dir2); scene.add(dir2.target);
+const l1 = new THREE.PointLight(0xd8dce2, 60, 40); l1.position.set(-6, 3, 5); scene.add(l1);
+const l2 = new THREE.PointLight(0x8890a0, 50, 40); l2.position.set(6, -2, 4); scene.add(l2);
+const l3 = new THREE.PointLight(0xf0f2f6, 40, 40); l3.position.set(0, 6, 2); scene.add(l3);
+const rim = new THREE.PointLight(0xd0d4dc, 40, 30); rim.position.set(0, 1.05, -3); scene.add(rim);
+
+const engrave = makeEngraveTexture(semilla(20261209));
+// Material de las letras de la portada (emisivo en el punto medio de su pulso).
+const matLetras = new THREE.MeshStandardMaterial({
+  color: 0xd6dae0, metalness: 0.62, roughness: 0.35,
+  roughnessMap: engrave, envMapIntensity: 2.0,
+  emissive: 0x5c626b, emissiveIntensity: 0.14
+});
+// El trébol: el mismo metal, teñido de verde pastel y con un emisivo menta suave.
+const hex = (n, d) => params.get(n) ? parseInt(params.get(n), 16) : d;
+const VERDE = { metal: hex('metal', 0x45b07a), emisivo: hex('emisivo', 0x1fc070), halo: [84, 255, 164] };
+// La textura grabada de la web no continúa en sus bordes: cada letra cabe en una
+// repetición, pero el trébol ocupa varias. El trébol usa la misma receta, continua.
+const engraveTrebol = makeEngraveTexture(semilla(9122026), true);
+const matTrebol = new THREE.MeshStandardMaterial({
+  color: VERDE.metal, metalness: 0.62, roughness: 0.35,
+  roughnessMap: engraveTrebol, envMapIntensity: 2.0,
+  emissive: VERDE.emisivo, emissiveIntensity: Number(params.get('ei') || 0.20)
+});
+const extrusion = { depth: 0.5, curveSegments: 10, bevelEnabled: true, bevelThickness: 0.07, bevelSize: 0.045, bevelSegments: 5 };
+
+// ---- El trébol (♣): tres círculos y un pie que se abre, en un solo contorno ----
+function formaTrebol(alto) {
+  const r = 0.5, T = { x: 0, y: 0.52 }, L = { x: -0.545, y: -0.13 }, R = { x: 0.545, y: -0.13 }, base = -1.06;
+  const k = alto / (T.y + r - base), off = -(T.y + r + base) / 2;
+  const P = (p) => ({ x: p.x * k, y: (p.y + off) * k });
+  function corte(a, b) {
+    const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy), h = Math.sqrt(r * r - (d / 2) ** 2);
+    const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+    return [{ x: mx - dy * h / d, y: my + dx * h / d }, { x: mx + dy * h / d, y: my - dx * h / d }];
+  }
+  const ang = (c, p) => Math.atan2(p.y - c.y, p.x - c.x);
+  const tl = corte(T, L).sort((a, b) => a.x - b.x)[0];
+  const tr = corte(T, R).sort((a, b) => b.x - a.x)[0];
+  const salida = -0.78;                                  // donde el pie sale del círculo izquierdo
+  const sl = { x: L.x + r * Math.cos(salida), y: L.y + r * Math.sin(salida) };
+  const sr = { x: -sl.x, y: sl.y };
+  const s = new THREE.Shape();
+  const arco = (c, a0, a1) => { const q = P(c); s.absarc(q.x, q.y, r * k, a0, a1, false); };
+  const p0 = P(tr); s.moveTo(p0.x, p0.y);
+  arco(T, ang(T, tr), ang(T, tl));
+  let a0 = ang(L, tl), a1 = salida; while (a1 < a0) a1 += Math.PI * 2;
+  arco(L, a0, a1);
+  // El pie: lados cóncavos que se abren hasta una base recta. Las puntas de la base
+  // van redondeadas para que el bisel no forme astillas.
+  const c1 = P({ x: sl.x + 0.06, y: sl.y - 0.2 }), c2 = P({ x: -0.11, y: base + 0.1 }), b0 = P({ x: -0.35, y: base + 0.04 });
+  s.bezierCurveTo(c1.x, c1.y, c2.x, c2.y, b0.x, b0.y);
+  const q0 = P({ x: -0.4, y: base + 0.012 }), b0b = P({ x: -0.355, y: base });
+  s.quadraticCurveTo(q0.x, q0.y, b0b.x, b0b.y);
+  const b1 = P({ x: 0.355, y: base }); s.lineTo(b1.x, b1.y);
+  const q1 = P({ x: 0.4, y: base + 0.012 }), b1b = P({ x: 0.35, y: base + 0.04 });
+  s.quadraticCurveTo(q1.x, q1.y, b1b.x, b1b.y);
+  const d1 = P({ x: 0.11, y: base + 0.1 }), d2 = P({ x: sr.x - 0.06, y: sr.y - 0.2 }), e = P(sr);
+  s.bezierCurveTo(d1.x, d1.y, d2.x, d2.y, e.x, e.y);
+  a0 = Math.PI - salida; a1 = ang(R, tr); while (a1 < a0) a1 += Math.PI * 2;
+  arco(R, a0, a1);
+  return s;
+}
+function trebol(alto, prof = 0.5) {
+  const g = new THREE.ExtrudeGeometry(formaTrebol(alto), { ...extrusion, depth: prof, curveSegments: 48 });
+  g.computeBoundingBox();
+  const bb = g.boundingBox;
+  g.translate(-(bb.min.x + bb.max.x) / 2, -(bb.min.y + bb.max.y) / 2, -(bb.min.z + bb.max.z) / 2);
+  g.computeBoundingBox();
+  return new THREE.Mesh(g, matTrebol);
+}
+
+// ---- El wordmark de la portada, letra por letra; opcionalmente sin el punto de la primera «i» ----
+// `puntoAparte`: sube el punto de la primera «i» esa fracción del tamaño, para que a pocos
+// píxeles no se pegue al asta y la «i» no se lea como «l» (solo en «aiS»).
+function wordmark(font, { sinPunto = false, texto = 'aiSuited', puntoAparte = 0 } = {}) {
+  const size = 1.55, tracking = 0.14, grupo = new THREE.Group();
+  let xoff = 0, minY = 1e9, maxY = -1e9, minZ = 1e9, maxZ = -1e9, punto = null;
+  const metas = texto.split('').map((ch, i) => {
+    let formas = font.generateShapes(ch, size);
+    const completa = new THREE.ExtrudeGeometry(formas, extrusion);
+    completa.computeBoundingBox();
+    const bb = completa.boundingBox.clone();
+    let g = completa, puntoMovido = null;
+    if (puntoAparte && i === 1) {
+      const altura = (f) => Math.max(...f.getPoints().map((p) => p.y));
+      const orden = [...formas].sort((a, b) => altura(a) - altura(b));
+      puntoMovido = new THREE.Mesh(new THREE.ExtrudeGeometry([orden.pop()], extrusion), matLetras);
+      puntoMovido.position.y = size * puntoAparte;
+      g = new THREE.ExtrudeGeometry(orden, extrusion);
+    }
+    if (sinPunto && i === 1) {
+      // La «i» de Helvetiker son dos formas: el asta y el punto (la más alta).
+      const altura = (f) => Math.max(...f.getPoints().map((p) => p.y));
+      formas = [...formas].sort((a, b) => altura(a) - altura(b));
+      const p = formas.pop();
+      const pts = p.getPoints();
+      const xs = pts.map((q) => q.x), ys = pts.map((q) => q.y);
+      punto = { x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys), letra: i };
+      g = new THREE.ExtrudeGeometry(formas, extrusion);
+    }
+    const m = new THREE.Mesh(g, matLetras);
+    if (puntoMovido) m.add(puntoMovido);
+    m.position.x = xoff - bb.min.x;
+    if (punto && punto.letra === i) { punto.dx = m.position.x; }
+    xoff += (bb.max.x - bb.min.x) + tracking;
+    minY = Math.min(minY, bb.min.y); maxY = Math.max(maxY, bb.max.y);
+    minZ = Math.min(minZ, bb.min.z); maxZ = Math.max(maxZ, bb.max.z);
+    grupo.add(m);
+    return m;
+  });
+  const total = xoff - tracking;
+  const yc = -(minY + maxY) / 2, zc = -(minZ + maxZ) / 2;
+  metas.forEach((m) => { m.position.x -= total / 2; m.position.y = yc; m.position.z = zc; });
+  let hueco = null;
+  if (punto) {
+    hueco = {
+      x: punto.dx - total / 2 + (punto.x0 + punto.x1) / 2,
+      y: yc + (punto.y0 + punto.y1) / 2,
+      ancho: punto.x1 - punto.x0, alto: punto.y1 - punto.y0,
+      base: yc + punto.y0,
+    };
+  }
+  return { grupo, ancho: total, alto: maxY - minY, arriba: maxY + yc, abajo: minY + yc, hueco };
+}
+
+// ---- Encuadre: la escena y la cámara de la portada no se tocan; se recorta con setViewOffset ----
+function cajaProyectada(objs) {
+  const v = new THREE.Vector3();
+  let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+  cam.clearViewOffset(); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
+  for (const o of objs) {
+    o.updateMatrixWorld(true);
+    o.traverse((m) => {
+      if (!m.isMesh) return;
+      const pos = m.geometry.attributes.position;
+      for (let i = 0; i < pos.count; i++) {
+        v.fromBufferAttribute(pos, i).applyMatrix4(m.matrixWorld).project(cam);
+        const px = (v.x + 1) / 2, py = (1 - v.y) / 2;
+        if (px < x0) x0 = px; if (px > x1) x1 = px; if (py < y0) y0 = py; if (py > y1) y1 = py;
+      }
+    });
+  }
+  return { x0, y0, x1, y1 };
+}
+// Ajusta la vista para que la caja proyectada de `objs` quede dentro de `dest`
+// (fracciones del lienzo: cx, cy, ancho y alto máximos).
+function encuadrar(objs, dest) {
+  const F = 10000, b = cajaProyectada(objs);
+  const bw = (b.x1 - b.x0) * F, bh = (b.y1 - b.y0) * F;
+  const k = Math.min(dest.w * S / bw, dest.h * S / bh);
+  const W = S / k;
+  const cx = (b.x0 + b.x1) / 2 * F, cy = (b.y0 + b.y1) / 2 * F;
+  cam.setViewOffset(F, F, cx - dest.cx * W, cy - dest.cy * W, W, W);
+  cam.updateProjectionMatrix();
+  return { k, W, b };
+}
+
+// Renderiza solo `objs` (las demás capas ocultas) y devuelve un lienzo 2D con la capa.
+function capa(todos, objs) {
+  todos.forEach((o) => { o.visible = objs.includes(o); });
+  renderer.render(scene, cam);
+  const c = document.createElement('canvas'); c.width = c.height = S;
+  c.getContext('2d').drawImage(cv, 0, 0);
+  todos.forEach((o) => { o.visible = true; });
+  return c;
+}
+
+// ---- Composición 2D: placa grafito, halo neón, sombras y capas ----
+function placa(ctx, m = 0.04 * S, n = 5) {
+  // Superelipse (n = 5): la placa redondeada de los iconos de escritorio.
+  const a = (S - 2 * m) / 2, c = S / 2;
+  ctx.beginPath();
+  for (let i = 0; i <= 720; i++) {
+    const t = i / 720 * Math.PI * 2, ct = Math.cos(t), st = Math.sin(t);
+    const x = c + a * Math.sign(ct) * Math.abs(ct) ** (2 / n), y = c + a * Math.sign(st) * Math.abs(st) ** (2 / n);
+    i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+  }
+  ctx.closePath();
+}
+function tenir(src, rgb, desenfoque, alfa = 1) {
+  const c = document.createElement('canvas'); c.width = c.height = S;
+  const x = c.getContext('2d');
+  x.filter = desenfoque ? 'blur(' + desenfoque + 'px)' : 'none';
+  x.drawImage(src, 0, 0);
+  x.filter = 'none';
+  x.globalCompositeOperation = 'source-in';
+  x.fillStyle = 'rgba(' + rgb.join(',') + ',' + alfa + ')';
+  x.fillRect(0, 0, S, S);
+  return c;
+}
+// Centro y tamaño del trébol en el lienzo, leídos de su capa.
+function cajaCapa(capa) {
+  const d = capa.getContext('2d').getImageData(0, 0, S, S).data;
+  let x0 = S, y0 = S, x1 = 0, y1 = 0;
+  for (let y = 0; y < S; y += 2) for (let x = 0; x < S; x += 2) {
+    if (d[(y * S + x) * 4 + 3] > 8) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  }
+  return { x: (x0 + x1) / 2 / S, y: (y0 + y1) / 2 / S, r: Math.max(x1 - x0, y1 - y0) / S };
+}
+function componer({ letras, verde, conPlaca = true, sombraLetras = 0.45, halo = 1, alcance = 1.1, atenuar = 0, borde = 0, bordeAlfa = 0.85 }) {
+  const c = document.createElement('canvas'); c.width = c.height = S;
+  const centroVerde = verde && (() => { const b = cajaCapa(verde); return { x: b.x, y: b.y, r: b.r * alcance }; })();
+  const x = c.getContext('2d');
+  if (conPlaca) {
+    placa(x);
+    const g = x.createLinearGradient(0, 0, 0, S);
+    g.addColorStop(0, '#2a2e39'); g.addColorStop(0.52, '#12141b'); g.addColorStop(1, '#08090d');
+    x.fillStyle = g; x.fill();
+    x.save(); placa(x); x.clip();
+    // Luz cenital muy suave, como la de la portada.
+    const luz = x.createRadialGradient(S * 0.3, -S * 0.1, 0, S * 0.3, -S * 0.1, S * 1.0);
+    luz.addColorStop(0, 'rgba(220,226,236,.13)'); luz.addColorStop(0.6, 'rgba(220,226,236,0)');
+    x.fillStyle = luz; x.fillRect(0, 0, S, S);
+    // El trébol tiñe la placa a su alrededor.
+    if (verde && centroVerde) {
+      const r = S * centroVerde.r;
+      const spill = x.createRadialGradient(centroVerde.x * S, centroVerde.y * S, 0, centroVerde.x * S, centroVerde.y * S, r);
+      spill.addColorStop(0, 'rgba(' + VERDE.halo.join(',') + ',' + (0.10 * halo) + ')');
+      spill.addColorStop(1, 'rgba(' + VERDE.halo.join(',') + ',0)');
+      x.fillStyle = spill; x.fillRect(0, 0, S, S);
+    }
+  } else { x.save(); }
+  if (verde) {
+    x.globalCompositeOperation = 'screen';
+    x.globalAlpha = 0.42 * halo; x.drawImage(tenir(verde, VERDE.halo, S * 0.05), 0, 0);
+    x.globalAlpha = 0.55 * halo; x.drawImage(tenir(verde, VERDE.halo, S * 0.016), 0, 0);
+    x.globalAlpha = 1; x.globalCompositeOperation = 'source-over';
+    x.globalAlpha = 0.5; x.drawImage(tenir(verde, [0, 0, 0], S * 0.008), 0, S * 0.006); x.globalAlpha = 1;
+  }
+  // Sin borde, la sombra de las letras va debajo del trébol (A, B, C). Con borde (C-aiS),
+  // las letras van sobre el trébol y la sombra y el borde se dibujan encima de él.
+  if (letras && sombraLetras && !borde) {
+    x.globalAlpha = sombraLetras; x.drawImage(tenir(letras, [0, 0, 0], S * 0.006), 0, S * 0.006); x.globalAlpha = 1;
+  }
+  if (verde) x.drawImage(verde, 0, 0);
+  if (verde && atenuar) { x.globalAlpha = atenuar; x.drawImage(tenir(verde, [10, 12, 18], 0), 0, 0); x.globalAlpha = 1; }
+  if (verde) {
+    // Brillo neón sobre el propio trébol: un velo menta en los bordes, sin quemar el metal.
+    x.globalCompositeOperation = 'screen';
+    x.globalAlpha = 0.22 * halo; x.drawImage(tenir(verde, VERDE.halo, S * 0.004), 0, 0);
+    x.globalAlpha = 1; x.globalCompositeOperation = 'source-over';
+  }
+  if (letras && borde) {
+    // Separación entre el metal plateado y el trébol: una sombra blanda debajo y un filo
+    // grafito alrededor de cada letra (la silueta engordada en todas las direcciones).
+    x.globalAlpha = sombraLetras; x.drawImage(tenir(letras, [0, 0, 0], S * 0.012), 0, S * 0.01); x.globalAlpha = 1;
+    const sil = tenir(letras, [9, 11, 16], 0), r = S * borde;
+    const filo = document.createElement('canvas'); filo.width = filo.height = S;
+    const f = filo.getContext('2d');
+    for (let i = 0; i < 32; i++) { const a = i / 32 * Math.PI * 2; f.drawImage(sil, Math.cos(a) * r, Math.sin(a) * r); }
+    for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2; f.drawImage(sil, Math.cos(a) * r * 0.5, Math.sin(a) * r * 0.5); }
+    x.globalAlpha = bordeAlfa; x.filter = 'blur(' + (S * 0.0015) + 'px)'; x.drawImage(filo, 0, 0); x.filter = 'none'; x.globalAlpha = 1;
+  }
+  if (letras) x.drawImage(letras, 0, 0);
+  x.restore();
+  if (conPlaca) {
+    // Filo de luz de la placa.
+    placa(x, 0.04 * S + S * 0.0015);
+    const filo = x.createLinearGradient(0, 0, 0, S);
+    filo.addColorStop(0, 'rgba(255,255,255,.34)'); filo.addColorStop(0.3, 'rgba(255,255,255,.08)'); filo.addColorStop(1, 'rgba(255,255,255,.05)');
+    x.strokeStyle = filo; x.lineWidth = S * 0.003; x.stroke();
+  }
+  const out = document.createElement('canvas'); out.width = out.height = SALIDA;
+  const o = out.getContext('2d'); o.imageSmoothingQuality = 'high';
+  o.drawImage(c, 0, 0, SALIDA, SALIDA);
+  return out.toDataURL('image/png');
+}
+
+// ---- Variantes ----
+// Cada pieza se pone donde la portada pone su logo (centro en y = 1.05, misma leve
+// inclinación), para que reciba exactamente la luz de las letras de la web. Luego
+// se recorta la cámara para llevarla a su sitio en el icono.
+const GIRO = { x: 0.035, y: 0.045 };
+function montar(objs) {
+  const g = new THREE.Group();
+  objs.forEach((o) => g.add(o));
+  g.position.set(0, 1.05, 0);
+  g.rotation.set(GIRO.x, GIRO.y, 0);
+  scene.add(g);
+  return g;
+}
+// Renderiza `objs` juntos, encuadrados en `dest`, y devuelve una capa por objeto.
+function piezas(objs, dest) {
+  const g = montar(objs);
+  encuadrar([g], dest);
+  const out = objs.map((o) => capa(objs, [o]));
+  scene.remove(g);
+  return out;
+}
+const ALTO_TREBOL = 4;   // tamaño del trébol en la escena (como el de las letras de la web)
+
+const resultado = {};
+new FontLoader().load('./three/examples/fonts/helvetiker_bold.typeface.json', (font) => {
+  try {
+    const solo = params.get('solo')?.split(',');
+    const hacer = (nombre, fn) => { if (!solo || solo.includes(nombre)) resultado[nombre] = fn(); };
+
+    // A · el trébol es el punto de la «i»
+    hacer('A', () => {
+      const w = wordmark(font, { sinPunto: true });
+      const h = w.hueco;
+      const alto = h.alto * 2.3;
+      const t = trebol(alto, 0.5);
+      t.position.set(h.x, h.base + alto / 2 - h.alto * 0.12, 0);
+      const [l, v] = piezas([w.grupo, t], { cx: 0.5, cy: 0.52, w: 0.80, h: 0.7 });
+      return componer({ letras: l, verde: v, halo: 1.1 });
+    });
+
+    // B · trébol grande arriba y el wordmark debajo, a todo el ancho
+    hacer('B', () => {
+      const [v] = piezas([trebol(ALTO_TREBOL, 0.6)], { cx: 0.5, cy: 0.35, w: 0.6, h: 0.445 });
+      const [l] = piezas([wordmark(font).grupo], { cx: 0.5, cy: 0.745, w: 0.84, h: 0.5 });
+      return componer({ letras: l, verde: v });
+    });
+
+    // C · trébol grande detrás, el wordmark cruza delante
+    hacer('C', () => {
+      const [v] = piezas([trebol(ALTO_TREBOL, 0.6)], { cx: 0.5, cy: 0.475, w: 0.9, h: 0.76 });
+      const [l] = piezas([wordmark(font).grupo], { cx: 0.5, cy: 0.6, w: 0.84, h: 0.5 });
+      return componer({ letras: l, verde: v, sombraLetras: 0.8, halo: 0.9, atenuar: 0.3 });
+    });
+
+    // C-aiS · la C con solo «aiS»: letras más grandes y legibles sobre el trébol
+    // (elegida por Ewald el 10-dic-2026). Mismo metal y mismo neón.
+    hacer('C-aiS', () => {
+      const [v] = piezas([trebol(ALTO_TREBOL, 0.6)], { cx: 0.5, cy: 0.47, w: 0.9, h: 0.8 });
+      const [l] = piezas([wordmark(font, { texto: 'aiS', puntoAparte: 0.07 }).grupo], { cx: 0.5, cy: 0.6, w: 0.64, h: 0.6 });
+      return componer({ letras: l, verde: v, sombraLetras: 0.7, borde: 0.006, bordeAlfa: 0.8, halo: 0.95, atenuar: 0.1 });
+    });
+    // C-aiS chica · para 16–32 px: letras aún más grandes y filo más grueso
+    hacer('C-aiS-chico', () => {
+      const [v] = piezas([trebol(ALTO_TREBOL, 0.6)], { cx: 0.5, cy: 0.47, w: 0.92, h: 0.84 });
+      const [l] = piezas([wordmark(font, { texto: 'aiS', puntoAparte: 0.12 }).grupo], { cx: 0.5, cy: 0.585, w: 0.82, h: 0.7 });
+      return componer({ letras: l, verde: v, sombraLetras: 0.85, borde: 0.013, bordeAlfa: 0.95, halo: 0.8, atenuar: 0.1 });
+    });
+
+    // Chico · solo el trébol, para 16–32 px y el riel de la app
+    hacer('chico', () => {
+      const [v] = piezas([trebol(ALTO_TREBOL, 0.6)], { cx: 0.5, cy: 0.505, w: 0.66, h: 0.66 });
+      return componer({ verde: v });
+    });
+
+    window.resultado = resultado;
+  } catch (err) { console.error(err); window.error = String(err && err.stack || err); }
+}, undefined, (err) => { window.error = 'fuente: ' + err; });
+</script>
+</body>
+</html>

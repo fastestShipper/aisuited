@@ -1,0 +1,46 @@
+{
+  "nota": "Reglas que el conector MCP (escritorio/src/mcp/reglas.rs) y la aplicación (ui/study.js, parseRule) deben aceptar o rechazar igual.",
+  "validas": [
+    {"schema": "aiSuited.study-rule/v1", "kind": "filter", "name": "BTN 3bet con AKs", "author": "agente",
+     "filter": {"position": "BTN", "streetActions": {"preflop": "r"}, "startingHand": "AKs"}},
+    {"schema": "aiSuited.study-rule/v1", "kind": "filter", "name": "Todo", "filter": {}},
+    {"schema": "aiSuited.study-rule/v1", "kind": "filter", "name": "Combinado",
+     "filter": {"all": [{"riverCallLost": true}], "any": [{"game": "NLHE"}, {"game": "PLO4"}], "exclude": [{"position": "BB"}],
+                "tableSize": 6, "period": "2026-01", "from": 1767225600, "to": 1767312000, "outcome": "lost"}},
+    {"schema": "aiSuited.study-rule/v1", "kind": "filter", "name": "Muestra de una stat",
+     "filter": {"stat": "bbCallBtnSteal", "sample": "opportunities", "format": "tournament", "currency": "chips"}},
+    {"schema": "aiSuited.study-rule/v1", "kind": "stat", "name": "Check-raise flop desde BB",
+     "description": "De las veces que pasé el flop en BB, cuántas subí después.",
+     "base": {"position": "BB", "streetActions": {"flop": "x"}}, "event": {"streetActions": {"flop": "xr"}}}
+  ],
+  "invalidas": [
+    {"schema": "aiSuited.study-rule/v1", "kind": "filter", "name": "", "filter": {}},
+    {"schema": "aiSuited.study-rule/v1", "kind": "filter", "name": "   ", "filter": {}},
+    {"schema": "otro", "kind": "filter", "name": "x", "filter": {}},
+    {"schema": "aiSuited.study-rule/v1", "kind": "spot", "name": "x", "filter": {}},
+    {"schema": "aiSuited.study-rule/v1", "kind": "filter", "name": "x"},
+    {"schema": "aiSuited.study-rule/v1", "kind": "filter", "name": "x", "filter": {"handIds": ["h1-1"]}},
+    {"schema": "aiSuited.study-rule/v1", "kind": "filter", "name": "x", "filter": {"streetActions": {"flop": "xcr"}}},
+    {"schema": "aiSuited.study-rule/v1", "kind": "filter", "name": "x", "filter": {"streetActions": {"showdown": "x"}}},
+    {"schema": "aiSuited.study-rule/v1", "kind": "filter", "name": "x", "filter": {"sample": "cases"}},
+    {"schema": "aiSuited.study-rule/v1", "kind": "filter", "name": "x", "filter": {"startingHand": "AKx"}},
+    {"schema": "aiSuited.study-rule/v1", "kind": "filter", "name": "x", "filter": {"all": []}},
+    {"schema": "aiSuited.study-rule/v1", "kind": "filter", "name": "x", "filter": {"from": 10, "to": 5}},
+    {"schema": "aiSuited.study-rule/v1", "kind": "filter", "name": "x", "filter": {"tableSize": 1}},
+    {"schema": "aiSuited.study-rule/v1", "kind": "filter", "name": "x", "filter": {"position": " "}},
+    {"schema": "aiSuited.study-rule/v1", "kind": "filter", "name": "x", "filter": {"outcome": "tie"}},
+    {"schema": "aiSuited.study-rule/v1", "kind": "filter", "name": "x", "filter": {"riverCallLost": 1}},
+    {"schema": "aiSuited.study-rule/v1", "kind": "filter", "name": "x", "filter": {"all": [{"all": [{"all": [{"all": [{"all": [{"game": "NLHE"}]}]}]}]}]}},
+    {"schema": "aiSuited.study-rule/v1", "kind": "filter", "name": "x", "filter": {}, "extra": 1},
+    {"schema": "aiSuited.study-rule/v1", "kind": "filter", "name": "x", "filter": {}, "base": {}},
+    {"schema": "aiSuited.study-rule/v1", "kind": "stat", "name": "x", "base": {}, "event": {}},
+    {"schema": "aiSuited.study-rule/v1", "kind": "stat", "name": "x", "base": {"position": "BTN"}, "event": {"position": "SB"}},
+    {"schema": "aiSuited.study-rule/v1", "kind": "stat", "name": "x", "base": {"from": 100}, "event": {"to": 50}}
+  ],
+  "idsDeLaCarpeta": {
+    "reglas/river.json": "custom-1658f9e634cf1195e3fdc4ee",
+    "reglas/bb-defensa.json": "custom-4df19d17974d681f23a19182",
+    "reglas/A.json": "custom-952ec78db69f707afe0c607d",
+    "reglas/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.json": "custom-51c12c7ced571caa1ca68cd7"
+  }
+}

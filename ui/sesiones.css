@@ -1,0 +1,7 @@
+/* Paginación de sesiones y selección de manos para reproducir. */
+.sesion-botones { display:flex;flex-wrap:wrap;align-items:center;gap:.45rem }
+.library .sesion-botones { padding:.6rem 1.25rem;border-top:1px solid var(--line) }
+.sesion-botones output { color:var(--text-2);font-size:.8125rem }
+.sesion-botones output:empty { display:none }
+#hands-body input.sesion-elegir { vertical-align:middle;margin-inline-end:.4rem }
+@media (max-width:40.6rem) { .library .sesion-botones { padding-inline:.95rem } }

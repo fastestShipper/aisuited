@@ -1,0 +1,31 @@
+CoinPoker Hand #600000001: NLH (100/200/25) 2026/05/10 21:00:00 GMT
+Tournament '₮5.50 Daily Turbo' '9000001' 6-max Seat #3 is the button
+Seat 1: papa (10000 in chips)
+Seat 2: quebec (8000 in chips)
+Seat 3: romeo (12000 in chips)
+Seat 4: sierra (9500 in chips)
+papa: posts the ante 25
+quebec: posts the ante 25
+romeo: posts the ante 25
+sierra: posts the ante 25
+sierra: posts small blind 100
+papa: posts big blind 200
+*** HOLE CARDS ***
+Dealt to quebec [As Qs]
+quebec: raises 300 to 500
+romeo: calls 500
+sierra: folds
+papa: folds
+*** FLOP *** [Qh 8c 3d]
+quebec: bets 600
+romeo: folds
+Uncalled bet (600) returned to quebec
+quebec collected 1400 from pot
+*** SUMMARY ***
+Total pot 1400 | Rake 0
+Board [Qh 8c 3d]
+Seat 1: papa (big blind) folded before Flop
+Seat 2: quebec collected (1400)
+Seat 3: romeo (button) folded on the Flop
+Seat 4: sierra (small blind) folded before Flop
+Game ended: 2026/05/10 21:01:30

@@ -1,0 +1,31 @@
+Game Hand #3900000001 - Tournament #41000001 - Holdem (No Limit) - Level 4 (800.00/1600.00) - 2026/09/06 18:40:00 UTC
+Table '18' 8-max Seat #4 is the button
+Seat 1: kilo (80000.00)
+Seat 2: lima (150500.00)
+Seat 4: mike (81250.00)
+Seat 5: november (149000.00)
+Seat 6: oscar (110000.00)
+kilo posts ante 200.00
+lima posts ante 200.00
+mike posts ante 200.00
+november posts ante 200.00
+oscar posts ante 200.00
+november posts the small blind 800.00
+oscar posts the big blind 1600.00
+*** HOLE CARDS ***
+Main pot 1600.00
+Dealt to oscar [Ac 3s]
+kilo folds
+lima raises 4800.00 to 4800.00
+mike folds
+november folds
+oscar folds
+Uncalled bet (3200.00) returned to lima
+lima does not show
+*** SUMMARY ***
+Total pot 5000.00
+Seat 1: kilo folded on the Pre-Flop and did not bet
+Seat 2: lima did not show and won 5000.00
+Seat 4: mike (button) folded on the Pre-Flop
+Seat 5: november (small blind) folded on the Pre-Flop
+Seat 6: oscar (big blind) folded on the Pre-Flop

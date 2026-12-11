@@ -1,0 +1,248 @@
+/* ==========================================================================
+   aiSuited · vidrio.css · el material de cristal líquido
+
+   PROCEDENCIA. Adaptado de Control App en producción (app.controla.group,
+   html.skin-controla, hoja /_app/index-6xa6Ygpy.css: bloque «Vidrio líquido»
+   del 4-dic-2026 y su base «mv-»). La parte con código está en vidrio.js.
+   Se reutiliza, con los mismos nombres y valores de luz:
+     · los tokens --vd-* y --mv-* (tinte, reflejo, filo, velo, sombra, resorte);
+     · la regla del material: reflejo + tinte + desenfoque con saturación;
+     · la lente que se desliza hasta la pestaña activa (.msj-pestanas), aquí
+       en el riel (vertical) y en el dock (horizontal);
+     · el brillo que sigue al puntero (--vd-x, --vd-y) y la presión con resorte;
+     · las entradas (mv-aparece, mv-sube, vd-entra) y el latido de carga;
+     · los tres caminos a superficie sólida y el de menos movimiento.
+   Lo que cambia: los colores no vienen de la piel de Control App. Salen de los
+   tokens de tema de aiSuited (style.css), que se llenan con un colors.toml de
+   Omarchy. Aquí solo hay luz blanca y sombra, que no son de ningún tema.
+
+   Reglas de rendimiento heredadas: el desenfoque va solo en superficies que
+   flotan o contienen (riel, cabecera, dock, paneles, hojas y avisos), nunca en
+   filas de listas; el brillo reactivo solo cambia transform y opacity; nada se
+   anima mientras nadie toca la ventana.
+   ========================================================================== */
+
+/* 1 · Tokens del material ------------------------------------------------ */
+/* Sin color-mix(): superficies opacas con reflejo y filo. */
+:root {
+  --mv-cristal: var(--surface-solid);
+  --mv-borde: var(--line);
+  --mv-sombra: 0 12px 32px -8px #0009, 0 2px 6px #0000004d;
+  --mv-brillo: inset 0 1px 0 #ffffff14;
+  --mv-resorte: cubic-bezier(.22, 1.2, .36, 1);
+  --mv-suave: cubic-bezier(.32, .72, 0, 1);
+  --mv-pestanas: 4.5rem;                    /* alto que ocupa el dock */
+  --msj-punto: #ffffff09;                   /* trama de puntos del fondo */
+
+  --vd-tinte: var(--surface-solid);         /* barras: riel, cabecera, dock */
+  --vd-tinte-panel: var(--surface-solid);   /* contenedores sobre la atmósfera */
+  --vd-tinte-medio: var(--dialog-bg);       /* avisos */
+  --vd-tinte-denso: var(--dialog-bg);       /* hojas: llevan mucho texto */
+  --vd-texto-2: var(--text-2);              /* texto secundario sobre cristal */
+  --vd-filtro: blur(20px) saturate(1.8);
+  --vd-filtro-hoja: blur(26px) saturate(1.8);
+  --vd-capa: linear-gradient(180deg, var(--vd-reflejo), transparent 62%);   /* reflejo: más luz arriba */
+  --vd-reflejo: rgb(255 255 255 / .05);
+  --vd-filo: inset 0 1px 0 rgb(255 255 255 / .14), inset 0 -1px 0 rgb(255 255 255 / .03);   /* filete de luz */
+  --vd-velo: rgb(0 0 0 / .52);              /* lo que oscurece detrás de una hoja */
+  --vd-luz: rgb(255 255 255 / .3);          /* brillo sobre un botón de color */
+  --vd-luz-vidrio: var(--accent);           /* brillo sobre cristal */
+  --vd-resorte: var(--mv-resorte);
+  --vd-resorte-d: .3s;
+}
+/* Paleta clara: la luz del material de día. */
+html[data-tono="claro"] {
+  --mv-sombra: 0 10px 30px -8px #0a0f1a38, 0 2px 6px #0a0f1a0f;
+  --mv-brillo: inset 0 1px 0 #fff9;
+  --msj-punto: #0a0f1a12;
+  --vd-reflejo: rgb(255 255 255 / .3);
+  --vd-filo: inset 0 1px 0 rgb(255 255 255 / .85), inset 0 -1px 0 rgb(255 255 255 / .3);
+  --vd-velo: rgb(10 15 26 / .3);
+  --vd-luz: rgb(255 255 255 / .5);
+}
+@supports (color: color-mix(in oklab, red, red)) {
+  :root {
+    --mv-cristal: color-mix(in oklab, var(--surface-solid) 64%, transparent);
+    --mv-borde: color-mix(in oklab, var(--borde) 12%, transparent);
+    --msj-punto: color-mix(in oklab, var(--text) 5%, transparent);
+    /* En oscuro las barras van más densas: lo que pasa por debajo no apaga el texto. */
+    --vd-tinte: color-mix(in oklab, var(--mv-cristal), var(--bg) 28%);
+    --vd-tinte-panel: color-mix(in oklab, var(--mv-cristal), transparent 14%);
+    --vd-tinte-medio: color-mix(in oklab, var(--mv-cristal), var(--dialog-bg) 38%);
+    --vd-tinte-denso: color-mix(in oklab, var(--mv-cristal), var(--dialog-bg) 56%);
+    --vd-texto-2: color-mix(in oklab, var(--text) 76%, transparent);
+    --vd-luz-vidrio: color-mix(in oklab, var(--accent) 34%, rgb(255 255 255 / .1));
+  }
+  html[data-tono="claro"] {
+    --mv-cristal: color-mix(in oklab, var(--surface-solid) 72%, transparent);
+    --mv-borde: color-mix(in oklab, var(--borde) 10%, transparent);
+    --msj-punto: color-mix(in oklab, var(--accent) 9%, transparent);
+    --vd-tinte: color-mix(in oklab, var(--mv-cristal), transparent 8%);
+    --vd-tinte-panel: color-mix(in oklab, var(--mv-cristal), transparent 16%);
+    --vd-texto-2: color-mix(in oklab, var(--text) 68%, transparent);
+    --vd-luz-vidrio: color-mix(in oklab, var(--accent) 20%, transparent);
+  }
+}
+/* Resorte de verdad (amortiguado, con un rebote corto) donde existe linear(). */
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    --vd-resorte: linear(0, .009 1.3%, .036 2.5%, .128 5%, .257 7.5%, .703 15%, .89 18.8%, 1.029 22.5%, 1.116 26.3%, 1.157 30%, 1.161 33.8%, 1.12 40%, 1.009 52.5%, .976 61.3%, .987 76.3%, 1.004 98.8%, 1);
+    --vd-resorte-d: .62s;
+  }
+}
+
+/* 2 · El material -------------------------------------------------------- */
+.sidebar, .topbar,                               /* barras que flotan */
+.panel, .kpi, .replayer, #play-lock,             /* contenedores */
+.dialog, #lecturas,                              /* hojas */
+.notice, .aviso, .practice-bar {                 /* avisos */
+  background: var(--vd-capa), var(--vd-fondo, var(--vd-tinte));
+  -webkit-backdrop-filter: var(--vd-filtro);
+  backdrop-filter: var(--vd-filtro);
+}
+.panel, .kpi, .replayer, #play-lock { --vd-fondo: var(--vd-tinte-panel); }
+.dialog, #lecturas { --vd-fondo: var(--vd-tinte-denso); --vd-filtro: var(--vd-filtro-hoja); }
+.notice, .aviso, .practice-bar { --vd-fondo: var(--vd-tinte-medio); }
+/* Un aviso dentro de un cristal no vuelve a desenfocar: sería el doble de trabajo. */
+:is(.panel, .replayer, .dialog, #lecturas) :is(.notice, .aviso) {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: var(--control);
+}
+/* Texto secundario sobre las barras: algo más firme, para que cumpla AA con color detrás. */
+:is(.sidebar, .topbar) .subtle { color: var(--vd-texto-2); }
+
+/* 3 · Navegación: una lente se desliza hasta el destino activo ----------- */
+/* Riel: la lente baja o sube. Dock (ventana estrecha): va de lado, como en la app. */
+.nav { position: relative; --n: 5; --i: 0; overflow: hidden; overflow: clip; }
+.nav:has(> button:nth-child(2)[aria-current="page"]) { --i: 1; }
+.nav:has(> button:nth-child(3)[aria-current="page"]) { --i: 2; }
+.nav:has(> button:nth-child(4)[aria-current="page"]) { --i: 3; }
+.nav:has(> button:nth-child(5)[aria-current="page"]) { --i: 4; }
+.nav::before {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  right: 5px;
+  height: calc((100% - 10px) / var(--n, 1));
+  border-radius: 18px;
+  pointer-events: none;
+  background: var(--accent-soft);
+  box-shadow: inset 0 1px 0 var(--vd-reflejo), inset 0 0 0 1px var(--accent-soft);
+  transform: translate3d(0, calc(var(--i, 0) * 100%), 0);
+  transition: transform var(--vd-resorte-d) var(--vd-resorte);
+}
+.nav > button { z-index: 1; }
+@media (max-width: 50rem) {
+  .nav {
+    background: var(--vd-capa), var(--vd-tinte);
+    -webkit-backdrop-filter: var(--vd-filtro);
+    backdrop-filter: var(--vd-filtro);
+    animation: mv-sube .42s var(--mv-resorte) both;
+  }
+  .nav::before {
+    bottom: 5px;
+    right: auto;
+    width: calc((100% - 10px) / var(--n, 1));
+    height: auto;
+    border-radius: 22px;
+    transform: translate3d(calc(var(--i, 0) * 100%), 0, 0);
+  }
+}
+
+/* 4 · Brillo reactivo: una mancha de luz sigue al puntero ---------------- */
+/* vidrio.js escribe --vd-x y --vd-y solo mientras el puntero está encima. */
+@property --vd-x { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --vd-y { syntax: "<length>"; inherits: false; initial-value: 0px; }
+:is(.primario, .kpi, .drop-zone) { contain: paint; }
+:is(.primario, .kpi, .drop-zone)::before,
+.nav::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: -110px;
+  top: -110px;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(closest-side, var(--vd-luz), transparent);
+  --vd-x: inherit;
+  --vd-y: inherit;
+  transform: translate3d(var(--vd-x), var(--vd-y), 0);
+  opacity: 0;
+  transition: opacity .45s ease-out;
+}
+:is(.kpi, .drop-zone)::before, .nav::after { background: radial-gradient(closest-side, var(--vd-luz-vidrio), transparent); }
+.nav::after { z-index: 0; left: -70px; top: -70px; width: 140px; height: 140px; }
+:is(.primario, .kpi, .drop-zone)[data-vd-luz]::before,
+.nav[data-vd-luz]::after { opacity: 1; transition-duration: .14s; will-change: transform, opacity; }
+
+/* 5 · Presión con resorte ------------------------------------------------ */
+button {
+  transition: transform var(--vd-resorte-d) var(--vd-resorte), background-color .15s, border-color .15s, color .15s, box-shadow .2s, opacity .15s;
+}
+button:not(.fuga, .text-action, .text-link, .hand-open):active:not(:disabled) {
+  transform: scale(.97);
+  transition-duration: .09s;
+  transition-timing-function: ease-out;
+}
+.nav > button:active:not(:disabled) { transform: scale(.93); }
+
+/* 6 · Entradas ----------------------------------------------------------- */
+/* Cada vista entra por piezas; una hoja sube un poco; el fondo de la hoja solo oscurece.
+   Se anima la pieza de cristal y no su envoltorio: un envoltorio a media opacidad dejaría
+   a sus cristales sin nada que desenfocar hasta el final de la entrada. */
+.view:not([hidden]) > :not(.kpis, .dos),
+.kpis > .kpi,
+.dos > .panel { animation: mv-aparece .34s var(--mv-suave) both; }
+.view > :nth-child(2), .kpis > :nth-child(2) { animation-delay: 40ms; }
+.view > :nth-child(3), .kpis > :nth-child(3), .dos > .panel { animation-delay: 80ms; }
+.view > :nth-child(n+4), .kpis > :nth-child(4), .dos > .panel + .panel { animation-delay: .12s; }
+.sidebar, .topbar { animation: vd-aparece .3s ease-out both; }
+dialog[open] { animation: vd-entra .28s var(--mv-suave) both; }
+dialog::backdrop { animation: vd-aparece .22s ease-out both; }
+@keyframes mv-aparece { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes mv-sube { from { opacity: 0; transform: translateY(24px) scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes vd-entra { from { opacity: 0; transform: translate3d(0, 8px, 0); } }
+@keyframes vd-aparece { from { opacity: 0; } }
+
+/* 7 · Carga: un latido suave, y se detiene solo --------------------------- */
+#summary[aria-busy="true"] .kpi b,
+#hands-wrap[aria-busy="true"] tbody,
+html[data-library="loading"] :is(.kpi b, #summary-meta) { animation: vd-late 1.4s ease-in-out .18s 6; }
+@keyframes vd-late { 50% { opacity: .55; } }
+
+/* 8 · Sin transparencia: superficies sólidas ------------------------------ */
+/* a) el motor no sabe desenfocar; b) el sistema pide menos transparencia;
+   c) modo ligero elegido en Apariencia o equipo lento (lo decide vidrio.js). */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  html:root {
+    --vd-filtro: none; --vd-filtro-hoja: none;
+    --vd-tinte: var(--surface-solid); --vd-tinte-panel: var(--surface-solid);
+    --vd-tinte-medio: var(--dialog-bg); --vd-tinte-denso: var(--dialog-bg);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  html:root {
+    --vd-filtro: none; --vd-filtro-hoja: none;
+    --vd-tinte: var(--surface-solid); --vd-tinte-panel: var(--surface-solid);
+    --vd-tinte-medio: var(--dialog-bg); --vd-tinte-denso: var(--dialog-bg);
+  }
+}
+html[data-vidrio="solido"] {
+  --vd-filtro: none; --vd-filtro-hoja: none;
+  --vd-tinte: var(--surface-solid); --vd-tinte-panel: var(--surface-solid);
+  --vd-tinte-medio: var(--dialog-bg); --vd-tinte-denso: var(--dialog-bg);
+}
+
+/* 9 · Menos movimiento: sin brillo que se mueve y sin rebote --------------- */
+/* style.css apaga además toda transición y animación en estos dos casos. */
+@media (prefers-reduced-motion: reduce) {
+  :root { --vd-resorte: ease-out; --vd-resorte-d: .12s; }
+  :is(.primario, .kpi, .drop-zone)[data-vd-luz]::before, .nav[data-vd-luz]::after { opacity: 0; }
+}
+html[data-movimiento="quieto"] { --vd-resorte: ease-out; --vd-resorte-d: .12s; }
+html[data-movimiento="quieto"] :is(.primario, .kpi, .drop-zone)[data-vd-luz]::before,
+html[data-movimiento="quieto"] .nav[data-vd-luz]::after { opacity: 0; }

@@ -1,0 +1,5 @@
+# Las plantillas de prueba se transforman en memoria. Los ensayos CRLF generan CRLF explícitamente.
+qa/fixtures/*.txt text eol=lf
+escritorio/tests/fixtures/*.txt text eol=lf
+escritorio/tests/fixtures/*.xml text eol=lf
+escritorio/tests/fixtures/*.rar binary

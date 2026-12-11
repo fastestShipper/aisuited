@@ -1,0 +1,49 @@
+name: Algo no funciona
+description: Un error, un historial que no se importa o una estadística que no cuadra.
+title: "Error · "
+labels: ["error"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Gracias por avisar. **No pegues historiales de manos reales ni capturas con nombres de jugadores.** Si el error depende de una mano, reprodúcelo con una mano de ejemplo o cambia los nombres por Hero, Rival1, Rival2.
+  - type: textarea
+    id: que-paso
+    attributes:
+      label: ¿Qué pasó?
+      description: Qué hiciste, qué esperabas y qué ocurrió.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Versión de aiSuited
+      description: Está en Ayuda. Indica si es aiSuited o aiSuited Lite.
+      placeholder: aiSuited 0.3.0
+    validations:
+      required: true
+  - type: dropdown
+    id: sistema
+    attributes:
+      label: Sistema
+      options: [Windows, Linux, macOS, Otro]
+    validations:
+      required: true
+  - type: input
+    id: sala
+    attributes:
+      label: Sala, modalidad y formato del historial (si aplica)
+      placeholder: GGPoker · PLO4 · cash · .txt
+  - type: textarea
+    id: mano
+    attributes:
+      label: Mano de ejemplo que lo reproduce (opcional)
+      description: Solo manos sintéticas o anonimizadas.
+      render: text
+  - type: checkboxes
+    id: privacidad
+    attributes:
+      label: Privacidad
+      options:
+        - label: Este issue no incluye historiales reales, datos personales ni claves.
+          required: true

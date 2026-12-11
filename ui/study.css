@@ -1,0 +1,102 @@
+/* Diálogos de estudio, práctica, pausa pospartida y paletas personales. */
+.actions,.study-head{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+.study-head{justify-content:space-between;gap:.5rem 1rem}
+.study-head form{display:flex;margin:0}
+.wide-dialog{width:min(44rem,calc(100vw - 2rem))}
+.wide-dialog h3{margin-top:.5rem}
+.wide-dialog textarea{width:100%;min-height:5rem;font-family:var(--font-mono)}
+#study-dialog-body,.builder-form,.vertical,.item-list{display:grid;gap:.65rem;min-width:0}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));gap:.55rem}
+.form-grid label,.locale-control,.dialog .scope-controls label,#study-dialog-body>label:not(.check){display:grid;gap:.25rem;color:var(--text-2);font-size:.8125rem;font-weight:600}
+.form-grid :is(input,select){width:100%}
+.dialog .scope-controls{display:flex;flex-wrap:wrap;align-items:end;gap:.6rem 1rem}
+.dialog .scope-controls :is(input,select){min-width:8rem}
+.dialog .report-scroll{max-height:17rem;border:1px solid var(--line);border-radius:var(--radius-s)}
+.dialog .report-table{border-collapse:collapse;width:100%;font-size:.8125rem;white-space:nowrap}
+.dialog .report-table :is(th,td){padding:.4rem .6rem;border-bottom:1px solid var(--line)}
+.dialog .report-table th{color:var(--text-2);font-size:.75rem;font-weight:500}
+.item-list li,.rule-row{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;padding:.45rem 0;border-bottom:1px solid var(--line)}
+.item-list .item-name,.rule-row .item-name{flex:1 1 9rem;overflow-wrap:anywhere}
+.rule-row[aria-current="true"]{padding-inline:.65rem;background:var(--accent-soft);border-bottom-color:transparent;border-radius:var(--radius-s)}
+.builder-form output{color:var(--text-2);font:400 .75rem/1.45 var(--font-mono)}
+.builder-form details{padding:.5rem 0;border-block:1px solid var(--line)}
+.builder-form summary{cursor:pointer;font-weight:600}
+.study-error{color:var(--loss)}
+#curve-dialog canvas{border:1px solid var(--mv-borde);border-radius:var(--radius-s);background:var(--pozo);touch-action:none}
+#curve-dialog > button:last-child{justify-self:start}
+
+/* Con el cliente de poker abierto solo se ve el aviso de pausa: una hoja de cristal
+   sobre el fondo (el material llega de vidrio.css). */
+html:is([data-play-state="blocked"],[data-play-state="checking"]) :is(.shell,.skip-link,dialog){display:none!important}
+#play-lock{width:min(36rem,calc(100% - 2rem));margin:clamp(1rem,8vh,5rem) auto;padding:1.6rem 1.75rem;border:1px solid var(--mv-borde);border-radius:24px;box-shadow:var(--mv-sombra),var(--vd-filo)}
+#play-lock p{margin:.6rem 0 1rem;color:var(--text-2)}
+[data-theme="inkpaper"] #play-lock{border-width:3px;border-radius:4px}
+
+/* La práctica no importa, exporta ni administra la biblioteca personal. */
+[data-practice="true"] :is(#drop-zone,#btn-import,#btn-csv,#btn-library-tools){display:none!important}
+
+/* Paleta personal sobre el tema regular (identificador guardado: "grafito"). apariencia.js
+   calcula los --palette-* a partir del colors.toml. Aquí solo se sustituyen los tokens de
+   origen: los derivados (tintes del cristal, velos, bordes, tapete) se recalculan solos
+   porque se declaran en el mismo elemento. */
+[data-theme="grafito"][data-palette="custom"]{
+  --bg:var(--palette-bg);
+  --fondo-profundo:var(--palette-fondo-profundo);
+  --surface:var(--palette-surface);
+  --surface-solid:var(--palette-surface-solid);
+  --dialog-bg:var(--palette-dialog-bg);
+  --raised:var(--palette-raised);
+  --raised-hover:var(--palette-raised-hover);
+  --seleccion:var(--palette-seleccion);
+  --borde:var(--palette-borde);
+  --line:var(--palette-line);
+  --line-strong:var(--palette-line-strong);
+  --text:var(--palette-text);
+  --text-strong:var(--palette-text-strong);
+  --text-2:var(--palette-text-2);
+  --text-3:var(--palette-text-3);
+  --accent:var(--palette-accent);
+  --accent-hover:var(--palette-accent-hover);
+  --accent-bright:var(--palette-accent-bright);
+  --accent-ink:var(--palette-accent-ink);
+  --accent-text:var(--palette-accent-text);
+  --focus:var(--palette-focus);
+  --win:var(--palette-win);
+  --loss:var(--palette-loss);
+  --chart-1:var(--palette-chart-1);
+  --chart-2:var(--palette-chart-2);
+  --chart-3:var(--palette-chart-3);
+  --chart-4:var(--palette-chart-4);
+  --atm-1:var(--palette-atm-1);
+  --atm-2:var(--palette-atm-2);
+  --atm-3:var(--palette-atm-3);
+}
+
+/* Muestras de color y vista previa del editor de temas. La vista previa recibe los
+   tokens de origen en línea y repite aquí los derivados que usa, porque los del
+   documento ya están resueltos con la paleta en uso. */
+.palette-swatches{display:inline-flex;flex:none;padding-inline-start:.3rem}
+.palette-swatches span{width:1rem;height:1rem;margin-inline-start:-.3rem;border:1px solid var(--line-strong);border-radius:50%}
+.palette-extras{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+.palette-demo{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;gap:.65rem;padding:.9rem;color:var(--text);background-color:var(--bg);border:1px solid var(--line);border-radius:16px}
+@supports (color: color-mix(in oklab, red, red)){
+  .palette-demo{
+    --hover:color-mix(in oklab,var(--text) 6%,transparent);
+    --mv-borde:color-mix(in oklab,var(--borde) 12%,transparent);
+    --borde-activo:color-mix(in oklab,var(--borde) 30%,transparent);
+    --felt:radial-gradient(ellipse at 50% 34%,color-mix(in oklab,var(--accent) 22%,var(--surface-solid)) 0%,color-mix(in oklab,var(--accent) 8%,var(--surface-solid)) 58%,var(--bg) 100%);
+    --felt-rim:color-mix(in oklab,var(--fondo-profundo) 80%,transparent);
+    --felt-edge:var(--borde-activo);
+    --demo-cristal:color-mix(in oklab,var(--surface-solid) 70%,transparent);
+    background-image:
+      radial-gradient(80% 90% at 70% -10%,color-mix(in oklab,var(--atm-1) 30%,transparent),transparent 72%),
+      radial-gradient(60% 70% at -6% 100%,color-mix(in oklab,var(--atm-2) 16%,transparent),transparent 70%),
+      radial-gradient(60% 70% at 106% 70%,color-mix(in oklab,var(--atm-3) 12%,transparent),transparent 72%);
+  }
+}
+.palette-demo .stat-card{margin:0;background:var(--demo-cristal,var(--surface-solid));border:1px solid var(--mv-borde);border-radius:14px}
+.palette-felt{display:flex;align-items:center;justify-content:center;gap:.25rem;min-height:5.5rem;background:var(--felt);border:4px solid var(--felt-rim);border-radius:999px;box-shadow:0 0 0 1px var(--felt-edge);font-size:1.4rem}
+.palette-primario{grid-column:1/-1;justify-self:start;padding:.45rem .95rem;color:var(--accent-ink);background-color:var(--accent);background-image:linear-gradient(160deg,var(--accent-hover),var(--accent) 58%);border-radius:12px;font-weight:600;line-height:1.2}
+
+.palette-gallery { display:grid; grid-template-columns:repeat(auto-fit,minmax(145px,1fr)); gap:9px; margin:12px 0 18px; }
+.palette-gallery button:not([hidden]) { display:grid; align-content:end; justify-items:start; gap:10px; min-height:78px; padding:12px 14px; text-align:start; color:var(--tema-texto); background:linear-gradient(135deg, color-mix(in srgb,var(--tema-acento) 16%,var(--tema-fondo)),var(--tema-fondo) 72%); border:1px solid color-mix(in srgb,var(--tema-acento) 60%,var(--tema-fondo)); }

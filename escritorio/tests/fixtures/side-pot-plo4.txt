@@ -1,0 +1,35 @@
+PokerStars Hand #810002: Omaha Pot Limit ($0.50/$1.00 USD) - 2026/12/07 08:04:00 ET
+Table 'Mesa Ficticia' 6-max Seat #1 is the button
+Seat 1: Jugador Demo ($20.00 in chips)
+Seat 2: Asiento Corto ($1.50 in chips)
+Seat 3: Rival Demo ($20.00 in chips)
+Asiento Corto: posts small blind $0.50
+Rival Demo: posts big blind $1.00
+*** HOLE CARDS ***
+Dealt to Jugador Demo [As Kd Qh Jc]
+Jugador Demo: calls $1.00
+Asiento Corto: calls $0.50
+Rival Demo: checks
+*** FLOP *** [2c 3h 7d]
+Asiento Corto: bets $0.50 and is all-in
+Rival Demo: calls $0.50
+Jugador Demo: calls $0.50
+*** TURN *** [2c 3h 7d] [8s]
+Rival Demo: checks
+Jugador Demo: checks
+*** RIVER *** [2c 3h 7d 8s] [9c]
+Rival Demo: bets $1.00
+Jugador Demo: calls $1.00
+*** SHOW DOWN ***
+Rival Demo: shows [Ah Ks Qd Jh]
+Jugador Demo: shows [As Kd Qh Jc]
+Asiento Corto: shows [2s 3s Ts Tc]
+Asiento Corto collected $4.50 from main pot
+Jugador Demo collected $1.00 from side pot
+Rival Demo collected $1.00 from side pot
+*** SUMMARY ***
+Total pot $6.50 Main pot $4.50. Side pot $2.00. | Rake $0.00
+Board [2c 3h 7d 8s 9c]
+Seat 1: Jugador Demo (button) showed [As Kd Qh Jc] and won ($1.00)
+Seat 2: Asiento Corto (small blind) showed [2s 3s Ts Tc] and won ($4.50)
+Seat 3: Rival Demo (big blind) showed [Ah Ks Qd Jh] and won ($1.00)

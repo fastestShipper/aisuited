@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session sessioncode="1">
+<general>
+<gametype>Holdem NL</gametype>
+<tablename>EUR 10 PRACTICA, 2000000002</tablename>
+<tournamentcode>2000000001</tournamentcode>
+<tournamentname>EUR 10 PRACTICA BOUNTY</tournamentname>
+<buyin>€4.55 + €4.55 + €0.90</buyin>
+<totalbuyin>€10</totalbuyin>
+<tournamentcurrency>EUR</tournamentcurrency>
+<nickname>tango</nickname>
+<place>12</place>
+<win>€0</win>
+<tablesize>6</tablesize>
+</general>
+<game gamecode="100"><general><startdate>08-06-2026 19:15:41</startdate>
+<players>
+<player seat="10" name="tango" chips="10,000" dealer="1" win="0" bet="100"/>
+<player seat="1" name="uniform" chips="10,000" dealer="0" win="400" bet="200"/>
+<player seat="3" name="victor" chips="10,000" dealer="0" win="0" bet="200"/>
+</players></general>
+<round no="0">
+<action no="1" player="uniform" type="1" sum="100"/>
+<action no="2" player="victor" type="2" sum="200"/>
+</round>
+<round no="1">
+<cards type="Pocket" player="tango">D7 S10</cards>
+<cards type="Pocket" player="uniform">X X</cards>
+<action no="3" player="tango" type="0" sum="0"/>
+<action no="4" player="uniform" type="3" sum="100"/>
+<action no="5" player="victor" type="4" sum="0"/>
+</round>
+<round no="2">
+<cards type="Flop">H2 C3 S4</cards>
+<action no="6" player="uniform" type="4" sum="0"/>
+<action no="7" player="victor" type="4" sum="0"/>
+</round>
+</game>
+<game gamecode="101"><general><startdate>08-06-2026 19:16:41</startdate>
+<players>
+<player seat="10" name="tango" chips="10,000" dealer="0" win="300" bet="200"/>
+<player seat="1" name="uniform" chips="10,200" dealer="1" win="0" bet="100"/>
+<player seat="3" name="victor" chips="9,800" dealer="0" win="0" bet="0"/>
+</players></general>
+<round no="0">
+<action no="1" player="victor" type="1" sum="100"/>
+<action no="2" player="tango" type="2" sum="200"/>
+</round>
+<round no="1">
+<cards type="Pocket" player="tango">HA SA</cards>
+<action no="3" player="uniform" type="0" sum="0"/>
+<action no="4" player="victor" type="0" sum="0"/>
+</round>
+</game>
+</session>

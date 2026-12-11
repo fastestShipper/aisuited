@@ -1,0 +1,901 @@
+{
+  "edition": "2026.12.08",
+  "source": "WikiPoker · Volumen 17 · v1.1",
+  "url": "https://github.com/fastestShipper/WikiPoker/blob/v1.1/content/17_glosario.md",
+  "license": "CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/",
+  "lang": "en",
+  "translation": "English translation by aiSuited, 2026-12-09, from the Spanish edition. Definitions adapted for players.",
+  "credit": "WikiPoker · Vol. 17 · English translation by aiSuited · CC BY-SA 4.0 · github.com/fastestShipper/WikiPoker · creativecommons.org/licenses/by-sa/4.0/",
+  "entries": [
+    {
+      "id": "action",
+      "title": "Action",
+      "text": "Whose turn it is to act, or the betting activity in a hand or a game (“the action is on you”, “a lot of action”). The meaning depends on context."
+    },
+    {
+      "id": "ante",
+      "title": "Ante",
+      "text": "A forced contribution separate from the blinds. Depending on the rules, everyone pays it or a single seat covers it for the table."
+    },
+    {
+      "id": "big-blind-ante",
+      "title": "Big blind ante",
+      "text": "The whole table’s ante, paid by the big blind. Check the room’s rules for what happens when that player is short."
+    },
+    {
+      "id": "blind",
+      "title": "Blind",
+      "text": "A forced bet posted before anyone sees their cards. Small blind and big blind are also the names of those two positions."
+    },
+    {
+      "id": "button",
+      "title": "Button",
+      "text": "The marker for the nominal dealer. It sets the order of play, but it isn’t automatically last to act in every game or spot."
+    },
+    {
+      "id": "bring-in",
+      "title": "Bring-in",
+      "text": "The forced opening bet in some stud games, assigned by the upcards according to the game’s rules."
+    },
+    {
+      "id": "buy-in",
+      "title": "Buy-in",
+      "text": "The cost of entry. In tournaments, separate the part that goes to the prize pool from the fee and any other components."
+    },
+    {
+      "id": "cash-game",
+      "title": "Cash game",
+      "text": "A game where the chips stand for real money at the value the table’s rules set."
+    },
+    {
+      "id": "cap",
+      "title": "Cap",
+      "text": "A limit: on rake, on the number of bets in a round, or on the most a player can risk. Always say which one you mean."
+    },
+    {
+      "id": "effective-stack",
+      "title": "Effective stack",
+      "text": "The most two players can win from or lose to each other: the smaller of their two stacks. Multiway, there isn’t always a single effective stack that works for every pot."
+    },
+    {
+      "id": "freezeout",
+      "title": "Freezeout",
+      "text": "A tournament where you can’t buy back in once you bust, unless the event’s rules use the term differently."
+    },
+    {
+      "id": "re-entry",
+      "title": "Re-entry",
+      "text": "A new entry under the event’s conditions after your previous entry is over."
+    },
+    {
+      "id": "rebuy",
+      "title": "Rebuy",
+      "text": "Buying more chips under specific conditions. Not necessarily the same thing as a re-entry."
+    },
+    {
+      "id": "add-on",
+      "title": "Add-on",
+      "text": "An extra chip purchase the tournament allows at a set time or under set conditions."
+    },
+    {
+      "id": "straddle",
+      "title": "Straddle",
+      "text": "An extra blind bet. Where it can be posted and how it changes the action depend on the table’s rules."
+    },
+    {
+      "id": "table-stakes",
+      "title": "Table stakes",
+      "text": "You play only with the chips you have on the table for that hand; you can’t add money in the middle of it."
+    },
+    {
+      "id": "side-pot",
+      "title": "Side pot",
+      "text": "A separate pot contested only by the players who matched that level of contribution."
+    },
+    {
+      "id": "uncalled-bet",
+      "title": "Uncalled bet",
+      "text": "The part of a bet nobody called. It normally goes back to the bettor and isn’t counted as a win against anyone."
+    },
+    {
+      "id": "rake",
+      "title": "Rake",
+      "text": "The house’s cut of the game. Its structure varies by format, pot size and room."
+    },
+    {
+      "id": "dead-money",
+      "title": "Dead money",
+      "text": "Chips already in the pot that are up for grabs. It doesn’t mean money with no owner, or that nobody paid for it."
+    },
+    {
+      "id": "check",
+      "title": "Check",
+      "text": "Passing the action without betting when there’s no bet to call."
+    },
+    {
+      "id": "bet",
+      "title": "Bet",
+      "text": "The first wager of a betting round, when the action lets you open it."
+    },
+    {
+      "id": "call",
+      "title": "Call",
+      "text": "Matching the amount owed, capped by your stack if you’re all-in."
+    },
+    {
+      "id": "raise",
+      "title": "Raise",
+      "text": "Increasing a previous bet. The minimum raise and whether the betting reopens depend on the rules and on the size of the last raise."
+    },
+    {
+      "id": "fold",
+      "title": "Fold",
+      "text": "Giving up the hand, and any chance of winning the pots you were in."
+    },
+    {
+      "id": "open-raise-rfi",
+      "title": "Open-raise / RFI",
+      "text": "The first voluntary raise in a pot nobody has raised yet (raise first in)."
+    },
+    {
+      "id": "limp",
+      "title": "Limp",
+      "text": "Entering the pot by just calling the big blind when nobody has raised."
+    },
+    {
+      "id": "overlimp",
+      "title": "Overlimp",
+      "text": "Calling behind one or more limpers without raising."
+    },
+    {
+      "id": "isolation-raise",
+      "title": "Isolation raise",
+      "text": "A raise meant to play a good pot against one specific player; it doesn’t guarantee you end up heads-up."
+    },
+    {
+      "id": "3-bet",
+      "title": "3-bet",
+      "text": "A reraise over the first raise. In the usual preflop naming, the big blind counts as the first bet."
+    },
+    {
+      "id": "4-bet",
+      "title": "4-bet",
+      "text": "The next raise after a 3-bet."
+    },
+    {
+      "id": "squeeze",
+      "title": "Squeeze",
+      "text": "A reraise after an open and at least one call."
+    },
+    {
+      "id": "cold-call",
+      "title": "Cold call",
+      "text": "Calling a raise without having already put voluntary money into the pot. Check the exact stat definition your tracker uses."
+    },
+    {
+      "id": "continuation-bet",
+      "title": "Continuation bet",
+      "text": "A bet on the next street by the previous street’s aggressor, under the conditions your analysis or tracker defines."
+    },
+    {
+      "id": "delayed-c-bet",
+      "title": "Delayed c-bet",
+      "text": "A continuation bet held back a street: the aggressor checks the first street available and bets a later one."
+    },
+    {
+      "id": "donk-bet",
+      "title": "Donk bet",
+      "text": "A lead by a player who wasn’t the previous street’s aggressor, before that aggressor acts on the new street."
+    },
+    {
+      "id": "probe",
+      "title": "Probe",
+      "text": "Betting a later street after the previous aggressor checked. For stats, pin down the position and the sequence."
+    },
+    {
+      "id": "stab",
+      "title": "Stab",
+      "text": "An opportunistic bet after the action checks to you. Different tools don’t share a single stat definition for it."
+    },
+    {
+      "id": "check-raise",
+      "title": "Check-raise",
+      "text": "Checking, then raising another player’s bet in the same round."
+    },
+    {
+      "id": "barrel",
+      "title": "Barrel",
+      "text": "A bet on a later street as part of an aggressive line; double and triple barrel mean you keep firing street after street."
+    },
+    {
+      "id": "float",
+      "title": "Float",
+      "text": "Calling with the plan of taking the pot on a later street; it doesn’t necessarily mean you have zero equity right now."
+    },
+    {
+      "id": "block-bet",
+      "title": "Block bet",
+      "text": "A small bet that tries to set the price or get thin value. The name alone doesn’t make it the right play."
+    },
+    {
+      "id": "air",
+      "title": "Air",
+      "text": "A hand with little showdown value in that specific spot; it doesn’t mean exactly zero equity on every street."
+    },
+    {
+      "id": "backdoor",
+      "title": "Backdoor",
+      "text": "A draw that needs help on both remaining streets, like two running cards of the same suit."
+    },
+    {
+      "id": "bluffcatcher",
+      "title": "Bluffcatcher",
+      "text": "A hand that beats the bluffs in question and loses to the relevant value range."
+    },
+    {
+      "id": "combo-draw",
+      "title": "Combo draw",
+      "text": "A hand with several ways to improve, like a flush draw plus a straight draw; shared outs don’t count twice."
+    },
+    {
+      "id": "counterfeit",
+      "title": "Counterfeit",
+      "text": "A card that makes your holding less useful, especially in low games and in hands that relied on one specific component."
+    },
+    {
+      "id": "dominated-hand",
+      "title": "Dominated hand",
+      "text": "A hand whose winning chances overlap badly with another’s, like an ace with a worse kicker."
+    },
+    {
+      "id": "draw",
+      "title": "Draw",
+      "text": "A hand that needs to improve to a specific hand. Whether it’s profitable depends on the price, how clean the outs are and the action still to come."
+    },
+    {
+      "id": "flush-draw",
+      "title": "Flush draw",
+      "text": "A draw to a flush. Say whether it’s the nut draw and how many hole cards the game makes you use."
+    },
+    {
+      "id": "gutshot",
+      "title": "Gutshot",
+      "text": "An inside straight draw: only one rank fills the gap, in the standard Hold’em sense."
+    },
+    {
+      "id": "open-ended-straight-draw",
+      "title": "Open-ended straight draw",
+      "text": "A straight draw that can complete at either end; not every one of its outs is necessarily a winner."
+    },
+    {
+      "id": "double-gutshot",
+      "title": "Double gutshot",
+      "text": "Two different gaps that can complete a straight, subject to card removal and to how clean the outs are."
+    },
+    {
+      "id": "wrap",
+      "title": "Wrap",
+      "text": "An Omaha draw where several combinations of your hole cards give you lots of ways to make a straight."
+    },
+    {
+      "id": "kicker",
+      "title": "Kicker",
+      "text": "A side card that breaks ties between hands of the same category when it plays in the best five."
+    },
+    {
+      "id": "nuts",
+      "title": "Nuts",
+      "text": "The best possible hand given the known cards and the rules at that moment; it can lose that status on a later street."
+    },
+    {
+      "id": "nut-potential",
+      "title": "Nut potential",
+      "text": "A hand’s ability to make the nuts on future runouts, separate from its current strength."
+    },
+    {
+      "id": "redraw",
+      "title": "Redraw",
+      "text": "An extra way to improve a made hand, or to get back in front after your opponent improves."
+    },
+    {
+      "id": "rainbow",
+      "title": "Rainbow",
+      "text": "A flop with three different suits, so there’s no immediate two-card flush draw in Hold’em."
+    },
+    {
+      "id": "two-tone",
+      "title": "Two-tone",
+      "text": "A flop with two cards of one suit and one of another."
+    },
+    {
+      "id": "monotone",
+      "title": "Monotone",
+      "text": "A flop with all three cards of the same suit."
+    },
+    {
+      "id": "paired-board",
+      "title": "Paired board",
+      "text": "A board with at least one rank showing twice."
+    },
+    {
+      "id": "connected-board",
+      "title": "Connected board",
+      "text": "A texture whose ranks make straights or close draws easy; it’s a matter of degree, not a yes-or-no label."
+    },
+    {
+      "id": "runout",
+      "title": "Runout",
+      "text": "The community cards still to come. In analysis it can mean a single card or the whole rest of the board."
+    },
+    {
+      "id": "ev",
+      "title": "EV",
+      "text": "Expected value: the weighted average of the possible outcomes under a model."
+    },
+    {
+      "id": "chip-ev-cev",
+      "title": "Chip EV / cEV",
+      "text": "Expected value measured in chips, without converting it non-linearly into prize money."
+    },
+    {
+      "id": "money-ev-ev",
+      "title": "Money EV / $EV",
+      "text": "Expected value in money, for example after putting a value on a tournament’s finishing positions."
+    },
+    {
+      "id": "equity",
+      "title": "Equity",
+      "text": "Your expected share of the pot at showdown, given defined ranges, cards and rules."
+    },
+    {
+      "id": "equity-realization",
+      "title": "Equity realization",
+      "text": "How much of a reference equity a hand actually captures once the betting plays out; state the exact definition you use."
+    },
+    {
+      "id": "pot-odds",
+      "title": "Pot odds",
+      "text": "The extra cost to continue compared with what you can win; on a call that closes the action, it gives you an equity threshold."
+    },
+    {
+      "id": "implied-odds",
+      "title": "Implied odds",
+      "text": "The expected value of future winnings that aren’t in the pot yet."
+    },
+    {
+      "id": "reverse-implied-odds",
+      "title": "Reverse implied odds",
+      "text": "The risk of losing more later when an apparent improvement is still dominated or leads you to pay off."
+    },
+    {
+      "id": "fold-equity",
+      "title": "Fold equity",
+      "text": "The part of your EV that comes from opponents folding; it isn’t a number of outs."
+    },
+    {
+      "id": "alpha",
+      "title": "Alpha",
+      "text": "The fold frequency at which a zero-equity bluff breaks even, in a defined risk-reward model."
+    },
+    {
+      "id": "mdf",
+      "title": "MDF",
+      "text": "Minimum defense frequency: in a simplified model, how often you need to continue so certain bluffs don’t profit automatically. Not a universal obligation to call."
+    },
+    {
+      "id": "spr",
+      "title": "SPR",
+      "text": "Stack-to-pot ratio: the remaining effective stack divided by the pot, measured at a given point in the hand."
+    },
+    {
+      "id": "geometric-sizing",
+      "title": "Geometric sizing",
+      "text": "Betting the same fraction of the pot on each street so the pot grows along a set path."
+    },
+    {
+      "id": "weighted-combo",
+      "title": "Weighted combo",
+      "text": "A card combination multiplied by how often it reaches that spot or takes that action."
+    },
+    {
+      "id": "card-removal",
+      "title": "Card removal",
+      "text": "The drop in possible combinations caused by cards you know about."
+    },
+    {
+      "id": "variance",
+      "title": "Variance",
+      "text": "How spread out results are around their average; it isn’t the same as bad luck or a strategic mistake."
+    },
+    {
+      "id": "standard-deviation",
+      "title": "Standard deviation",
+      "text": "The square root of variance, in the same units as the result you’re measuring."
+    },
+    {
+      "id": "standard-error",
+      "title": "Standard error",
+      "text": "The uncertainty of an estimate such as an average, under sampling assumptions; it isn’t how swingy a single hand is."
+    },
+    {
+      "id": "winrate",
+      "title": "Winrate",
+      "text": "How much you win per unit of volume, usually bb/100 in cash games."
+    },
+    {
+      "id": "roi",
+      "title": "ROI",
+      "text": "Profit divided by investment. Spell out how you count fees, re-entries, prizes and the time period."
+    },
+    {
+      "id": "bb-100",
+      "title": "bb/100",
+      "text": "Big blinds won per hundred hands. Not to be confused with big bets in limit games."
+    },
+    {
+      "id": "all-in-adjusted",
+      "title": "All-in adjusted",
+      "text": "Replacing certain all-in results with their equity value, as the software defines it; it doesn’t remove all variance."
+    },
+    {
+      "id": "range",
+      "title": "Range",
+      "text": "The weighted set of private hands a player can hold given the information and the actions, not just an unweighted list."
+    },
+    {
+      "id": "range-advantage",
+      "title": "Range advantage",
+      "text": "One range being stronger than another by some metric; on its own, it doesn’t tell you the best bet size."
+    },
+    {
+      "id": "nut-advantage",
+      "title": "Nut advantage",
+      "text": "Having relatively more of the very strong or nut hands that matter for the pressure in that spot."
+    },
+    {
+      "id": "capped-range",
+      "title": "Capped range",
+      "text": "A range missing some of the strongest hands because of the line taken or the model; that doesn’t automatically make it weak."
+    },
+    {
+      "id": "polarized-range",
+      "title": "Polarized range",
+      "text": "A betting range concentrated on strong hands and bluffs, with less weight on medium hands."
+    },
+    {
+      "id": "merged-range",
+      "title": "Merged range",
+      "text": "A betting range that includes a broader, continuous band of hands with relative value."
+    },
+    {
+      "id": "linear-range",
+      "title": "Linear range",
+      "text": "A range picked roughly in order, from the strongest hands down to weaker ones for that spot."
+    },
+    {
+      "id": "indifference",
+      "title": "Indifference",
+      "text": "When two actions are worth the same for a given type of hand within a model."
+    },
+    {
+      "id": "mixed-strategy",
+      "title": "Mixed strategy",
+      "text": "Using several actions with set probabilities. It doesn’t mean making random decisions with no structure."
+    },
+    {
+      "id": "nash-equilibrium",
+      "title": "Nash equilibrium",
+      "text": "A set of strategies where no player can do better by changing only their own while everyone else’s stays fixed."
+    },
+    {
+      "id": "gto",
+      "title": "GTO",
+      "text": "The usual label for equilibrium-oriented strategies; say which game, which approximations and which accuracy metric."
+    },
+    {
+      "id": "best-response",
+      "title": "Best response",
+      "text": "The strategy that gets the most out of a fixed opposing strategy."
+    },
+    {
+      "id": "exploitability",
+      "title": "Exploitability",
+      "text": "How much a strategy loses to the best possible counter-strategy; how it’s defined and normalized depends on the game."
+    },
+    {
+      "id": "exploit",
+      "title": "Exploit",
+      "text": "A deliberate deviation to take advantage of an identified mistake or pattern in an opponent, at the risk of a wrong read or of them adjusting."
+    },
+    {
+      "id": "counterexploit",
+      "title": "Counterexploit",
+      "text": "A response that takes advantage of the weakness an opponent opens up by deviating."
+    },
+    {
+      "id": "blocker",
+      "title": "Blocker",
+      "text": "A card in your hand that removes relevant combos from your opponent’s range. Depending on what it removes, it can make an action better or worse."
+    },
+    {
+      "id": "unblocker",
+      "title": "Unblocker",
+      "text": "Not holding a card, which keeps the opponent combos you want in play, like bluffs when you’re calling."
+    },
+    {
+      "id": "balance",
+      "title": "Balance",
+      "text": "Organizing your actions and ranges to limit your opponent’s profitable responses; it doesn’t mean using equal frequencies."
+    },
+    {
+      "id": "metagame",
+      "title": "Metagame",
+      "text": "The context of expectations, history and adjustments that changes how strategies are read or chosen."
+    },
+    {
+      "id": "leveling",
+      "title": "Leveling",
+      "text": "Thinking about what someone thinks you think. Without evidence, it can turn into an empty chain of guesses."
+    },
+    {
+      "id": "robust-exploit",
+      "title": "Robust exploit",
+      "text": "An adjustment that still performs acceptably against several plausible reads on your opponent."
+    },
+    {
+      "id": "reversion-trigger",
+      "title": "Reversion trigger",
+      "text": "A condition set in advance for scaling back or dropping an exploit when the evidence changes."
+    },
+    {
+      "id": "bubble",
+      "title": "Bubble",
+      "text": "The point just before the money or a significant pay jump. How much pressure it creates depends on every stack and the payouts."
+    },
+    {
+      "id": "icm",
+      "title": "ICM",
+      "text": "Independent Chip Model: puts a money value on chips through the odds of each finishing position based on the stacks, under specific assumptions."
+    },
+    {
+      "id": "bubble-factor",
+      "title": "Bubble factor",
+      "text": "The ratio between the money you stand to lose and to gain in comparable scenarios; not a personal constant."
+    },
+    {
+      "id": "risk-premium",
+      "title": "Risk premium",
+      "text": "The extra equity you need beyond the chip price because results are valued non-linearly, when the spot is defined that way."
+    },
+    {
+      "id": "fgs",
+      "title": "FGS",
+      "text": "Future game simulation: plays out upcoming positions, blinds and decisions before applying a final valuation."
+    },
+    {
+      "id": "pay-jump",
+      "title": "Pay jump",
+      "text": "The increase in prize money from one finishing position to the next."
+    },
+    {
+      "id": "coverage",
+      "title": "Coverage",
+      "text": "Being able to bust an opponent because your stack is big enough to cover theirs; it’s a relationship between two players."
+    },
+    {
+      "id": "bounty",
+      "title": "Bounty",
+      "text": "A prize for knocking out a player, according to the event’s rules."
+    },
+    {
+      "id": "pko",
+      "title": "PKO",
+      "text": "Progressive knockout: part of each bounty can be added to the bounty on the head of the player who won the hand."
+    },
+    {
+      "id": "mystery-bounty",
+      "title": "Mystery bounty",
+      "text": "A format where some knockout prizes are revealed through a mechanism the tournament defines."
+    },
+    {
+      "id": "satellite",
+      "title": "Satellite",
+      "text": "A qualifier whose prize can be an entry or a seat, often paying several qualifiers the same."
+    },
+    {
+      "id": "seat-equity",
+      "title": "Seat equity",
+      "text": "The probability or value of winning one of those seats, under a model."
+    },
+    {
+      "id": "chip-leader",
+      "title": "Chip leader",
+      "text": "The player with the most chips in a given scope: the table or the tournament. Not necessarily the same person."
+    },
+    {
+      "id": "short-stack",
+      "title": "Short stack",
+      "text": "A small stack relative to the blinds, the other players or the structure; there’s no universal cutoff."
+    },
+    {
+      "id": "push-fold",
+      "title": "Push/fold",
+      "text": "A model or strategy that limits certain decisions to all-in or fold."
+    },
+    {
+      "id": "reshove",
+      "title": "Reshove",
+      "text": "Going all-in over a previous open or bet."
+    },
+    {
+      "id": "min-cash",
+      "title": "Min-cash",
+      "text": "The smallest prize in a payout structure."
+    },
+    {
+      "id": "deal",
+      "title": "Deal",
+      "text": "A prize split the event allows. To value it you need the prizes, the stacks and the full terms."
+    },
+    {
+      "id": "abi",
+      "title": "ABI",
+      "text": "Average buy-in across your tournaments, with an explicit convention for fees and re-entries."
+    },
+    {
+      "id": "itm",
+      "title": "ITM",
+      "text": "In the money: the share of entries that reach the prizes. On its own, it doesn’t tell you whether you’re profitable."
+    },
+    {
+      "id": "hand-history",
+      "title": "Hand history",
+      "text": "The record of a hand, with its actions and any other data available; the format and permissions depend on the platform."
+    },
+    {
+      "id": "tracker",
+      "title": "Tracker",
+      "text": "Software that organizes hand histories and calculates results or stats."
+    },
+    {
+      "id": "hud",
+      "title": "HUD",
+      "text": "Stats shown at the table during play, only usable where the rules allow it."
+    },
+    {
+      "id": "mda",
+      "title": "MDA",
+      "text": "Mass data analysis: aggregate study of a large set of hands or decisions, with a defined population and methodology."
+    },
+    {
+      "id": "opportunity",
+      "title": "Opportunity",
+      "text": "A spot where an action could have happened; it sets the denominator of a frequency."
+    },
+    {
+      "id": "vpip",
+      "title": "VPIP",
+      "text": "Voluntarily put money in pot: how often you put chips in preflop by choice, as the software defines it; forced blinds on their own usually don’t count."
+    },
+    {
+      "id": "pfr",
+      "title": "PFR",
+      "text": "Preflop raise: how often you raise preflop, depending on the denominator used."
+    },
+    {
+      "id": "af",
+      "title": "AF",
+      "text": "Aggression factor: usually bets plus raises divided by calls, under the stated convention."
+    },
+    {
+      "id": "afq",
+      "title": "AFq",
+      "text": "Aggression frequency: uses a different denominator from AF, so the two aren’t interchangeable."
+    },
+    {
+      "id": "wtsd",
+      "title": "WTSD",
+      "text": "Went to showdown: how often you reach showdown out of a defined set of hands, usually the ones that saw the flop in Hold’em."
+    },
+    {
+      "id": "wwsf",
+      "title": "WWSF",
+      "text": "Won when saw flop: how often you win the hand among the ones where you saw the flop, with implementation details that vary."
+    },
+    {
+      "id": "nodelock",
+      "title": "Nodelock",
+      "text": "Locking the strategy at one or more nodes before re-solving the responses."
+    },
+    {
+      "id": "frequency-lock",
+      "title": "Frequency lock",
+      "text": "Locking aggregate frequencies without necessarily fixing every combo."
+    },
+    {
+      "id": "tree-abstraction",
+      "title": "Tree abstraction",
+      "text": "Cutting down the set of actions or states the game tree represents; it can change the solution."
+    },
+    {
+      "id": "information-set",
+      "title": "Information set",
+      "text": "The set of situations a player can’t tell apart with the information they have."
+    },
+    {
+      "id": "counterfactual-regret",
+      "title": "Counterfactual regret",
+      "text": "A measure of what you lost by not taking an alternative action, with a specific counterfactual weighting."
+    },
+    {
+      "id": "cfr",
+      "title": "CFR",
+      "text": "Counterfactual regret minimization: a family of algorithms that learn strategies in extensive-form games by minimizing counterfactual regret."
+    },
+    {
+      "id": "qre",
+      "title": "QRE",
+      "text": "Quantal response equilibrium: a model where players respond probabilistically to the payoffs, with a sensitivity parameter."
+    },
+    {
+      "id": "holdout",
+      "title": "Holdout",
+      "text": "Data set aside to test a hypothesis, which wasn’t used to pick or design it."
+    },
+    {
+      "id": "shrinkage",
+      "title": "Shrinkage",
+      "text": "Pulling estimates toward a reference, especially useful with small samples or many segments."
+    },
+    {
+      "id": "bootstrap",
+      "title": "Bootstrap",
+      "text": "Resampling to study the distribution of an estimate; it has to respect the relevant dependence structure."
+    },
+    {
+      "id": "drift",
+      "title": "Drift",
+      "text": "A change over time in a distribution, in behavior or in the playing conditions."
+    },
+    {
+      "id": "off-policy-evaluation",
+      "title": "Off-policy evaluation",
+      "text": "Estimating how a policy performs using data produced by a different policy, under demanding assumptions."
+    },
+    {
+      "id": "selection-bias",
+      "title": "Selection bias",
+      "text": "Distortion caused by how observations get into the sample, like studying only hands that were shown down."
+    },
+    {
+      "id": "simpsons-paradox",
+      "title": "Simpson’s paradox",
+      "text": "An overall association that changes or flips once you split by subgroup, because of how the subgroups are made up."
+    },
+    {
+      "id": "leakage",
+      "title": "Leakage",
+      "text": "Accidentally using evaluation or future information while building the model or the hypothesis."
+    },
+    {
+      "id": "lowball",
+      "title": "Lowball",
+      "text": "A family of games where low hands win under a specific ranking; ace-to-five and deuce-to-seven aren’t the same."
+    },
+    {
+      "id": "wheel",
+      "title": "Wheel",
+      "text": "A2345. Its value depends on the game: a five-high straight, or the best possible low in certain variants."
+    },
+    {
+      "id": "scoop",
+      "title": "Scoop",
+      "text": "Winning every relevant part of a split pot."
+    },
+    {
+      "id": "quartering",
+      "title": "Quartering",
+      "text": "Getting roughly a quarter of a pot by splitting one half and losing the other, in a standard split."
+    },
+    {
+      "id": "freeroll",
+      "title": "Freeroll",
+      "text": "Either a tournament with no money entry fee, or a strategic spot with extra upside and no matching downside; they’re different meanings."
+    },
+    {
+      "id": "pat-hand",
+      "title": "Pat hand",
+      "text": "A hand a player keeps without drawing any cards in a draw round."
+    },
+    {
+      "id": "snow",
+      "title": "Snow",
+      "text": "Representing a strong hand in a draw game with a line like standing pat on a hand that can’t win at showdown."
+    },
+    {
+      "id": "upcard",
+      "title": "Upcard",
+      "text": "One of a player’s own cards dealt face up for everyone to see, in games like stud."
+    },
+    {
+      "id": "dead-card",
+      "title": "Dead card",
+      "text": "A known card that can no longer appear in any relevant future deal."
+    },
+    {
+      "id": "bomb-pot",
+      "title": "Bomb pot",
+      "text": "A hand where everyone puts in a set amount and the action starts differently, often straight on the flop; it needs its own rules."
+    },
+    {
+      "id": "run-it-twice",
+      "title": "Run it twice",
+      "text": "Dealing the rest of the board twice to split a pot that’s already set, where it’s allowed and agreed."
+    },
+    {
+      "id": "rta",
+      "title": "RTA",
+      "text": "Real-time assistance: help deciding plays while you play. Check the applicable rules for whether it’s banned and how far that goes."
+    },
+    {
+      "id": "collusion",
+      "title": "Collusion",
+      "text": "Improper cooperation between players who should be competing independently."
+    },
+    {
+      "id": "ghosting",
+      "title": "Ghosting",
+      "text": "Someone else making decisions for an account or a player during play, in the usual sense of the term."
+    },
+    {
+      "id": "multi-accounting",
+      "title": "Multi-accounting",
+      "text": "Using several accounts in ways the operator prohibits."
+    },
+    {
+      "id": "datamining",
+      "title": "Datamining",
+      "text": "Collecting histories of hands you didn’t play, or other broad data extraction; never assume it’s allowed."
+    },
+    {
+      "id": "staking",
+      "title": "Staking",
+      "text": "Funding someone’s entries or play in exchange for a share of the results, under an agreement."
+    },
+    {
+      "id": "makeup",
+      "title": "Makeup",
+      "text": "The contractual balance of losses still to be recovered from future profits; what it does depends on the contract, not on a casual definition."
+    },
+    {
+      "id": "markup",
+      "title": "Markup",
+      "text": "A multiplier on the face cost of a share being sold; it doesn’t guarantee the buyer positive EV."
+    },
+    {
+      "id": "tilt",
+      "title": "Tilt",
+      "text": "Worse decisions tied to emotions or to losing self-control; not every strategic mistake is tilt."
+    },
+    {
+      "id": "stop-loss",
+      "title": "Stop-loss",
+      "text": "A loss limit you set in advance; it doesn’t change the odds of the next card."
+    },
+    {
+      "id": "shot-taking",
+      "title": "Shot-taking",
+      "text": "A controlled try at a higher stake or a bigger game, with set criteria for moving up and for stepping back."
+    },
+    {
+      "id": "table-selection",
+      "title": "Table selection",
+      "text": "Legitimately choosing favorable game conditions within the rules of the environment."
+    },
+    {
+      "id": "game-integrity",
+      "title": "Game integrity",
+      "text": "The practices and controls that protect independent competition and compliance with the rules."
+    }
+  ]
+}

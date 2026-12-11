@@ -1,0 +1,65 @@
+PokerStars Hand #262000000001: Tournament #9100100, $22+$2 USD Hold'em No Limit - Level XVIII (1000/2000) - 2026/12/01 21:00:00 ET
+Table '9100100 7' 6-max Seat #3 is the button
+Seat 1: Hero (48250 in chips)
+Seat 2: Nube_7 (125400 in chips)
+Seat 3: Caracol (1250000 in chips)
+Seat 4: Faro (96300 in chips)
+Hero: posts the ante 250
+Nube_7: posts the ante 250
+Caracol: posts the ante 250
+Faro: posts the ante 250
+Faro: posts small blind 1000
+Hero: posts big blind 2000
+*** HOLE CARDS ***
+Dealt to Hero [Ks Kd]
+Nube_7: raises 2500 to 4500
+Caracol: folds
+Faro: folds
+Hero: raises 9500 to 14000
+Nube_7: calls 9500
+*** FLOP *** [Kh 7d 2c]
+Hero: bets 9000
+Nube_7: calls 9000
+*** TURN *** [Kh 7d 2c] [5s]
+Hero: bets 25000 and is all-in
+Nube_7: calls 25000
+*** RIVER *** [Kh 7d 2c 5s] [Jd]
+*** SHOW DOWN ***
+Hero: shows [Ks Kd] (three of a kind, Kings)
+Nube_7: shows [Ah Kc] (a pair of Kings)
+Hero collected 98000 from pot
+*** SUMMARY ***
+Total pot 98000 | Rake 0
+Board [Kh 7d 2c 5s Jd]
+Seat 1: Hero (big blind) showed [Ks Kd] and won (98000) with three of a kind, Kings
+Seat 2: Nube_7 showed [Ah Kc] and lost with a pair of Kings
+Seat 3: Caracol (button) folded before Flop (didn't bet)
+Seat 4: Faro (small blind) folded before Flop
+
+
+
+PokerStars Hand #262000000101: Hold'em No Limit ($0.50/$1.00 USD) - 2026/12/01 22:00:00 ET
+Table 'Vega II' 6-max Seat #1 is the button
+Seat 1: Hero ($87.35 in chips)
+Seat 2: Grillo ($100.00 in chips)
+Seat 3: Quipu ($142.60 in chips)
+Grillo: posts small blind $0.50
+Quipu: posts big blind $1.00
+*** HOLE CARDS ***
+Dealt to Hero [Ah Qd]
+Hero: raises $1.50 to $2.50
+Grillo: folds
+Quipu: calls $1.50
+*** FLOP *** [Qs 8h 3c]
+Quipu: checks
+Hero: bets $3.40
+Quipu: folds
+Uncalled bet ($3.40) returned to Hero
+Hero collected $5.50 from pot
+Hero: doesn't show hand
+*** SUMMARY ***
+Total pot $5.50 | Rake $0.00
+Board [Qs 8h 3c]
+Seat 1: Hero (button) collected ($5.50)
+Seat 2: Grillo (small blind) folded before Flop
+Seat 3: Quipu (big blind) folded on the Flop

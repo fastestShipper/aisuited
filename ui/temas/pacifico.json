@@ -1,0 +1,22 @@
+{
+  "schema": "aiSuited.palette/v2",
+  "name": "Pacífico",
+  "author": "aiSuited",
+  "license": "CC0-1.0",
+  "version": "1",
+  "colors": {
+    "background": "#071B3B",
+    "foreground": "#E9F4FF",
+    "accent": "#FFC25E",
+    "selection": "#233D62",
+    "muted": "#B2C8DE",
+    "border": "#758AB9",
+    "red": "#FF8C95",
+    "orange": "#FF935D",
+    "yellow": "#FFD078",
+    "green": "#73DFAD",
+    "cyan": "#71E3FB",
+    "blue": "#679BFA",
+    "magenta": "#AAABFF"
+  }
+}
