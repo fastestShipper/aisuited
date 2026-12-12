@@ -381,6 +381,53 @@ impl Library {
 fn register_local_time(db: &Connection) -> rusqlite::Result<()> {
     use rusqlite::functions::FunctionFlags;
     let flags = FunctionFlags::SQLITE_UTF8 | FunctionFlags::SQLITE_DETERMINISTIC;
+    db.create_scalar_function("aisuited_sala", 1, flags, |ctx| {
+        Ok(ctx.get::<Option<String>>(0)?.as_deref().and_then(crate::modelo::site_from_str))
+    })?;
+    db.create_scalar_function("aisuited_pko", 1, flags, |ctx| {
+        let title = ctx.get::<String>(0)?.to_ascii_lowercase();
+        let mut previous = "";
+        for word in title.split(|c: char| !c.is_alphanumeric()).filter(|w| !w.is_empty()) {
+            if word == "pko" || (previous == "progressive" && matches!(word, "ko" | "knockout")) {
+                return Ok(true);
+            }
+            previous = word;
+        }
+        Ok(false)
+    })?;
+    // Solo se lee la repetición cuando el jugador pide una condición sobre el bote
+    // o la pila. Esto también funciona con las copias anteriores, sin reimportar.
+    db.create_scalar_function("aisuited_spot", 6, flags, |ctx| {
+        let bb = valid_big_blind(ctx.get(1)?);
+        let (lo, hi, pot) = (ctx.get::<u32>(2)?, ctx.get::<u32>(3)?, ctx.get::<u32>(4)?);
+        let three_bet: Option<bool> = ctx.get(5)?;
+        let replay: Replay = match ctx.get_raw(0) {
+            ValueRef::Blob(block) => decode_replay(block).map_err(rusqlite::Error::UserFunctionError)?,
+            ValueRef::Text(json) => serde_json::from_slice(json)
+                .map_err(|e| rusqlite::Error::UserFunctionError(Box::new(e)))?,
+            _ => return Ok(None),
+        };
+        if hi > 0 || pot > 0 {
+            let Some(bb) = bb else { return Ok(None) };
+            if hi > 0 {
+                let Some(hero) = replay.seats.iter().find(|p| p.name == replay.hero) else { return Ok(None) };
+                let stack = hero.stack / bb;
+                if stack + 1e-8 < f64::from(lo) || stack > f64::from(hi) + 1e-8 { return Ok(Some(false)); }
+            }
+            if pot > 0 {
+                // Bote ya ajustado por devoluciones, antes del primer cobro.
+                let Some(last) = replay.steps.iter().take_while(|s| s.action != "Cobra del bote").last()
+                    else { return Ok(None) };
+                if last.pot / bb + 1e-8 < f64::from(pot) { return Ok(Some(false)); }
+            }
+        }
+        if let Some(required) = three_bet {
+            let raises = replay.steps.iter().take_while(|s| s.street == "preflop")
+                .filter(|s| s.action.starts_with("Sube")).count();
+            if (raises == 2) != required { return Ok(Some(false)); }
+        }
+        Ok(Some(true))
+    })?;
     db.create_scalar_function("aisuited_hora_local", 1, flags, |ctx| {
         Ok(crate::lectores::hora::local_del_sistema(ctx.get::<i64>(0)?))
     })

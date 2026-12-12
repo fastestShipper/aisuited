@@ -4,6 +4,18 @@
 
 Tracker gratuito para estudiar tus propias manos de poker después de jugar. Ewald Mahr (Spewtard), jugador, profesor y desarrollador, creó aiSuited por su cuenta con los comentarios de sus alumnos y amigos.
 
+## ¿Qué quieres revisar hoy?
+
+En esta rama puedes probar cuatro manos de ejemplo desde el primer inicio. Con una biblioteca abierta, entra en **Resumen**, escribe una situación y comprueba la muestra y sus condiciones antes de abrir las manos. La búsqueda reconoce expresiones de poker en el equipo, sin cuenta ni servicio de IA. Si no entiende la consulta completa, te ofrece ejemplos y el editor visual.
+
+- `Defendí BB contra BTN entre 20 y 40bb y pagué tres calles` busca defensas ante un robo del botón con un call en flop, turn y river. El intervalo incluye los extremos y se refiere a tu stack inicial.
+- `Call river` incluye las manos con al menos un call en esa calle. Escribe después `ahora solo PKO` o usa **Acotar búsqueda**. Solo cuentan los torneos cuyo nombre indica PKO, Progressive KO o Progressive Knockout. Los historiales sin esa información quedan fuera.
+- `Botes de 30bb+ sin botes 3bet` usa el bote final tras las devoluciones y antes del reparto. Un bote 3bet tiene exactamente dos subidas preflop. Escribir `3bet` a secas busca tus propias resubidas.
+
+**Practicar sin resultados** mezcla una tanda de hasta 30 manos y se detiene antes de tu última decisión voluntaria en cada una. Elige una muestra que incluya tanto victorias como derrotas para evitar pistas. Puedes marcar la decisión, revisarla en el replayer y añadirle una nota.
+
+En **Hazlo tuyo** puedes cambiar los accesos rápidos, borrar las seis últimas búsquedas de este perfil o pedir un recordatorio local para la próxima vez que abras el resumen después de una semana. **Compartir** muestra una definición de filtro que puedes copiar y enviar tú mismo. Revisa el nombre y las condiciones antes de compartirlos.
+
 ## Instalar
 
 aiSuited viene en dos versiones, y cada una se instala por separado: **aiSuited**, con la interfaz completa, y **aiSuited Lite**, la interfaz Ultra Light (blanco y negro, sin transparencias ni animaciones) para computadoras con pocos recursos. Leen las mismas manos y calculan las mismas stats.

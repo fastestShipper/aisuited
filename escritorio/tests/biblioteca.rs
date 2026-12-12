@@ -12,6 +12,37 @@ const UNKNOWN: &str = "Tournament #8002, Demo, Hold'em No Limit\nBuy-in: $5+$0.5
 const ZERO: &str = "Tournament #8003, Demo, Hold'em No Limit\nBuy-in: $5+$0.50\n300 Players\n180th : Hero, $0\nYou finished in 180th place.\n";
 
 #[test]
+fn distingue_pko_identificados_de_otros_torneos_con_bounty() {
+    let dir = tempfile::tempdir().unwrap();
+    let mut db = Library::open(&dir.path().join("pko.sqlite")).unwrap();
+    let muestra = include_str!("fixtures/matriz-gg.txt").split("\nPoker Hand").next().unwrap();
+    let filtro = serde_json::from_value(json!({"namedPko":true})).unwrap();
+    for (i, (nombre, total)) in [("Mystery Bounty", 0), ("PKO", 1), ("Progressive Knockout", 2), ("KO", 2)].iter().enumerate() {
+        let p = dir.path().join(format!("t{i}.txt"));
+        let texto = muestra.replace("Daily Practice", nombre)
+            .replace("5000000101", &(5000000101_u64+i as u64).to_string())
+            .replace("300000001", &(300000001+i).to_string());
+        fs::write(&p, texto).unwrap();
+        assert_eq!(db.import_paths(&[p]).unwrap().added, 1);
+        assert_eq!(db.study_count(&filtro).unwrap(), *total, "{nombre}");
+    }
+}
+
+#[test]
+fn seleccion_por_pila_bote_y_subidas() {
+    let dir = tempfile::tempdir().unwrap();
+    let mut db = Library::open(&dir.path().join("test.sqlite")).unwrap();
+    let p = dir.path().join("gg.txt");
+    fs::write(&p, include_str!("fixtures/gg-cash-nlhe-plo4.txt").split("\nPoker Hand").next().unwrap()).unwrap();
+    assert_eq!(db.import_paths(&[p]).unwrap().added, 1);
+    let contar = |valor| db.study_count(&serde_json::from_value(valor).unwrap()).unwrap();
+    assert_eq!(contar(json!({"stackBb":[100,100],"potMinBb":5,"threeBetPot":false})), 1);
+    for f in [json!({"stackBb":[1,99]}), json!({"potMinBb":201}), json!({"threeBetPot":true})] {
+        assert_eq!(contar(f), 0);
+    }
+}
+
+#[test]
 fn folders_reopen_and_advance_only_after_completed_history() {
     let dir = tempfile::tempdir().unwrap();
     let root = dir.path().join("input");

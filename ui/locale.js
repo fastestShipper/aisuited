@@ -498,5 +498,37 @@ Valor de filtro demasiado largo.|Filter value is too long.|Valor de filtro longo
 Ya existe una copia con ese nombre.|A backup with that name already exists.|Já existe um backup com esse nome.|Eine Sicherung mit diesem Namen existiert bereits.|已存在同名备份。|Копия с таким именем уже существует.
 ZIP vacío o ilegible. Vuelve a exportar el historial.|The ZIP is empty or can't be read. Export the hand history again.|ZIP vazio ou ilegível. Exporte o histórico de novo.|ZIP leer oder nicht lesbar. Exportiere den Verlauf erneut.|ZIP 为空或无法读取。请重新导出牌谱。|ZIP пуст или не читается. Экспортируйте историю заново.
 `);
+addTranslations(`
+Aprende poker. Olvídate del software.|Learn poker, not software.|Aprenda poker. Esqueça o software.|Lerne Poker, nicht Software.|学扑克，不用学软件。|Изучай покер, а не программы.
+¿Qué quieres revisar hoy?|What do you want to review today?|O que você quer revisar hoje?|Was möchtest du heute analysieren?|今天想复盘什么？|Что хочешь разобрать сегодня?
+Buscar situaciones|Find spots|Buscar situações|Spots suchen|搜索局面|Найти ситуации
+Ej. calls de river en BB|e.g. river calls BB|Ex. call no river BB|z. B. river calls BB|例如 river calls BB|Например, river calls BB
+Buscar|Search|Buscar|Suchen|搜索|Поиск
+Calls de river|River calls|Calls no river|River-Calls|河牌跟注|Коллы на ривере
+Botes de 30 bb o más|Pots of 30 bb or more|Potes de 30 bb ou mais|Pots ab 30 BB|底池至少 30 bb|Банки от 30 бб
+Bote 3bet|3-bet pot|Pote 3-bet|3-Bet-Pot|3-bet 底池|3-бет банк
+Sin botes 3bet|Exclude 3-bet pots|Sem potes 3-bet|Ohne 3-Bet-Pots|排除 3-bet 底池|Без 3-бет банков
+Bote mínimo|Minimum pot|Pote mínimo|Mindestpot|最小底池|Минимальный банк
+Bote mínimo (bb)|Minimum pot (bb)|Pote mínimo (bb)|Mindestpot (BB)|最小底池 (bb)|Минимальный банк (бб)
+PKO en el nombre del torneo|PKO in tournament name|PKO no nome do torneio|PKO im Turniernamen|赛事名称中标明 PKO|PKO в названии турнира
+Últimos tres meses completos|Last three full months|Últimos três meses completos|Letzte drei volle Monate|过去三个完整月份|Последние три полных месяца
+Acotar búsqueda|Narrow search|Refinar busca|Suche eingrenzen|缩小搜索范围|Уточнить поиск
+Stack inicial|Starting stack|Stack inicial|Startstack|起始筹码|Начальный стек
+Stack mínimo (bb)|Minimum stack (bb)|Stack mínimo (bb)|Mindeststack (BB)|最小筹码 (bb)|Минимальный стек (бб)
+Stack máximo (bb)|Maximum stack (bb)|Stack máximo (bb)|Höchststack (BB)|最大筹码 (bb)|Максимальный стек (бб)
+Hazlo tuyo|Make it yours|Do seu jeito|Dein Setup|个性化|Настроить под себя
+Accesos rápidos|Shortcuts|Atalhos|Schnellzugriff|快捷方式|Быстрый доступ
+Borrar búsquedas|Clear searches|Limpar buscas|Suchverlauf löschen|清除搜索记录|Удалить историю поиска
+Ejemplos|Examples|Exemplos|Beispiele|示例|Примеры
+Combina posición, cartas, sala y acciones. El stack es el tuyo al empezar la mano.|Combine position, cards, site and actions. Stack means your starting stack.|Combine posição, cartas, sala e ações. O stack é o seu no início da mão.|Kombiniere Position, Karten, Raum und Aktionen. Der Stack ist dein Startstack.|可组合位置、手牌、平台和动作。筹码指你开始这手牌时的筹码。|Сочетай позицию, карты, рум и действия. Учитывается твой стек в начале раздачи.
+No entendí toda la consulta. Prueba con un ejemplo o crea un filtro.|I couldn’t match the whole search. Try an example or create a filter.|Não entendi toda a busca. Use um exemplo ou crie um filtro.|Anfrage nicht vollständig erkannt. Probiere ein Beispiel oder erstelle einen Filter.|无法识别完整查询。请尝试示例或创建筛选条件。|Запрос понят не полностью. Попробуй пример или создай фильтр.
+Comparar meses|Compare months|Comparar meses|Monate vergleichen|月份对比|Сравнить месяцы
+Mes anterior completo y mes actual hasta hoy. Toda la biblioteca.|Last full month and this month to date. Entire library.|Mês anterior completo e mês atual até hoje. Toda a biblioteca.|Letzter voller Monat und aktueller Monat bis heute. Gesamte Bibliothek.|上个完整月和本月至今。全部牌库。|Весь прошлый месяц и текущий месяц по сегодня. Вся библиотека.
+Practicar sin resultados|Practice without results|Treinar sem resultados|Ohne Ergebnisse üben|隐藏结果练习|Тренировка без результатов
+¿Qué harías y por qué?|What would you do and why?|O que faria e por quê?|Was würdest du tun und warum?|你会怎么做？为什么？|Как бы ты сыграл и почему?
+Ver mi decisión|Reveal my decision|Ver minha decisão|Entscheidung zeigen|显示我的决策|Показать моё решение
+No hay más decisiones en esta tanda.|No more decisions in this set.|Não há mais decisões nesta série.|Keine weiteren Entscheidungen in dieser Runde.|本组练习已结束。|В этом наборе больше нет решений.
+Recordarme las decisiones marcadas en una semana al abrir el tracker|Remind me about bookmarks in a week when I open the tracker|Lembrar das decisões marcadas em uma semana ao abrir o tracker|In einer Woche beim Öffnen an markierte Entscheidungen erinnern|一周后打开时提醒我查看已标记的决策|Через неделю при открытии напомнить об отмеченных решениях
+`);
 collectInterfaceText();
 chooseLanguage(activeLang);

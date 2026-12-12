@@ -219,7 +219,12 @@ fn filtro_valido(filtro: &Value, nivel: usize, presupuesto: &mut usize) -> bool 
                         && accion.as_str().is_some_and(|a| ACCIONES.iter().any(|(codigo, _)| *codigo == a))
                 })
             }),
-            "riverCallLost" => valor.is_boolean(),
+            "namedPko" => valor.as_bool() == Some(true),
+            "riverCallLost" | "threeBetPot" => valor.is_boolean(),
+            "potMinBb" => valor.as_u64().is_some_and(|p| (1..=100000).contains(&p)),
+            "stackBb" => valor.as_array().is_some_and(|a| a.len() == 2 &&
+                matches!((a[0].as_u64(), a[1].as_u64()), (Some(lo), Some(hi))
+                    if lo <= hi && (1..=100000).contains(&hi))),
             "from" | "to" => valor.as_i64().is_some_and(|n| n.abs() <= 253_402_300_799),
             "tableSize" => valor.as_i64().is_some_and(|n| (2..=16).contains(&n)),
             "stat" => valor.as_str().is_some_and(|s| {
