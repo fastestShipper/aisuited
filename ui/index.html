@@ -27,6 +27,9 @@
   <script src="marcas.js" defer></script>
   <script src="pedido.js" defer></script>
   <script src="inicio.js" defer></script>
+  <link rel="stylesheet" href="preguntas.css">
+  <script src="consultas.js" defer></script>
+  <script src="preguntas.js" defer></script>
   <script src="presentacion.js" defer></script>
   <link rel="stylesheet" href="estudio/lector.css">
   <script src="estudio/lector.js" defer></script>
@@ -143,6 +146,15 @@
 
         <!-- Resumen -->
         <section id="summary" class="view" data-view="resumen" aria-labelledby="view-title" tabindex="-1">
+          <details id="ask" class="panel" open>
+            <summary>¿Qué quieres revisar hoy?</summary>
+            <form id="ask-form">
+              <input id="ask-input" type="search" maxlength="180" required autocomplete="off" spellcheck="false" aria-label="Buscar situaciones" placeholder="Ej. calls de river en BB">
+              <button type="submit" class="primario">Buscar</button>
+            </form>
+            <div class="ask-options" id="ask-options"></div>
+            <div id="ask-result" aria-live="polite"></div>
+          </details>
           <div id="home-kpis" class="kpis" role="group" aria-label="Resultado">
             <div class="kpi" id="kpi-net"><span>Resultado neto</span><b>—</b><small></small></div>
             <div class="kpi" id="kpi-hands"><span>Manos</span><b>—</b><small></small></div>
@@ -162,7 +174,7 @@
               <div class="primer-inicio">
                 <div class="pi-texto">
                   <span class="vacio-ic" aria-hidden="true"><svg class="ic"><use href="#ic-importar"/></svg></span>
-                  <h3>Importa tu primera sesión</h3>
+                  <h3>Aprende poker. Olvídate del software.</h3>
                   <p>Elige los historiales de tus sesiones terminadas. Todo se analiza en este equipo.</p>
                   <div id="first-import"></div>
                   <button type="button" id="practice-try" class="text-link"><svg class="ic" aria-hidden="true"><use href="#ic-cartas"/></svg><span>Practicar con cuatro manos de ejemplo</span><svg class="ic" aria-hidden="true"><use href="#ic-chevron"/></svg></button>
@@ -248,6 +260,7 @@
                 <label class="check"><input type="checkbox" id="filter-river-lost"> Pagué river y perdí</label>
               </div>
               <div class="cab-actions">
+                <button type="button" class="tonal" id="ask-train">Practicar sin resultados</button>
                 <button type="button" id="btn-replay-selection" class="tonal" disabled><svg class="ic" aria-hidden="true"><use href="#ic-replay"/></svg><span>Reproducir selección</span></button>
                 <button type="button" id="btn-csv" class="ghost" disabled><svg class="ic" aria-hidden="true"><use href="#ic-descargar"/></svg><span>Exportar selección CSV</span></button>
               </div>
@@ -394,6 +407,7 @@
       <li data-target="replay-controls">Repasa la mano en el replayer por acción, calle o mano.</li>
       <li data-target="btn-mark">Marca una acción y retómala con «Seguir revisando».</li>
     </ol>
+    <button type="button" id="ask-try" class="tonal">Practicar con cuatro manos de ejemplo</button>
     <p id="tour-progress" class="tour-progress" aria-live="polite"></p>
     <div class="dialog-actions">
       <button type="button" id="btn-tour-skip">Saltar tour</button>

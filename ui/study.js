@@ -55,11 +55,15 @@ function filterLabel(f) {
   const items = [];
   for (const [key,val] of Object.entries(f)) {
     // Los filtros que devuelve la biblioteca traen sus campos vacíos: no son condiciones.
-    if(val==null||val===""||val===false||(Array.isArray(val)&&!val.length))continue;
+    if(val==null||val===""||(val===false&&key!=="threeBetPot")||(Array.isArray(val)&&!val.length))continue;
     if(["all","any","exclude"].includes(key)) {
       const sep=key==="any"?tr(" o "):tr(" y ");
       items.push((key==="exclude"?tr("Excluir")+" ":"")+"("+val.map(filterLabel).join(sep)+")");
     }
+    else if(key==="namedPko")items.push(tr("PKO en el nombre del torneo"));
+    else if(key==="stackBb")items.push(tr("Stack inicial")+" "+val.join("–")+" bb");
+    else if(key==="potMinBb")items.push(tr("Bote mínimo")+" "+val+" bb");
+    else if(key==="threeBetPot")items.push(tr(val?"Bote 3bet":"Sin botes 3bet"));
     else if(key==="handIds")items.push(tr("{0} manos elegidas",formatCount(val.length)));
     else if (key==="streetActions") for (const [street,action] of Object.entries(val)) items.push(`${streetNames[street]} · ${actionNames[action] ?? action}`);
     else if (key==="riverCallLost" && val) items.push(tr("Pagué river y perdí"));
@@ -226,6 +230,7 @@ async function refreshStudy() {
   } catch {
     if(request!==study.reportRequest)return;
     study.report=null;
+    window.dispatchEvent(new Event("study-error"));
     byId("stat-grid").replaceChildren();byId("groups-body").replaceChildren();
     byId("summary-meta").textContent="";byId("group-pager").hidden=true;byId("legacy-notice").hidden=true;
     setStatus("summary-error",tr("No se pudo cargar el reporte."));
@@ -275,7 +280,7 @@ function selectField(label,options,initial) {
 function ruleFilterForm(initial={}) {
   const fields=element("div",null,"form-grid"), values={};
   function choice(key,label,options) {
-    if(initial[key] && !options.some(([code])=>code===initial[key]))options=[...options,[initial[key],String(initial[key])]];
+    if(typeof initial[key]==="string" && initial[key] && !options.some(([code])=>code===initial[key]))options=[...options,[initial[key],String(initial[key])]];
     const {input,wrap}=selectField(label,[["","Cualquiera"],...options],initial[key]);
     values[key]=input;fields.append(wrap);
   }
@@ -293,6 +298,18 @@ function ruleFilterForm(initial={}) {
   values.sample.disabled=!values.stat.value;
   values.stat.onchange=()=>{values.sample.disabled=!values.stat.value;if(!values.stat.value)values.sample.value="";};
   typed("startingHand","Manos iniciales (AA, KK, AKs…)");typed("stake","Nivel");typed("currency","Unidad");typed("tournament","ID de torneo");
+  for (const [key,label,stored] of [
+    ["stackLow","Stack mínimo (bb)",initial.stackBb?.[0]],
+    ["stackHigh","Stack máximo (bb)",initial.stackBb?.[1]],
+    ["potMinBb","Bote mínimo (bb)",initial.potMinBb],
+  ]) {
+    typed(key,label);
+    Object.assign(values[key],{type:"number",min:key==="stackLow"?"0":"1",max:"100000",value:stored??""});
+  }
+  choice("threeBetPot","Bote 3bet",[["yes","Bote 3bet"],["no","Sin botes 3bet"]]);
+  values.threeBetPot.value=initial.threeBetPot==null?"":initial.threeBetPot?"yes":"no";
+  const pko=element("input");pko.type="checkbox";pko.checked=!!initial.namedPko;
+  const pkoLabel=element("label",null,"check");pkoLabel.append(pko,tr("PKO en el nombre del torneo"));fields.append(pkoLabel);
   const combined={all:[...(initial.all||[])],any:[...(initial.any||[])],exclude:[...(initial.exclude||[])]};
   const combine=element("details"),combineSummary=element("summary",tr("Combinar filtros"));
   const clauses=element("div",null,"vertical");
@@ -329,6 +346,11 @@ function ruleFilterForm(initial={}) {
   function read() {
     const f={};
     for(const [key,input] of Object.entries(values)) if(input.value.trim() && !input.disabled) f[key]=input.value.trim();
+    if (pko.checked) f.namedPko=true;
+    if (f.stackLow || f.stackHigh) f.stackBb=[Number(f.stackLow||0),Number(f.stackHigh||100000)];
+    delete f.stackLow;delete f.stackHigh;
+    if (f.potMinBb) f.potMinBb=Number(f.potMinBb);
+    if (f.threeBetPot) f.threeBetPot=f.threeBetPot==="yes";
     if(f.stat && !f.sample) f.sample="cases";
     const actions={};
     for(const [s,input] of Object.entries(streets)) if(input.value) actions[s]=input.value;
@@ -355,7 +377,12 @@ function filtersValid(f,depth=0,budget={n:0}) {
     else if(key==="streetActions") {
       if(!v || Object.getPrototypeOf(v)!==Object.prototype ||
         !Object.entries(v).every(([s,a])=>Object.hasOwn(streetNames,s)&&typeof a==="string"&&Object.hasOwn(actionNames,a)))return false;
-    } else if(key==="riverCallLost"){if(typeof v!=="boolean")return false;}
+    } else if(key==="stackBb"){
+      if(!Array.isArray(v)||v.length!==2||!v.every(Number.isInteger)||v[0]<0||v[0]>v[1]||v[1]<1||v[1]>100000)return false;
+    } else if(key==="potMinBb"){if(!Number.isInteger(v)||v<1||v>100000)return false;}
+    else if(key==="namedPko"){if(v!==true)return false;}
+    else if(key==="threeBetPot"){if(typeof v!=="boolean")return false;}
+    else if(key==="riverCallLost"){if(typeof v!=="boolean")return false;}
     else if(key==="from" || key==="to"){if(!Number.isSafeInteger(v) || Math.abs(v)>253402300799)return false;}
     else if(key==="tableSize"){if(!Number.isInteger(v)||v<2||v>16)return false;}
     else if(key==="stat"){if(typeof v!=="string" || !/^[a-zA-Z][a-zA-Z0-9_]{0,79}$/.test(v))return false;}
@@ -386,7 +413,7 @@ function parseRule(raw) {
   return Object.fromEntries(keys.filter(k=>Object.hasOwn(raw,k)).map(k=>[k,raw[k]]));
 }
 function storedDefinition(rule) {
-  const {id,...exported}=rule;
+  const {id,carpeta,...exported}=rule;
   return exported;
 }
 function ruleId() {
@@ -420,7 +447,9 @@ function openBuilder(seed={}) {
   const preview=element("output",tr("Calculando muestra…"));
   const actions=element("div",null,"actions");
   if(!isStat)actions.append(control("Ver manos",()=>{
-    setBase(f.read(),name.value);byId("study-dialog").close();showView("manos",true);
+    const value=f.read();
+    if(!filtersValid(value)){setStatus("study-dialog-status",tr("Condiciones no admitidas."));return;}
+    setBase(value,name.value);byId("study-dialog").close();showView("manos",true);
   }));
   const save=element("button",tr("Guardar"));save.type="submit";actions.append(save);
   form.append(preview,actions);body.append(form);

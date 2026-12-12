@@ -61,3 +61,42 @@ test("acepta y rechaza las mismas reglas que el conector MCP",()=>{
   for(const regla of casos.validas)assert.doesNotThrow(()=>run(`parseRule(${JSON.stringify(regla)})`),JSON.stringify(regla));
   for(const regla of casos.invalidas)assert.throws(()=>run(`parseRule(${JSON.stringify(regla)})`),undefined,JSON.stringify(regla));
 });
+
+vm.runInContext(fs.readFileSync(path.join(root,"ui/consultas.js"),"utf8"),context);
+function query(s) {
+  return JSON.parse(run("JSON.stringify(consultaLocal("+JSON.stringify(s)+"))"));
+}
+test("preguntas locales combinan condiciones explícitas y no dejan pasar búsquedas parciales",()=>{
+  assert.deepEqual(query("¿En qué manos pagué en el river y perdí?"),{riverCallLost:true});
+  assert.deepEqual(query("call no river BB"),{position:"BB",streetActions:{river:"c"}});
+  assert.deepEqual(query("BB 20–40bb"),{stackBb:[20,40],position:"BB"});
+  assert.deepEqual(query("AKs cash"),{format:"cash",startingHand:"AKs"});
+  assert.deepEqual(query("call BB vs BTN"),{stat:"bbCallBtnSteal"});
+  assert.deepEqual(query("3bet BTN"),{position:"BTN",stat:"threeBet"});
+  assert.deepEqual(query("BB 20-40bb ahora solo PKO excluye los pozos 3beteados"),{position:"BB",stackBb:[20,40],namedPko:true,threeBetPot:false});
+  assert.deepEqual(query("CO 3bet pot"),{position:"CO",threeBetPot:true});
+  assert.deepEqual(query("MTT sin botes 3bet"),{format:"tournament",threeBetPot:false});
+  assert.deepEqual(query("check-call flop check-raise turn"),{streetActions:{flop:"xc",turn:"xr"}});
+  assert.deepEqual(query("Botes de 30bb+"),{potMinBb:30});
+  assert.deepEqual(query("Muéstrame todas las manos donde defendí BB contra BTN entre 20 y 40bb y terminé pagando tres calles"),{
+    stackBb:[20,40],all:[{stat:"bbCallBtnSteal",sample:"opportunities"},{stat:"defensa_bb",sample:"cases"}],
+    streetActions:{flop:"c",turn:"c",river:"c"}});
+  for(const s of ["","BB vs CO","BB 50-1bb","GG sin showdown","NLHE PLO4","no gané","AA o KK","call river cash PKO","call river burbuja","BB con 40bb efectivas"])assert.equal(query(s),null,s);
+});
+test("acotar conserva la pregunta completa sin reutilizar un filtro desconocido",()=>{
+  assert.equal(run('ampliarConsulta("Ahora solo PKO","call river")'),"call river solo PKO");
+  assert.equal(run('ampliarConsulta("ahora solo PKO","")'),"");
+  assert.equal(run('ampliarConsulta("ahora solo PKO","A".repeat(179))'),"");
+  assert.equal(run('ampliarConsulta("BB","BTN")'),"BB");
+});
+test("la definición compartida omite la ruta local y se puede volver a importar",()=>{
+  assert.equal(run('parseRule(storedDefinition({id:"local",carpeta:"privada.json",name:"BB",schema:"aiSuited.study-rule/v1",kind:"filter",filter:{position:"BB"}})).name'),"BB");
+});
+test("la práctica evita cobros, devoluciones y acciones obligatorias",()=>{
+  assert.equal(run('pasoParaPracticar({hero:"Yo",steps:["Pone la ciega grande","Iguala (all-in)","Cobra del bote"].map(action=>({actor:"Yo",action}))})'),1);
+  assert.equal(run('pasoParaPracticar({hero:"Yo",steps:[{actor:"Yo",action:"Pone el ante"}]})'),-1);
+});
+test("la comparación de meses cruza el año sin superponer períodos",()=>{
+  assert.equal(run("compararMeses(new Date(2026,0,2),true).map(x=>localDay(x.from)).join()"),"2025-10-01,2025-11-01,2025-12-01");
+  assert.equal(run("compararMeses(new Date(2026,0,2)).map(x=>[localDay(x.from),localDay(x.to)]).join()"),"2025-12-01,2026-01-01,2026-01-01,2026-02-01");
+});

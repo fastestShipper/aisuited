@@ -394,6 +394,17 @@ Revisar la mano {0}|Review hand {0}|Revisar a mão {0}|Hand {0} analysieren|复�
     void drawLatest();
   }
 
+  window.addEventListener("study-error", () => {
+    clearTimeout(home.timer);
+    home.token++;
+    home.stale = true;
+    home.units = [];
+    home.graph = home.unit = null;
+    drawStats();
+    drawUnits();
+    renderKpis();
+    showChart("idle");
+  });
   window.addEventListener("study-report", () => {
     home.stale = true;
     drawStats();

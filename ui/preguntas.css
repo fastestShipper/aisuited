@@ -1,0 +1,16 @@
+html:not([data-library="ready"]) #ask { display:none }
+#ask { min-width:0; padding:.95rem 1.1rem }
+#ask summary { cursor:pointer; color:var(--text-strong); font-weight:700; font-size:1.05rem }
+#ask summary::marker { color:var(--accent-text) }
+#ask-form { display:flex; gap:.55rem; margin:.85rem 0 .6rem }
+#ask-input { flex:1; min-width:0; font-size:.95rem }
+.ask-options, #ask-result, .ask-cards { display:flex; flex-wrap:wrap; align-items:center; gap:.4rem }
+.ask-options :is(button,select) { min-height:2rem; font-size:.8rem; max-width:100% }
+#ask .text-action { padding-inline:.4rem }
+#ask-result:not(:empty) { border-top:1px solid var(--line); margin-top:.7rem; padding-top:.7rem; gap:.65rem; font-size:.875rem }
+#ask-result span { color:var(--text-2); overflow-wrap:anywhere }
+#study-dialog:has(.ask-practice)::backdrop { background:var(--bg) }
+.ask-history { max-height:12rem; overflow:auto; font-size:.875rem; padding-inline-start:1.6rem }
+.ask-history li:last-child { color:var(--accent-text) }
+.ask-months { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap:1rem }
+.ask-months .vertical { align-content:start }

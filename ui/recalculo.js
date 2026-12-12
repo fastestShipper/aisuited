@@ -48,7 +48,11 @@
       if (steps) {
         showDone(status, steps);
         // Las vistas vuelven a leer los números que cambiaron.
-        if (status.updated) window.dispatchEvent(new Event("library-changed"));
+        if (status.updated) {
+          state.libraryVersion++;
+          window.dispatchEvent(new Event("library-changed"));
+          void showPage(0);
+        }
       }
     } catch {
       if (steps) {
