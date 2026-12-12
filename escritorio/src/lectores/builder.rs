@@ -65,6 +65,8 @@ pub struct HandBuilder {
     pub site_id: u16,
     pub currency: String,
     pub game_number: i64,
+    /// Prefijo del identificador de GG (por ejemplo RC o TM).
+    pub gg_prefix: String,
     pub game: &'static str,
     pub limit: &'static str,
     pub flipout: bool,
@@ -581,6 +583,7 @@ impl HandBuilder {
         };
         let mut h = Hand {
             record_id: 0,
+            gg_prefix: self.gg_prefix,
             game_number,
             site_id,
             site: site.to_string(),

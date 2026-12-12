@@ -226,13 +226,15 @@ pub(crate) fn store_summary(
     // incompleto posterior tampoco borra los importes anteriormente documentados.
     let changed = tx.execute("UPDATE tournaments SET
         name=COALESCE(NULLIF(?3,''), name), currency=COALESCE(NULLIF(?4,''),currency),
-        investment=COALESCE(?5,investment), returned=COALESCE(?6,returned),
+        investment=CASE WHEN entries > ?8 THEN investment ELSE COALESCE(?5,investment) END,
+        returned=CASE WHEN bounty IS NOT NULL AND ?10 IS NULL THEN returned ELSE COALESCE(?6,returned) END,
         place=COALESCE(?7,place), entries=MAX(COALESCE(entries,1),?8),
         fee=COALESCE(?9,fee), bounty=COALESCE(?10,bounty), ticket=COALESCE(NULLIF(?11,''),ticket), summary=1
         WHERE site=?1 AND id=?2 AND (summary=0 OR
             (NULLIF(?3,'') IS NOT NULL AND name IS NOT ?3) OR
             (NULLIF(?4,'') IS NOT NULL AND currency IS NOT ?4) OR
-            (?5 IS NOT NULL AND investment IS NOT ?5) OR (?6 IS NOT NULL AND returned IS NOT ?6) OR
+            (?5 IS NOT NULL AND investment IS NOT ?5 AND ?8>=COALESCE(entries,1)) OR
+            (?6 IS NOT NULL AND returned IS NOT ?6 AND (bounty IS NULL OR ?10 IS NOT NULL)) OR
             (?7 IS NOT NULL AND place IS NOT ?7) OR ?8>COALESCE(entries,0) OR
             (?9 IS NOT NULL AND fee IS NOT ?9) OR (?10 IS NOT NULL AND bounty IS NOT ?10) OR
             (NULLIF(?11,'') IS NOT NULL AND ticket IS NOT ?11))",
