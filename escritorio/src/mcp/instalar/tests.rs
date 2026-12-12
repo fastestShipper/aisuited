@@ -523,3 +523,22 @@ fn reinstalar_en_los_seis_agentes_conserva_los_campos_del_usuario() {
     let hermes = fs::read_to_string(&archivos[5].0).unwrap();
     assert!(hermes.contains("# comentario") && hermes.contains("# servidor"));
 }
+
+#[test]
+fn reinstalar_conserva_permisos_y_biblioteca() {
+    let casos = [
+        (Formato::Claude, r#"{"mcpServers":{"aisuited":{"command":"antes","args":["mcp","--solo-lectura","--datos","mi carpeta"]}}}"#),
+        (Formato::McpServers, r#"{"mcpServers":{"aisuited":{"command":"antes","args":["mcp","--solo-lectura","--datos","mi carpeta"]}}}"#),
+        (Formato::Toml, "[mcp_servers.aisuited]\ncommand='antes'\nargs=['mcp','--solo-lectura','--datos','mi carpeta']\n"),
+        (Formato::Opencode, r#"{"mcp":{"servers":{"aisuited":{"command":["antes","mcp","--solo-lectura","--datos","mi carpeta",]}}}}"#),
+        (Formato::Yaml, "mcp_servers:\n  aisuited:\n    command: antes\n    args:\n      - mcp\n      - --solo-lectura\n      - --datos\n      - mi carpeta\n"),
+    ];
+    for (formato, texto) in casos {
+        let actualizado = texto_editado(texto, formato, "aisuited", Some("ahora")).unwrap();
+        for parte in ["ahora", "--solo-lectura", "--datos", "mi carpeta"] {
+            assert!(actualizado.contains(parte), "{actualizado}");
+        }
+        assert!(!actualizado.contains("antes"));
+        assert_eq!(texto_editado(&actualizado, formato, "aisuited", Some("ahora")).unwrap(), actualizado);
+    }
+}
