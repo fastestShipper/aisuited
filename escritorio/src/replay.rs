@@ -103,7 +103,11 @@ impl FinishedHand {
             study: crate::library::analisis::Facts::from_hand(&hand, hero),
             tournament: crate::library::biblioteca::TournamentEntry::from_hand(&hand),
             replay: Replay {
-                id: format!("h{:x}-{:x}", hand.site_id, hand.game_number),
+                id: if hand.gg_prefix.is_empty() {
+                    format!("h{:x}-{:x}", hand.site_id, hand.game_number)
+                } else {
+                    format!("h{:x}-{:x}-{}", hand.site_id, hand.game_number, hand.gg_prefix)
+                },
                 game: game.to_owned(),
                 hero: hero.name.clone(),
                 hero_cards: hero_cards.clone(),

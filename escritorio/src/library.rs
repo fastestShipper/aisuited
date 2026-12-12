@@ -160,6 +160,10 @@ impl Library {
                 step_count INTEGER NOT NULL,
                 replay BLOB NOT NULL
             );
+            CREATE TABLE IF NOT EXISTS gg_legacy_ids (
+                hand_id TEXT PRIMARY KEY REFERENCES hands(id) ON DELETE CASCADE,
+                native_id TEXT UNIQUE NOT NULL
+            );
             CREATE INDEX IF NOT EXISTS hands_chronological ON hands (played_at, id);
             CREATE INDEX IF NOT EXISTS hands_river_call_lost ON hands (played_at, id) WHERE river_call_lost = 1;
             CREATE TABLE IF NOT EXISTS study_mark (
@@ -479,13 +483,44 @@ fn read_summaries(rows: &mut rusqlite::Rows<'_>) -> LibraryResult<Vec<HandSummar
     Ok(hands)
 }
 
+// Las versiones anteriores omitían el prefijo de GG. Si la repetición coincide,
+// conserva su clave y sus marcas. Una clave antigua solo admite un ID nativo.
+fn resolve_gg_id(db: &Connection, replay: &mut Replay) -> LibraryResult<()> {
+    if !replay.id.starts_with("h16-") { return Ok(()); }
+    let Some((legacy, _)) = replay.id.rsplit_once('-') else { return Ok(()) };
+    if legacy == "h16" { return Ok(()); }
+    let mut select = db.prepare_cached(
+        "SELECT g.native_id, CASE WHEN g.native_id IS NULL THEN h.replay END
+         FROM hands h LEFT JOIN gg_legacy_ids g ON g.hand_id=h.id WHERE h.id=?1"
+    )?;
+    let mut rows = select.query([legacy])?;
+    let Some(row) = rows.next()? else { return Ok(()) };
+    if let Some(native) = row.get::<_, Option<String>>(0)? {
+        if native == replay.id { replay.id = legacy.to_owned(); }
+        return Ok(());
+    }
+    let mut old: Replay = match row.get_ref(1)? {
+        ValueRef::Text(json) => serde_json::from_slice(json)?,
+        ValueRef::Blob(block) => decode_replay(block)?,
+        _ => return Err("Formato de repetición desconocido.".into()),
+    };
+    old.id.clone_from(&replay.id);
+    if old == *replay {
+        db.prepare_cached("INSERT INTO gg_legacy_ids(hand_id,native_id) VALUES(?1,?2)")?
+            .execute(params![legacy, replay.id])?;
+        replay.id = legacy.to_owned();
+    }
+    Ok(())
+}
+
 fn store_hand(
     db: &rusqlite::Transaction<'_>,
     statement: &mut rusqlite::Statement<'_>,
     counts: &mut ImportCounts,
-    hand: FinishedHand,
+    mut hand: FinishedHand,
     sessions: &mut bool,
 ) -> LibraryResult<()> {
+    resolve_gg_id(db, &mut hand.replay)?;
     let replay = &hand.replay;
     let json = serde_json::to_vec(replay)?;
     if json.len() > MAX_REPLAY_BYTES {

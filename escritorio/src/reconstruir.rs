@@ -153,6 +153,12 @@ fn game_of(label: &str) -> Option<(&'static str, &'static str, u8, bool)> {
 pub(crate) fn parse_id(id: &str) -> Option<(u16, i64)> {
     let (site, number) = id.strip_prefix('h')?.split_once('-')?;
     let site = u16::from_str_radix(site, 16).ok().filter(|s| *s != 0)?;
+    let number = match number.split_once('-') {
+        Some((n, p)) if site == 22 && (1..=32).contains(&p.len())
+            && p.bytes().all(|b| b.is_ascii_uppercase()) => n,
+        Some(_) => return None,
+        None => number,
+    };
     let number = i64::from_str_radix(number, 16).ok().filter(|n| *n > 0)?;
     Some((site, number))
 }
@@ -262,6 +268,7 @@ pub(crate) fn reconstruir(replay: &Replay, extras: &Extras) -> Option<Hand> {
         return None;
     }
     let mut hand = Hand {
+        gg_prefix: replay.id.split('-').nth(2).unwrap_or_default().to_owned(),
         game_number,
         site_id,
         site: if extras.site.is_empty() { site_slug(site_id).to_owned() } else { extras.site.clone() },

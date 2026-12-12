@@ -1186,6 +1186,8 @@ impl<'a> StarsParser<'a> {
         let bad = || ParseError(format!("GG header: {}", l0.chars().take(80).collect::<String>()));
         let r = l0.strip_prefix("Poker Hand #").ok_or_else(bad)?;
         let up = r.bytes().take_while(|c| c.is_ascii_uppercase()).count();
+        if up > 32 { return Err(bad()); }
+        self.b.gg_prefix = r[..up].to_owned();
         let r = &r[up..];
         let n = digits_len(r);
         if n == 0 {
