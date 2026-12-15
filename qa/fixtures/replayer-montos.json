@@ -31,8 +31,10 @@
   ],
   "manos": [
     {
+      "ante": 250.0,
       "bb": 2000.0,
       "bbAssumed": false,
+      "buttonSeat": 3,
       "currency": "chips",
       "format": "tournament",
       "game": "NLHE",
@@ -42,6 +44,15 @@
         "Kd"
       ],
       "id": "h1-3d006abc01",
+      "level": 18,
+      "maxSeats": 6,
+      "positions": [
+        "BB",
+        "CO",
+        "BTN",
+        "SB"
+      ],
+      "sb": 1000.0,
       "seats": [
         {
           "name": "Hero",
@@ -63,6 +74,12 @@
           "seat": 4,
           "stack": 96300.0
         }
+      ],
+      "sittingOut": [
+        false,
+        false,
+        false,
+        false
       ],
       "steps": [
         {
@@ -527,8 +544,10 @@
       ]
     },
     {
+      "ante": null,
       "bb": 1.0,
       "bbAssumed": false,
+      "buttonSeat": 1,
       "currency": "USD",
       "format": "cash",
       "game": "NLHE",
@@ -538,6 +557,14 @@
         "Qd"
       ],
       "id": "h1-3d006abc65",
+      "level": null,
+      "maxSeats": 6,
+      "positions": [
+        "BTN",
+        "SB",
+        "BB"
+      ],
+      "sb": 0.5,
       "seats": [
         {
           "name": "Hero",
@@ -554,6 +581,11 @@
           "seat": 3,
           "stack": 142.6
         }
+      ],
+      "sittingOut": [
+        false,
+        false,
+        false
       ],
       "steps": [
         {

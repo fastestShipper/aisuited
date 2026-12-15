@@ -94,8 +94,8 @@ fn read_zip(
     }
     let mut idx: Vec<(String, usize)> = Vec::with_capacity(z.len());
     for i in 0..z.len() {
-        match z.by_index_raw(i) {
-            Ok(e) => idx.push((e.name().to_string(), i)),
+        match z.by_index_raw(i).and_then(|e| e.name().map(|name| name.into_owned())) {
+            Ok(name) => idx.push((name, i)),
             Err(_) => omitida(label, "entrada dañada"),
         }
     }

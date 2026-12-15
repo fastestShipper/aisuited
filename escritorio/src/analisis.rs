@@ -388,6 +388,14 @@ pub struct StudyFilter {
     pub format: Option<String>,
     pub currency: Option<String>,
     pub tournament: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub stack_bb: Option<[u32; 2]>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub pot_min_bb: Option<u32>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub three_bet_pot: Option<bool>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub named_pko: Option<bool>,
     pub table_size: Option<u32>,
     pub period: Option<String>,
     pub from: Option<i64>,
@@ -555,6 +563,29 @@ impl StudyFilter {
             } else {
                 format!("({})", children.join(join))
             });
+        }
+        // Una recompensa también puede ser de un KO fijo o misterioso. Solo cuenta
+        // torneos que se identifican explícitamente como progresivos en el nombre.
+        if let Some(named) = self.named_pko {
+            if !named {
+                return Err("Solo se admite buscar PKO identificados.".into());
+            }
+            parts.push("s.format='tournament' AND EXISTS (
+                SELECT 1 FROM tournaments t
+                WHERE t.site=aisuited_sala(s.site) AND t.id=s.tournament
+                AND aisuited_pko(t.name))".into());
+        }
+        // Dejar la descompresión para después de las condiciones de bajo coste.
+        if self.stack_bb.is_some() || self.pot_min_bb.is_some() || self.three_bet_pot.is_some() {
+            let [lo, hi] = self.stack_bb.unwrap_or([0, 0]);
+            let pot = self.pot_min_bb.unwrap_or(0);
+            if self.stack_bb.is_some() && (lo > hi || hi == 0 || hi > 100000)
+                || self.pot_min_bb.is_some() && !(1..=100000).contains(&pot) {
+                return Err("Intervalo en bb inválido.".into());
+            }
+            parts.push("aisuited_spot(h.replay,s.big_blind,?,?,?,?)".into());
+            values.extend([lo.into(), hi.into(), pot.into(),
+                self.three_bet_pot.map_or(Value::Null, |x| Value::Integer(i64::from(x)))]);
         }
         let sql = if parts.is_empty() {
             "1".to_owned()

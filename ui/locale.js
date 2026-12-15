@@ -179,6 +179,7 @@ Definición|Definition|Definição|Definition|定义|Определение
 {0} casos|{0} cases|{0} casos|{0} Treffer|{0} 次符合|Случаи: {0}
 {0} oportunidades|{0} opportunities|{0} oportunidades|{0} Gelegenheiten|{0} 次机会|Возможности: {0}
 {0} casos de {1} oportunidades|{0} cases in {1} opportunities|{0} casos em {1} oportunidades|{0} Treffer bei {1} Gelegenheiten|{1} 次机会中符合 {0} 次|{0} из {1} возможностей
+1 mano en la selección|1 hand in selection|1 mão na seleção|1 Hand in der Auswahl|所选手牌数：1|В выборке 1 раздача
 {0} manos en la selección|{0} hands in selection|{0} mãos na seleção|{0} Hände in der Auswahl|所选手牌数：{0}|Раздач в выборке: {0}
 {0} manos antiguas tienen datos parciales. Reimporta los historiales para completar los reportes.|{0} older hands have partial data. Reimport the histories to complete the reports.|{0} mãos antigas têm dados parciais. Reimporte os históricos para completar os relatórios.|Bei {0} älteren Händen fehlen Daten. Importiere die Verläufe erneut, um die Berichte zu vervollständigen.|{0} 手旧牌的数据不完整。请重新导入牌谱以完善报告。|У {0} старых раздач неполные данные. Для полных отчётов импортируйте истории повторно.
 Recalculando las estadísticas con las definiciones actuales: {0} de {1} manos. Puedes seguir usando aiSuited.|Recalculating your statistics with the current definitions: {0} of {1} hands. You can keep using aiSuited.|Recalculando as estatísticas com as definições atuais: {0} de {1} mãos. Você pode continuar usando o aiSuited.|Statistiken werden mit den aktuellen Definitionen neu berechnet: {0} von {1} Händen. Du kannst aiSuited weiter nutzen.|正在按当前定义重新计算统计：{0} / {1} 手。你可以继续使用 aiSuited。|Пересчёт статистики по текущим определениям: {0} из {1} раздач. aiSuited можно продолжать использовать.
@@ -497,6 +498,105 @@ SQLite detectó daños en esta copia.|SQLite found damage in this backup.|O SQLi
 Valor de filtro demasiado largo.|Filter value is too long.|Valor de filtro longo demais.|Filterwert ist zu lang.|筛选值过长。|Значение фильтра слишком длинное.
 Ya existe una copia con ese nombre.|A backup with that name already exists.|Já existe um backup com esse nome.|Eine Sicherung mit diesem Namen existiert bereits.|已存在同名备份。|Копия с таким именем уже существует.
 ZIP vacío o ilegible. Vuelve a exportar el historial.|The ZIP is empty or can't be read. Export the hand history again.|ZIP vazio ou ilegível. Exporte o histórico de novo.|ZIP leer oder nicht lesbar. Exportiere den Verlauf erneut.|ZIP 为空或无法读取。请重新导出牌谱。|ZIP пуст или не читается. Экспортируйте историю заново.
+`);
+addTranslations(`
+Buscar|Search|Buscar|Suchen|搜索|Поиск
+Bote 3bet|3-bet pot|Pote 3-bet|3-Bet-Pot|3-bet 底池|3-бет банк
+Sin botes 3bet|Exclude 3-bet pots|Sem potes 3-bet|Ohne 3-Bet-Pots|排除 3-bet 底池|Без 3-бет банков
+Bote mínimo|Minimum pot|Pote mínimo|Mindestpot|最小底池|Минимальный банк
+Bote mínimo (bb)|Minimum pot (bb)|Pote mínimo (bb)|Mindestpot (BB)|最小底池 (bb)|Минимальный банк (бб)
+PKO en el nombre del torneo|PKO in tournament name|PKO no nome do torneio|PKO im Turniernamen|赛事名称中标明 PKO|PKO в названии турнира
+Di walk desde la SB|Gave a walk from SB|Dei walk no SB|Walk aus dem SB gegeben|小盲位弃牌让大盲获胜|Отдал банк без борьбы с SB
+Completé la SB|Completed the SB|Completei o SB|Im SB aufgefüllt|小盲位补齐|Дополнил на SB
+SB sin acción previa|Unopened pot in SB|Pote sem ação anterior no SB|Ungeöffneter Pot im SB|前面都弃牌到小盲位|Все сбросили до SB
+Defendí BB contra BTN|Defended BB vs BTN|Defendi o BB contra o BTN|BB gegen BTN verteidigt|大盲位对按钮位防守|Защита BB против BTN
+BB ante apertura del BTN|BB facing a BTN open|BB contra abertura do BTN|BB gegen BTN-Open|大盲位面对按钮位开池|BB против открытия BTN
+Stack inicial|Starting stack|Stack inicial|Startstack|起始筹码|Начальный стек
+Stack mínimo (bb)|Minimum stack (bb)|Stack mínimo (bb)|Mindeststack (BB)|最小筹码 (bb)|Минимальный стек (бб)
+Stack máximo (bb)|Maximum stack (bb)|Stack máximo (bb)|Höchststack (BB)|最大筹码 (bb)|Максимальный стек (бб)
+Busca en tus manos|Search your hands|Busque nas suas mãos|Eigene Hände suchen|搜索自己的手牌|Поиск по своим раздачам
+Escribe una jugada con tus palabras|Describe a play in your own words|Descreva uma jogada com suas palavras|Spielzug eingeben, z. B. call river BB|输入打法，例如 call river BB|Введите действие, например call river BB
+Prueba con|Try|Experimente|Beispiele|试试|Примеры
+BB vs BTN 20–40 bb|BB vs BTN 20–40 bb|BB vs BTN 20–40 bb|BB vs BTN 20–40 bb|BB vs BTN 20–40 bb|BB vs BTN 20–40 bb
+Fold a la c-bet del flop|Fold to flop c-bet|Fold vs c-bet flop|Fold vs c-bet flop|Fold vs c-bet flop|Fold vs c-bet flop
+AKs cash|AKs cash|AKs cash|AKs cash|AKs cash|AKs cash
+Pagué en el river y perdí|I called the river and lost|Paguei no river e perdi|call river lost|call river lost|call river lost
+Tu biblioteca está vacía. Importa una sesión o prueba la búsqueda con manos de ejemplo.|Your library is empty. Import a session or try searching sample hands.|Sua biblioteca está vazia. Importe uma sessão ou teste a busca com mãos de exemplo.|Deine Bibliothek ist leer. Importiere eine Session oder teste die Suche mit Beispielhänden.|牌库为空。导入一场牌局或使用示例手牌测试搜索。|Библиотека пуста. Импортируйте сессию или попробуйте поиск на примерах.
+Abrir cuatro manos de ejemplo|Open four sample hands|Abrir quatro mãos de exemplo|Vier Beispielhände öffnen|打开四手示例牌|Открыть четыре примера
+Corregir|Edit search|Corrigir|Suche ändern|修改搜索|Исправить запрос
+Editar filtro|Edit filter|Editar filtro|Filter bearbeiten|编辑筛选|Изменить фильтр
+Entendí «{0}».|Matched “{0}”.|Entendi «{0}».|Erkannt „{0}“.|识别条件为“{0}”。|Распознано «{0}».
+No reconocí «{0}». No apliqué ningún filtro.|I didn't understand “{0}”. No filter was applied.|Não reconheci «{0}». Nenhum filtro foi aplicado.|„{0}“ nicht erkannt. Kein Filter angewendet.|无法识别“{0}”。未应用筛选。|Не удалось распознать «{0}». Фильтр не применён.
+Revisa las condiciones. No entendí la frase completa.|Check the conditions. I couldn't match the whole search.|Confira as condições. Não entendi a frase inteira.|Prüfe die Bedingungen. Die Suche war nicht eindeutig.|请检查条件。未能识别完整请求。|Проверьте условия. Не удалось распознать запрос целиком.
+`);
+addTranslations(`
+Frases de ejemplo|Sample phrases|Frases de exemplo|Beispielsätze|示例语句|Примеры фраз
+Escenarios|Scenarios|Cenários|Szenarien|场景|Сценарии
+Buscar escenarios|Find scenarios|Buscar cenários|Szenarien suchen|查找场景|Искать сценарии
+Busca por nombre, autor o jugada|Search by name, author or play|Busque por nome, autor ou jogada|Nach Name, Autor oder Spielzug suchen|按名称、作者或打法搜索|Поиск по названию, автору или действию
+No hay escenarios para esta búsqueda.|No scenarios match your search.|Nenhum cenário encontrado.|Keine passenden Szenarien.|没有符合条件的场景。|Подходящих сценариев нет.
+Importar escenario|Import scenario|Importar cenário|Szenario importieren|导入场景|Импортировать сценарий
+Guardar escenario|Save scenario|Salvar cenário|Szenario speichern|保存场景|Сохранить сценарий
+Compartir escenario|Share scenario|Compartilhar cenário|Szenario teilen|分享场景|Поделиться сценарием
+Copiar escenario|Copy scenario|Copiar cenário|Szenario kopieren|复制场景|Скопировать сценарий
+Escenario copiado.|Scenario copied.|Cenário copiado.|Szenario kopiert.|已复制场景。|Сценарий скопирован.
+Volver|Back|Voltar|Zurück|返回|Назад
+Usa la opción Copiar del texto seleccionado.|Use Copy on the selected text.|Use Copiar no texto selecionado.|Kopiere den markierten Text.|请复制选中的文字。|Скопируйте выделенный текст.
+Este escenario ya está en tu colección.|This scenario is already in your collection.|Este cenário já está na sua coleção.|Dieses Szenario ist bereits in deiner Sammlung.|该场景已在收藏中。|Этот сценарий уже в вашей коллекции.
+El escenario contiene identificadores privados. Crea una variante sin ellos.|This scenario contains private IDs. Create a version without them.|O cenário contém IDs privados. Crie uma variante sem eles.|Das Szenario enthält private IDs. Erstelle eine Variante ohne sie.|场景包含私人标识，请创建不含标识的版本。|Сценарий содержит личные идентификаторы. Создайте вариант без них.
+Revisa el nombre y las condiciones. Las fechas son fijas. Comparte solo esta definición.|Check the name and conditions. Dates are fixed. Share only this definition.|Confira o nome e as condições. As datas são fixas. Compartilhe só esta definição.|Prüfe Name und Bedingungen. Daten sind fest. Teile nur diese Definition.|检查名称和条件。日期固定。仅分享此定义。|Проверьте название и условия. Даты фиксированы. Делитесь только этим описанием.
+Quien la reciba puede pegarla en Resumen → Escenarios → Importar escenario.|Paste it in Overview → Scenarios → Import scenario.|Cole em Resumo → Cenários → Importar cenário.|Unter Übersicht → Szenarien → Szenario importieren einfügen.|在概览 → 场景 → 导入场景中粘贴。|Вставьте в Обзоре → Сценарии → Импортировать сценарий.
+En mesa|In play|Na mesa|Gesetzt|已投入|Внесено
+Clásico|Classic|Clássico|Klassisch|经典|Классика
+Diseño|Layout|Layout|Layout|布局|Макет
+Tamaño|Size|Tamanho|Größe|尺寸|Размер
+Compartir mano|Share hand|Compartilhar mão|Hand teilen|分享手牌|Поделиться раздачей
+Tu decisión|Your decision|Sua decisão|Deine Entscheidung|你的决策|Ваше решение
+Decisión {0}|Decision {0}|Decisão {0}|Entscheidung {0}|决策 {0}|Решение {0}
+Compartir…|Share…|Compartilhar…|Teilen…|分享…|Поделиться…
+Copiar imagen|Copy image|Copiar imagem|Bild kopieren|复制图片|Копировать изображение
+Guardar PNG|Save PNG|Salvar PNG|PNG speichern|保存 PNG|Сохранить PNG
+Imagen guardada.|Image saved.|Imagem salva.|Bild gespeichert.|图片已保存。|Изображение сохранено.
+Imagen copiada.|Image copied.|Imagem copiada.|Bild kopiert.|图片已复制。|Изображение скопировано.
+¿Qué harías tú?|What would you do?|O que você faria?|Was würdest du tun?|你会怎么打？|Как бы вы сыграли?
+Tú|You|Você|Du|你|Вы
+Mostrar en carpeta|Show in folder|Mostrar na pasta|Im Ordner anzeigen|在文件夹中显示|Показать в папке
+Ciegas|Blinds|Blinds|Blinds|盲注|Блайнды
+Nivel {0}|Level {0}|Nível {0}|Level {0}|第 {0} 级|Уровень {0}
+Stacks|Stacks|Stacks|Stacks|筹码|Стэки
+Iniciales|Starting|Iniciais|Zu Beginn|初始|В начале
+Aportes|Posts|Entradas|Einsätze|强制下注|Взносы
+Sin acción|No action|Sem ação|Keine Aktion|无行动|Без действий
+Bote|Pot|Pote|Pot|底池|Банк
+cobra|collects|recebe|erhält|收取|получает
+recupera|gets back|recupera|zurück|退回|возврат
+Tu balance|Your change|Seu saldo|Dein Saldo|你的净额|Ваш итог
+Mano completa|Full hand|Mão completa|Ganze Hand|完整手牌|Вся раздача
+Mano completa con resultado|Full hand with result|Mão completa com resultado|Ganze Hand mit Ergebnis|完整手牌和结果|Вся раздача с результатом
+Contenido|Content|Conteúdo|Inhalt|内容|Содержание
+Importes originales|Original amounts|Valores originais|Originalbeträge|原始金额|Исходные суммы
+Guardar todos los PNG|Save all PNGs|Salvar todos os PNGs|Alle PNGs speichern|保存全部 PNG|Сохранить все PNG
+Compartir todas|Share all|Compartilhar todas|Alle teilen|分享全部|Поделиться всеми
+Compartir esta imagen|Share this image|Compartilhar esta imagem|Dieses Bild teilen|分享此图片|Поделиться этим изображением
+Copiar esta imagen|Copy this image|Copiar esta imagem|Dieses Bild kopieren|复制此图片|Копировать это изображение
+Imágenes guardadas.|Images saved.|Imagens salvas.|Bilder gespeichert.|图片已保存。|Изображения сохранены.
+No se pudieron guardar las imágenes.|Could not save images.|Não foi possível salvar as imagens.|Bilder konnten nicht gespeichert werden.|无法保存图片。|Не удалось сохранить изображения.
+La acción continúa en las siguientes imágenes. Al guardar, elige dónde crear la carpeta de la mano.|The action continues across several images. Choose where to save the hand folder.|A ação continua nas imagens seguintes. Escolha onde criar a pasta da mão.|Die Aktion geht auf weiteren Bildern weiter. Wähle den Speicherort für den Handordner.|后续动作见下一张图。保存时选择牌局文件夹的位置。|Раздача продолжается на следующих изображениях. При сохранении выберите место для папки.
+Incluye tus cartas, todas las acciones y el resultado. Los nombres permanecen ocultos.|Includes your cards, every action and the result. Names remain hidden.|Inclui suas cartas, todas as ações e o resultado. Os nomes ficam ocultos.|Enthält deine Karten, alle Aktionen und das Ergebnis. Namen bleiben verborgen.|包含你的手牌、所有行动和结果。姓名保持隐藏。|Включает ваши карты, все действия и результат. Имена скрыты.
+No se pudo mostrar el archivo guardado.|Could not show the saved file.|Não foi possível mostrar o arquivo salvo.|Gespeicherte Datei konnte nicht angezeigt werden.|无法显示已保存的文件。|Не удалось показать сохранённый файл.
+Tu stack|Your stack|Seu stack|Dein Stack|你的筹码|Ваш стек
+fichas|chips|fichas|Chips|筹码|фишек
+Abres la acción|First to act|Você age primeiro|Du bist zuerst dran|你先行动|Ваш ход первым
+Bote actual|Current pot|Pote atual|Aktueller Pot|当前底池|Текущий банк
+Para pagar|To call|Para pagar|Zu zahlen|跟注金额|Для колла
+Sin coste|Free option|Sem custo|Kostenlos|可过牌|Бесплатно
+Se muestran tus cartas hasta el momento de decidir. Se ocultan los nombres, tu respuesta y el resultado.|Shows your cards up to the decision. Names, your move and the result stay hidden.|Mostra suas cartas até a decisão. Nomes, sua jogada e o resultado ficam ocultos.|Zeigt deine Karten bis zur Entscheidung. Namen, dein Zug und das Ergebnis bleiben verborgen.|显示你做决定时的手牌，隐藏姓名、你的选择和结果。|Видны ваши карты до решения. Имена, ваш ход и результат скрыты.
+Guarda el archivo para adjuntarlo o copia la imagen y pégala en tu chat.|Save the file to attach it or copy the image into your chat.|Salve para anexar ou copie a imagem e cole no chat.|Speichere die Datei als Anhang oder kopiere das Bild in den Chat.|保存文件以添加附件，或复制图片粘贴到聊天中。|Сохраните файл для вложения или скопируйте изображение в чат.
+Elige la app de destino en el menú de tu dispositivo.|Choose an app in your device’s share menu.|Escolha o app no menu do dispositivo.|Wähle eine App im Teilen-Menü deines Geräts.|在设备的分享菜单中选择应用。|Выберите приложение в меню устройства.
+No se pudo reconstruir esta decisión.|Could not reconstruct this decision.|Não foi possível reconstruir esta decisão.|Entscheidung nicht rekonstruierbar.|无法重建此决策。|Не удалось восстановить решение.
+No se pudo generar la imagen.|Could not generate the image.|Não foi possível gerar a imagem.|Bild konnte nicht erstellt werden.|无法生成图片。|Не удалось создать изображение.
+Elige un nombre que termine en .png y una carpeta con permiso de escritura.|Choose a name ending in .png and a writable folder.|Escolha um nome terminado em .png e uma pasta gravável.|Wähle einen Dateinamen mit .png und einen beschreibbaren Ordner.|选择以 .png 结尾的名称和可写文件夹。|Выберите имя с .png и папку с правом записи.
+No se pudo compartir. Prueba con Guardar PNG.|Could not share. Try Save PNG.|Não foi possível compartilhar. Tente Salvar PNG.|Teilen fehlgeschlagen. Versuche PNG speichern.|分享失败。请尝试保存 PNG。|Не удалось поделиться. Сохраните PNG.
 `);
 collectInterfaceText();
 chooseLanguage(activeLang);

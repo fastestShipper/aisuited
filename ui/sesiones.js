@@ -20,7 +20,7 @@ Puedes elegir hasta 2.000 manos. Para revisar toda una sesión usa «Reproducir 
 
 // La biblioteca devuelve el filtro de una sesión con todos sus campos, también los vacíos.
 function tidyFilter(value) {
-  return Object.fromEntries(Object.entries(value ?? {}).filter(([, item]) => item != null && item !== "" && item !== false
+  return Object.fromEntries(Object.entries(value ?? {}).filter(([key, item]) => item != null && item !== "" && (item !== false || key==="threeBetPot")
     && !(Array.isArray(item) && !item.length)
     && !(typeof item === "object" && !Array.isArray(item) && !Object.keys(item).length)));
 }

@@ -162,7 +162,7 @@ pub(crate) fn bb_supuesta(data: ValueRef<'_>) -> bool {
     matches!(data, ValueRef::Blob(block) if decode_extras(block).is_some_and(|extras| extras.bb_supuesta))
 }
 
-fn decode_extras(block: &[u8]) -> Option<Extras> {
+pub(crate) fn decode_extras(block: &[u8]) -> Option<Extras> {
     let (header, _) = block.split_first_chunk::<4>()?;
     if usize::try_from(u32::from_le_bytes(*header)).ok()? > MAX_EXTRAS_BYTES {
         return None;

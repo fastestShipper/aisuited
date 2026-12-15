@@ -1,0 +1,4 @@
+interface:
+  display_name: "Escenarios de aiSuited"
+  short_description: "Crea y prueba filtros compartibles en aiSuited"
+  default_prompt: "Usa $aisuited-escenarios para convertir una situación de poker en un filtro verificable con mis manos terminadas."

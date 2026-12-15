@@ -173,6 +173,7 @@ function updateControls() {
   byId("btn-street-next").disabled = !canReplay || streetIndex(1) < 0;
   byId("btn-hand-prev").disabled = !canNavigateHands || (handIndex === 0 && state.page.offset === 0);
   byId("btn-hand-next").disabled = !canNavigateHands || (handIndex === state.page.hands.length - 1 && !state.page.hasNext);
+  byId("btn-share-hand").disabled = !canReplay || !spotChoices(state.hand).length;
   byId("btn-mark").disabled = !canReplay || state.savingMark;
   byId("btn-mark").setAttribute("aria-pressed", String(canReplay
     && state.hand.id === state.mark?.id && step === state.mark.step));
