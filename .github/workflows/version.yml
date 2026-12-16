@@ -249,7 +249,8 @@ jobs:
       - name: install.sh y lite.sh en contenedores (Debian, Ubuntu, Fedora)
         run: |
           set -eu
-          for imagen in docker.io/library/debian:12 docker.io/library/ubuntu:24.04 docker.io/library/fedora:41; do
+          # Las imágenes se bajan del espejo de Google: Docker Hub limitaba a los runners («toomanyrequests»).
+          for imagen in mirror.gcr.io/library/debian:12 mirror.gcr.io/library/ubuntu:24.04 mirror.gcr.io/library/fedora:41; do
             echo "::group::$imagen"
             MOTOR=docker IMAGEN=$imagen bash descargas/pruebas/probar-debian.sh "$PWD/rel/aiSuited-linux-x86_64" "$PWD/rel/aiSuited-Lite-linux-x86_64"
             echo "::endgroup::"

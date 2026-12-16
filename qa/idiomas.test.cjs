@@ -50,6 +50,27 @@ test("todo el texto de index.html tiene traducción, incluidos placeholder, titl
     "aiSuited · Revisión pospartida"]) assert.ok(table[value], value);
 });
 
+// study.js se carga justo después de locale.js: sus textos fijos no dependen de las tablas de otros módulos.
+test("los textos de study.js están en la tabla de locale.js, en todos los idiomas", () => {
+  const own = vm.createContext({ navigator: { languages: ["es"] }, NodeFilter: { SHOW_TEXT: 4 },
+    document: { documentElement: {}, body: {}, getElementById: () => null,
+      createTreeWalker: () => ({ nextNode: () => null }), querySelectorAll: () => [] } });
+  vm.runInContext(ui("locale.js"), own);
+  const base = vm.runInContext("translations", own);
+  const keys = [...ui("study.js").matchAll(/\btr\(\s*(["'`])((?:(?!\1)[^\\]|\\.)*)\1/g)].map(m => m[2]);
+  assert.ok(keys.length > 30, "tr() de study.js");
+  assert.deepEqual([...new Set(keys)].filter(key => !base[key]), []);
+  for (const key of [" o ", " y ", "De tu carpeta de personalización", "{0} manos elegidas"]) {
+    assert.equal(base[key]?.length, langs.length, key);
+    // Una sola fila por texto: los módulos no la repiten.
+    const rows = fs.readdirSync(path.join(root, "ui")).filter(f => f.endsWith(".js"))
+      .flatMap(f => ui(f).split("\n").filter(line => line.startsWith(key + "|")));
+    assert.equal(rows.length, 1, key);
+  }
+  assert.equal(base["{0} manos elegidas"][0], "{0} selected hands");
+  assert.equal(base[" o "][2], " oder ");
+});
+
 // Los avisos del lector llegan desde Rust a «Detalles de importación» y se traducen con tr(motivo, manos).
 test("los avisos del lector al importar tienen traducción, con el número de manos", () => {
   const rust = fs.readFileSync(path.join(root, "escritorio", "src", "sources.rs"), "utf8");

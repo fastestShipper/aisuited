@@ -17,6 +17,7 @@ mod practica;
 mod perfiles;
 mod estudio;
 mod exportacion;
+mod historia;
 mod personalizar;
 
 const MAIN_WINDOW: &str = "main";
@@ -167,6 +168,7 @@ fn main() {
             app.manage(Mutex::new(practica::Perfiles::new(registry.open_selected().map_err(std::io::Error::other)?)));
             app.manage(Mutex::new(registry));
             app.manage(std::sync::atomic::AtomicU64::new(0));
+            app.manage(historia::SavedSpot::default());
             app.manage(personalizar::iniciar(app.handle()));
             let window = app.config().app.windows.iter()
                 .find(|window| window.label == MAIN_WINDOW)
@@ -218,6 +220,10 @@ fn main() {
             estudio::recalc_step,
             estudio::time_notice, estudio::dismiss_time_notice,
             exportacion::export_study_csv,
+            historia::save_spot_png,
+            historia::save_spot_series,
+            historia::reveal_spot_png,
+            historia::copy_spot_png,
             estudio::study_hands,
             estudio::library_sources,
             estudio::add_source,

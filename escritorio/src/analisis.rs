@@ -388,6 +388,14 @@ pub struct StudyFilter {
     pub format: Option<String>,
     pub currency: Option<String>,
     pub tournament: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub stack_bb: Option<[u32; 2]>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub pot_min_bb: Option<u32>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub three_bet_pot: Option<bool>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub named_pko: Option<bool>,
     pub table_size: Option<u32>,
     pub period: Option<String>,
     pub from: Option<i64>,
@@ -556,6 +564,28 @@ impl StudyFilter {
                 format!("({})", children.join(join))
             });
         }
+        // Una recompensa también puede ser de un KO fijo o misterioso. Solo cuenta
+        // torneos que se identifican explícitamente como progresivos en el nombre.
+        if let Some(named) = self.named_pko {
+            if !named {
+                return Err("Solo se admite buscar PKO identificados.".into());
+            }
+            parts.push("s.format='tournament' AND EXISTS (
+                SELECT 1 FROM tournaments t
+                WHERE t.site=aisuited_sala(s.site) AND t.id=s.tournament
+                AND aisuited_pko(t.name))".into());
+        }
+        if self.stack_bb.is_some() || self.pot_min_bb.is_some() || self.three_bet_pot.is_some() {
+            let [lo, hi] = self.stack_bb.unwrap_or([0, 0]);
+            let pot = self.pot_min_bb.unwrap_or(0);
+            if self.stack_bb.is_some() && (lo > hi || hi == 0 || hi > 100000)
+                || self.pot_min_bb.is_some() && !(1..=100000).contains(&pot) {
+                return Err("Intervalo en bb inválido.".into());
+            }
+            let three_bet = self.three_bet_pot.map_or(Value::Null, |x| Value::Integer(i64::from(x)));
+            parts.push(spot_condition(self, &mut values));
+            values.extend([lo.into(), hi.into(), pot.into(), three_bet]);
+        }
         let sql = if parts.is_empty() {
             "1".to_owned()
         } else {
@@ -563,6 +593,36 @@ impl StudyFilter {
         };
         Ok(Selection { sql, values })
     }
+}
+
+/// La condición de pila, bote mínimo y bote 3bet: la de `crate::library::Spot::matches` sobre
+/// la fila de `hand_spot`, sin descomprimir la repetición. Una mano sin fila (importada por una
+/// versión anterior y aún sin recalcular) usa `aisuited_spot` con los cuatro valores que el
+/// llamador añade después. Dentro de la subconsulta, NULL pasa a 0; en `predicate` ambos
+/// excluyen igual (`exclude` usa `NOT COALESCE(…, 0)`).
+fn spot_condition(filter: &StudyFilter, values: &mut Vec<Value>) -> String {
+    // La ciega grande válida: positiva y finita (9e999 es infinito en SQLite).
+    const BB: &str = "s.big_blind>0 AND s.big_blind<9e999";
+    let mut conditions = Vec::new();
+    if let Some([lo, hi]) = filter.stack_bb {
+        conditions.push(format!(
+            "{BB} AND p.hero_stack/s.big_blind+1e-8>=? AND p.hero_stack/s.big_blind<=?+1e-8"
+        ));
+        values.extend([lo.into(), hi.into()]);
+    }
+    if let Some(pot) = filter.pot_min_bb {
+        conditions.push(format!("{BB} AND p.pot/s.big_blind+1e-8>=?"));
+        values.push(pot.into());
+    }
+    if let Some(required) = filter.three_bet_pot {
+        conditions.push("(p.preflop_raises=2)=?".into());
+        values.push(Value::Integer(i64::from(required)));
+    }
+    format!(
+        "COALESCE((SELECT COALESCE({},0) FROM hand_spot p WHERE p.hand_id=h.id),
+         aisuited_spot((SELECT r.replay FROM hands r WHERE r.rowid=h.rowid),s.big_blind,?,?,?,?))",
+        conditions.join(" AND ")
+    )
 }
 
 #[derive(Serialize)]

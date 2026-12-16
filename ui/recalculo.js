@@ -18,7 +18,9 @@
     bar.hidden = false;
     bar.max = Math.max(status.total, 1);
     bar.value = Math.min(status.done, bar.max);
-    text.textContent = tr("Recalculando las estadísticas con las definiciones actuales: {0} de {1} manos. Puedes seguir usando aiSuited.", formatCount(status.done), formatCount(status.total));
+    text.textContent = status.component === "spot"
+      ? tr("Preparando los filtros de stack y bote: {0} de {1} manos. Puedes seguir usando aiSuited.", formatCount(status.done), formatCount(status.total))
+      : tr("Recalculando las estadísticas con las definiciones actuales: {0} de {1} manos. Puedes seguir usando aiSuited.", formatCount(status.done), formatCount(status.total));
   }
   function showDone(status, steps) {
     // Un recálculo de un solo lote que no cambió nada pasa sin aviso.
@@ -37,18 +39,23 @@
   async function run() {
     if (running) return;
     running = true;
-    let steps = 0;
+    let steps = 0, definitions = false, updated = 0;
     try {
       let status = await invoke("recalc_status");
       while (status.pending) {
+        // La pasada de los filtros de stack y bote (`spot`) no cambia ningún número: termina sin
+        // aviso. Si antes hubo un recálculo de las estadísticas, su resumen se conserva.
+        definitions ||= status.component !== "spot";
+        updated = Math.max(updated, status.updated);
         if (steps++) showProgress(status);
         status = await invoke("recalc_step");
       }
+      updated = Math.max(updated, status.updated);
       showKept(status);
       if (steps) {
-        showDone(status, steps);
+        showDone({ ...status, updated }, definitions ? steps : 0);
         // Las vistas vuelven a leer los números que cambiaron.
-        if (status.updated) window.dispatchEvent(new Event("library-changed"));
+        if (updated) window.dispatchEvent(new Event("library-changed"));
       }
     } catch {
       if (steps) {

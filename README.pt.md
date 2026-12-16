@@ -14,6 +14,24 @@ Escolha o **aiSuited** para usar a interface completa ou o **aiSuited Lite** par
 
 Os scripts verificam a soma SHA-256 antes da instalação e dispensam permissões de administrador.
 
+## Busque nas suas mãos
+
+No **Resumo**, escreva «Paguei no river e perdi.» ou toque em um dos exemplos. Com a biblioteca vazia, **Abrir quatro mãos de exemplo** usa a amostra temporária. A busca lê as mãos concluídas de todo o perfil local. Confira as condições e a contagem antes de escolher **Ver mãos**. Você pode corrigir a frase, editar o filtro ou restringir a última busca com «Agora NLHE».
+
+A busca roda no seu computador e não usa IA, agente, conexão nem conta. É uma gramática fixa para as frases e a gíria de pôquer listadas no [glossário](GLOSARIO.md) (em espanhol), como «RFI HJ 20-30bb», «Fold BB vs cbet flop» ou «3bet pot, x/c en el flop y x/r en turn», e para combinações delas. O espanhol tem o vocabulário mais amplo, e os acentos são opcionais. Termos comuns de pôquer em inglês também funcionam, por exemplo «Show me hands where I called on the river and lost». O português funciona só com um conjunto limitado de palavras, como «Paguei no river e perdi». Nomes de mês com ano («enero 2026») só são lidos em espanhol. Frases em alemão, chinês e russo não são entendidas: nesses idiomas da interface, o aplicativo sugere abreviações curtas em inglês, como «call river lost».
+
+Não é conversa livre. A busca não calcula stack efetivo, fase de bolha, ICM, textura da mesa nem tamanhos de aposta. Se uma palavra ou condição não for reconhecida, a busca não aplica nenhum filtro, mostra quais palavras não entendeu e oferece **Criar filtro**. Negações como «não» ou «nunca» e combinações sem suporte também não aplicam filtro e pedem que você confira as condições. Excluir potes 3-bet é possível, como em «BB 20-40bb sem botes 3bet». O stack é o seu no início da mão, o pote mínimo é o pote final antes de ser pago e o PKO exige um nome de torneio que o identifique como progressivo.
+
+Em **Resumo → Cenários**, você pode buscar por nome, autor ou condições e testar as 46 frases de exemplo do glossário. A lista de frases de exemplo aparece quando a interface está em espanhol. Depois de buscar, escolha **Salvar cenário** para reutilizar o filtro ou **Compartilhar cenário** para copiá-lo. Confira o nome e as datas antes de enviar. O texto inclui as condições e o nome, sem mãos nem resultados. Quem o receber pode colá-lo em **Importar cenário**, ver quantas mãos coincidem na própria biblioteca e salvá-lo mesmo que ainda não tenha mãos.
+
+## Compartilhe uma decisão
+
+Abra uma mão concluída em **Replayer → Compartilhar mão**. Em **Conteúdo**, escolha uma decisão para perguntar «O que você faria?» com todas as ações anteriores. Sua resposta, as cartas que ainda vão sair e o desfecho ficam ocultos. **Mão completa com resultado** inclui também as ações seguintes e o pagamento do pote. As duas visões mostram as suas cartas, e os jogadores aparecem pela posição, não pelo nome.
+
+Escolha o layout na prévia. **Clássico** destaca as cartas e os valores. **Mesa** coloca o seu assento embaixo, em dourado, marca o botão com um D e mostra a posição, as fichas restantes e a aposta de cada jogador na rodada. Quem desistiu da mão aparece esmaecido. O aplicativo lembra o último layout de cada perfil, e trocar de layout mantém a decisão, o tamanho e a unidade.
+
+Escolha Instagram Stories (vertical), WhatsApp e Discord (quadrado) ou X (horizontal). Uma mão longa é dividida em imagens numeradas que você percorre com **Anterior** e **Próximo**. **Salvar todos os PNGs** cria uma pasta nova no local que você escolher, e também é possível copiar a imagem exibida ou usar **Mostrar na pasta** depois de salvar. O aiSuited gera os arquivos localmente e não acessa suas contas.
+
 ## Revise sua primeira sessão
 
 1. Abra a **Ajuda** para experimentar quatro mãos fictícias em uma biblioteca temporária. Para estudar suas mãos, escolha um perfil e abra um histórico concluído ou a pasta onde ele está. O aiSuited lembra as pastas autorizadas e ignora duplicatas quando você importa os arquivos novamente.
@@ -48,7 +66,9 @@ Na edição Lite, substitua `aisuited` por `aisuited-lite`. No Windows, o execut
 | `listar_reglas`, `probar_regla`, `guardar_regla`, `quitar_regla` | Listar, testar, salvar ou remover filtros e estatísticas próprias |
 | `listar_marcas`, `marcar_decision`, `anotar_decision` | Consultar decisões marcadas, etiquetas, notas e estados de revisão |
 
-O conector se comunica pela entrada e saída padrão e lê a biblioteca local do perfil ativo. Os dados lidos pelo agente são tratados pelo provedor desse agente. O conector pode salvar filtros, estatísticas próprias, marcações e notas. Use `--solo-lectura` para acesso somente de leitura. Ao voltar à janela do aplicativo, você verá as alterações. Na versão 0.3.2, o aplicativo e o conector usam os históricos importados sem consultar quais programas estão em execução. [Histórico de alterações](CHANGELOG.md). [Jogo limpo](https://aisuited.net/pt/jogo-limpo)
+O conector se comunica pela entrada e saída padrão e lê a biblioteca local do perfil ativo. Os dados lidos pelo agente são tratados pelo provedor desse agente. O conector pode salvar filtros, estatísticas próprias, marcações e notas. Use `--solo-lectura` para acesso somente de leitura. Ao voltar à janela do aplicativo, você verá as alterações. Na versão 0.3.3, o aplicativo e o conector usam os históricos importados sem consultar quais programas estão em execução. [Histórico de alterações](CHANGELOG.md). [Jogo limpo](https://aisuited.net/pt/jogo-limpo)
+
+Para criar cenários com um agente, peça: «Veja se já tenho um filtro de calls perdidos no river em NLHE. Se não houver, crie um e diga quantas mãos ele encontra antes de salvar.» O [guia de cenários para agentes](skills/aisuited-escenarios/SKILL.md) (em espanhol) vem incluído no conector como o recurso `aisuited://skills/aisuited-escenarios/SKILL.md`. Se o cliente só aceitar ferramentas, o agente pode pedi-lo a `catalogo` com `{"guia":"escenarios"}`. Para buscar regras por texto, use `listar_reglas` com `{"buscar":"river NLHE"}`.
 
 ## Compile e teste
 

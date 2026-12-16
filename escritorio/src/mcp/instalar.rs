@@ -688,11 +688,8 @@ fn toml_servidor(texto: &str, nombre: &str, exe: Option<&str>) -> Result<String,
                 .ok_or("el registro del conector no es una tabla")?;
             for (clave, mut nuevo) in [("command", value(exe)), ("args", value(Array::from_iter(["mcp"])))] {
                 if let Some(actual) = propio.get(clave).and_then(Item::as_value) {
-                    let igual = match clave {
-                        "command" => actual.as_str() == Some(exe),
-                        _ => actual.as_array().is_some_and(|a| a.len() == 1 && a.get(0).and_then(|v| v.as_str()) == Some("mcp")),
-                    };
-                    if igual {
+                    // Al mover el ejecutable, el perfil y los permisos siguen siendo del usuario.
+                    if clave == "args" || actual.as_str() == Some(exe) {
                         continue;
                     }
                     if let Some(nuevo) = nuevo.as_value_mut() {
@@ -856,6 +853,10 @@ fn actualizar_yaml(bloque: &[String], sangria: usize, nombre: &str, exe: &str) -
         if let Some((inicio, actual)) = posiciones.next() {
             if posiciones.next().is_some() {
                 return Err(format!("«{campo}» está duplicado en «{nombre}»"));
+            }
+            // Conserva también listas YAML multilínea y sus comentarios.
+            if campo == "args" {
+                continue;
             }
             let (_, comentario) = yaml_comentario(actual);
             let (clave, _) = actual.split_once(':').expect("campo YAML");

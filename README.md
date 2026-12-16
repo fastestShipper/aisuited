@@ -14,6 +14,24 @@ Choose **aiSuited** for the full interface or **aiSuited Lite** for a black-and-
 
 The scripts verify the SHA-256 checksum before installing and run without administrator privileges.
 
+## Search your hands
+
+In **Overview**, type “I called the river and lost.” or tap one of the examples. With an empty library, **Open four sample hands** uses the temporary sample. The search reads the finished hands of your whole local profile. Check the conditions and the count before choosing **View hands**. You can correct the phrase, edit the filter, or narrow the last search with “Now only NLHE.”
+
+The search runs on your computer and uses no AI, agent, connection or account. It is a fixed grammar for the phrases and poker slang listed in the [glossary](GLOSARIO.md) (in Spanish), such as “RFI HJ 20-30bb,” “Fold BB vs cbet flop” or “3bet pot, x/c flop and x/r turn,” and for combinations of them. Spanish has the widest vocabulary, and accents are optional. Common English poker terms also work, for example “Show me hands where I called on the river and lost.” Portuguese works only for a limited set of words, such as “Paguei no river e perdi.” Month names with a year (“enero 2026”) are read in Spanish only. German, Chinese and Russian sentences are not understood: in those interface languages the app suggests short English shorthand such as “call river lost.”
+
+It is not free conversation. It does not work out effective stack, bubble phase, ICM, board texture or bet sizes. If a word or condition is not recognized, the search applies no filter, shows which words it did not understand, and offers **Create filter**. Negations such as “no” or “never” and unsupported combinations also apply no filter and ask you to check the conditions. Excluding 3-bet pots is supported, as in “BB 20-40bb sin botes 3bet.” Your stack is the one at the start of the hand, the minimum pot is the final pot before it is paid out, and PKO requires a tournament name that identifies it as progressive.
+
+In **Overview → Scenarios** you can search by name, author or conditions and try the 46 sample phrases from the glossary. The sample-phrase list appears when the interface is set to Spanish. After a search, choose **Save scenario** to reuse the filter or **Share scenario** to copy it. Check the name and dates before sending it. The text contains the conditions and the name, with no hands or results. Whoever receives it can paste it into **Import scenario**, see how many hands match their own library, and save it even if they have no hands yet.
+
+## Share a decision
+
+Open a finished hand in **Replayer → Share hand**. Under **Content**, choose a decision to ask “What would you do?” with all earlier actions. Your answer, the cards still to come and the outcome stay hidden. **Full hand with result** also includes the later actions and the payout. Both views show your cards, and players appear by position, not by name.
+
+Choose the layout in the preview. **Classic** emphasizes cards and amounts. **Table** puts your seat at the bottom in gold, marks the button with a D, and shows each player's position, remaining chips and bet on the street. Players who folded appear dimmed. The app remembers the last layout for each profile, and changing it keeps the decision, size and unit.
+
+Choose Instagram Stories (vertical), WhatsApp and Discord (square) or X (horizontal). A long hand is split into numbered images you can page through with **Previous** and **Next**. **Save all PNGs** creates a new folder wherever you choose, and you can also copy the visible image or use **Show in folder** after saving. aiSuited generates the files locally and does not access your accounts.
+
 ## Review your first session
 
 1. Open **Help** to try four fictional hands in a temporary library. To review your own play, choose a player profile and open a finished hand history or its folder. aiSuited remembers authorized folders and skips duplicates on reimport.
@@ -48,7 +66,9 @@ For Lite, use `aisuited-lite` in place of `aisuited`. On Windows its executable 
 | `listar_reglas`, `probar_regla`, `guardar_regla`, `quitar_regla` | List, test, save or remove filters and custom stats |
 | `listar_marcas`, `marcar_decision`, `anotar_decision` | Flagged decisions, tags, notes and review status |
 
-The connector communicates over standard input and output and reads the active profile locally. Your agent provider handles any data the agent reads. The connector can save filters, custom stats, flags and notes. Use `--solo-lectura` for read-only access. Return to the app window to see changes. In version 0.3.2, the app and connector work with imported hand histories without checking which programs are running. [Changelog](CHANGELOG.md). [Fair play](https://aisuited.net/en/fair-play)
+The connector communicates over standard input and output and reads the active profile locally. Your agent provider handles any data the agent reads. The connector can save filters, custom stats, flags and notes. Use `--solo-lectura` for read-only access. Return to the app window to see changes. In version 0.3.3, the app and connector work with imported hand histories without checking which programs are running. [Changelog](CHANGELOG.md). [Fair play](https://aisuited.net/en/fair-play)
+
+To create scenarios with an agent, ask it to “Check whether I already have a filter for river calls I lost in NLHE. If not, create it and tell me how many hands it finds before saving it.” The [scenario guide for agents](skills/aisuited-escenarios/SKILL.md) (in Spanish) is included in the connector as the resource `aisuited://skills/aisuited-escenarios/SKILL.md`. If your client only supports tools, the agent can request it from `catalogo` with `{"guia":"escenarios"}`. To search rules by text, use `listar_reglas` with `{"buscar":"river NLHE"}`.
 
 ## Build and test
 

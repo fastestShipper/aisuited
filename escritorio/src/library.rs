@@ -107,6 +107,19 @@ pub struct Units {
     pub bb_assumed: bool,
 }
 
+/// Metadatos del nivel, sin identificadores ni cartas mostradas por otros jugadores.
+#[derive(Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct TableInfo {
+    pub positions: Vec<&'static str>,
+    pub level: Option<i64>,
+    pub sb: Option<f64>,
+    pub ante: Option<f64>,
+    pub max_seats: Option<i32>,
+    pub button_seat: Option<i32>,
+    pub sitting_out: Vec<bool>,
+}
+
 /// Una mano para el replayer: la repetición guardada, la unidad de sus montos y la mesa (stacks
 /// y apuestas) después de cada paso.
 #[derive(Debug, Serialize)]
@@ -114,6 +127,8 @@ pub struct Units {
 pub struct HandView {
     #[serde(flatten)]
     pub replay: Replay,
+    #[serde(flatten)]
+    pub info: TableInfo,
     #[serde(flatten)]
     pub units: Units,
     /// paralelo a `steps`
@@ -159,6 +174,10 @@ impl Library {
                 river_call_lost INTEGER NOT NULL,
                 step_count INTEGER NOT NULL,
                 replay BLOB NOT NULL
+            );
+            CREATE TABLE IF NOT EXISTS gg_legacy_ids (
+                hand_id TEXT PRIMARY KEY REFERENCES hands(id) ON DELETE CASCADE,
+                native_id TEXT UNIQUE NOT NULL
             );
             CREATE INDEX IF NOT EXISTS hands_chronological ON hands (played_at, id);
             CREATE INDEX IF NOT EXISTS hands_river_call_lost ON hands (played_at, id) WHERE river_call_lost = 1;
@@ -278,6 +297,10 @@ impl Library {
 
     /// La unidad de los montos de una mano (ver `Units`).
     pub fn hand_units(&self, id: &str) -> LibraryResult<Units> {
+        Ok(self.units_and_table(id, None)?.0)
+    }
+
+    fn units_and_table(&self, id: &str, replay: Option<&Replay>) -> LibraryResult<(Units, TableInfo)> {
         let mut statement = self.connection.prepare_cached(
             "SELECT s.format, s.currency, s.big_blind, x.data FROM hands h
              LEFT JOIN hero_study s ON s.hand_id = h.id LEFT JOIN hand_extras x ON x.hand_id = h.id
@@ -285,20 +308,40 @@ impl Library {
         )?;
         let mut rows = statement.query([id])?;
         let row = rows.next()?.ok_or("Esta mano no está en la biblioteca.")?;
-        Ok(Units {
+        let extras = match row.get_ref(3)? {
+            ValueRef::Blob(block) => analisis::recalculo::decode_extras(block),
+            _ => None,
+        };
+        let positions = replay.zip(extras.as_ref())
+            .and_then(|(r, e)| crate::reconstruir::reconstruir(r, e))
+            .map(|hand| crate::modelo::posiciones(&hand))
+            .unwrap_or_default();
+        let info = match extras.as_ref().filter(|_| replay.is_some()) {
+            Some(e) => TableInfo {
+                positions,
+                level: (e.is_tournament && e.level > 0).then_some(e.level),
+                sb: (e.sb > 0.0).then_some(e.sb),
+                ante: (e.ante > 0.0).then_some(e.ante),
+                max_seats: (e.max_seats > 0).then_some(e.max_seats),
+                button_seat: (e.button_seat > 0).then_some(e.button_seat),
+                sitting_out: e.players.iter().map(|p| p.sitting_out).collect(),
+            },
+            None => TableInfo::default(),
+        };
+        Ok((Units {
             format: row.get::<_, Option<String>>(0)?.unwrap_or_default(),
             currency: row.get::<_, Option<String>>(1)?.unwrap_or_default(),
             bb: valid_big_blind(row.get(2)?),
-            bb_assumed: analisis::recalculo::bb_supuesta(row.get_ref(3)?),
-        })
+            bb_assumed: extras.is_some_and(|e| e.bb_supuesta),
+        }, info))
     }
 
     /// La mano como la abre el replayer: repetición, unidad y mesa en cada paso.
     pub fn hand_view(&self, id: &str) -> LibraryResult<HandView> {
         let replay = self.get_hand(id)?;
-        let units = self.hand_units(id)?;
+        let (units, info) = self.units_and_table(id, Some(&replay))?;
         let table = crate::replay::mesa(&replay);
-        Ok(HandView { replay, units, table })
+        Ok(HandView { replay, units, info, table })
     }
 
     pub fn get_hand(&self, id: &str) -> LibraryResult<Replay> {
@@ -381,6 +424,34 @@ impl Library {
 fn register_local_time(db: &Connection) -> rusqlite::Result<()> {
     use rusqlite::functions::FunctionFlags;
     let flags = FunctionFlags::SQLITE_UTF8 | FunctionFlags::SQLITE_DETERMINISTIC;
+    db.create_scalar_function("aisuited_sala", 1, flags, |ctx| {
+        Ok(ctx.get::<Option<String>>(0)?.as_deref().and_then(crate::modelo::site_from_str))
+    })?;
+    db.create_scalar_function("aisuited_pko", 1, flags, |ctx| {
+        let title = ctx.get::<String>(0)?.to_ascii_lowercase();
+        let mut previous = "";
+        for word in title.split(|c: char| !c.is_alphanumeric()).filter(|w| !w.is_empty()) {
+            if word == "pko" || (previous == "progressive" && matches!(word, "ko" | "knockout")) {
+                return Ok(true);
+            }
+            previous = word;
+        }
+        Ok(false)
+    })?;
+    // Lee la repetición de una mano que aún no tiene su fila en `hand_spot` (importada por una
+    // versión anterior y todavía sin recalcular). Así funcionan también las copias anteriores.
+    db.create_scalar_function("aisuited_spot", 6, flags, |ctx| {
+        let bb = valid_big_blind(ctx.get(1)?);
+        let bounds = (ctx.get::<u32>(2)?, ctx.get::<u32>(3)?, ctx.get::<u32>(4)?);
+        let three_bet: Option<bool> = ctx.get(5)?;
+        let replay: Replay = match ctx.get_raw(0) {
+            ValueRef::Blob(block) => decode_replay(block).map_err(rusqlite::Error::UserFunctionError)?,
+            ValueRef::Text(json) => serde_json::from_slice(json)
+                .map_err(|e| rusqlite::Error::UserFunctionError(Box::new(e)))?,
+            _ => return Ok(None),
+        };
+        Ok(Spot::of(&replay).matches(bb, bounds, three_bet))
+    })?;
     db.create_scalar_function("aisuited_hora_local", 1, flags, |ctx| {
         Ok(crate::lectores::hora::local_del_sistema(ctx.get::<i64>(0)?))
     })
@@ -467,6 +538,60 @@ fn read_summary(row: &rusqlite::Row<'_>) -> LibraryResult<HandSummary> {
     })
 }
 
+/// Lo que leen de la repetición los filtros de pila, bote y bote 3bet: la pila inicial del
+/// jugador propio, el bote antes del primer cobro (ya ajustado por devoluciones) y las subidas
+/// preflop. Se guarda en `hand_spot` al importar, y por lotes en las bibliotecas anteriores
+/// (`recalculo`), para que un filtro no descomprima cada repetición. La ciega grande se aplica
+/// al consultar: si cambia en `hero_study`, la fila sigue valiendo.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub(crate) struct Spot {
+    hero_stack: Option<f64>,
+    pot: Option<f64>,
+    preflop_raises: i64,
+}
+
+impl Spot {
+    pub(crate) fn of(replay: &Replay) -> Self {
+        let raises = replay.steps.iter().take_while(|s| s.street == "preflop")
+            .filter(|s| s.action.starts_with("Sube")).count();
+        Self {
+            hero_stack: replay.seats.iter().find(|p| p.name == replay.hero).map(|p| p.stack),
+            pot: replay.steps.iter().take_while(|s| s.action != "Cobra del bote").last().map(|s| s.pot),
+            preflop_raises: i64::try_from(raises).unwrap_or(i64::MAX),
+        }
+    }
+
+    pub(crate) fn store(&self, db: &Connection, id: &str) -> LibraryResult<()> {
+        db.prepare_cached(
+            "INSERT INTO hand_spot(hand_id,hero_stack,pot,preflop_raises) VALUES(?1,?2,?3,?4)
+             ON CONFLICT(hand_id) DO NOTHING",
+        )?
+        .execute(params![id, self.hero_stack, self.pot, self.preflop_raises])?;
+        Ok(())
+    }
+
+    /// La condición de `StudyFilter` sobre la pila (`lo`–`hi`), el bote mínimo (`pot`) y el bote
+    /// 3bet; 0 es «sin condición». `analisis::spot_condition` repite exactamente lo mismo en SQL.
+    fn matches(&self, bb: Option<f64>, (lo, hi, pot): (u32, u32, u32), three_bet: Option<bool>) -> Option<bool> {
+        if hi > 0 || pot > 0 {
+            let bb = bb?;
+            if hi > 0 {
+                let stack = self.hero_stack? / bb;
+                if stack + 1e-8 < f64::from(lo) || stack > f64::from(hi) + 1e-8 {
+                    return Some(false);
+                }
+            }
+            if pot > 0 && self.pot? / bb + 1e-8 < f64::from(pot) {
+                return Some(false);
+            }
+        }
+        if three_bet.is_some_and(|required| (self.preflop_raises == 2) != required) {
+            return Some(false);
+        }
+        Some(true)
+    }
+}
+
 fn valid_big_blind(bb: Option<f64>) -> Option<f64> {
     bb.filter(|bb| bb.is_finite() && *bb > 0.0)
 }
@@ -479,13 +604,44 @@ fn read_summaries(rows: &mut rusqlite::Rows<'_>) -> LibraryResult<Vec<HandSummar
     Ok(hands)
 }
 
+// Las versiones anteriores omitían el prefijo de GG. Si la repetición coincide,
+// conserva su clave y sus marcas. Una clave antigua solo admite un ID nativo.
+fn resolve_gg_id(db: &Connection, replay: &mut Replay) -> LibraryResult<()> {
+    if !replay.id.starts_with("h16-") { return Ok(()); }
+    let Some((legacy, _)) = replay.id.rsplit_once('-') else { return Ok(()) };
+    if legacy == "h16" { return Ok(()); }
+    let mut select = db.prepare_cached(
+        "SELECT g.native_id, CASE WHEN g.native_id IS NULL THEN h.replay END
+         FROM hands h LEFT JOIN gg_legacy_ids g ON g.hand_id=h.id WHERE h.id=?1"
+    )?;
+    let mut rows = select.query([legacy])?;
+    let Some(row) = rows.next()? else { return Ok(()) };
+    if let Some(native) = row.get::<_, Option<String>>(0)? {
+        if native == replay.id { replay.id = legacy.to_owned(); }
+        return Ok(());
+    }
+    let mut old: Replay = match row.get_ref(1)? {
+        ValueRef::Text(json) => serde_json::from_slice(json)?,
+        ValueRef::Blob(block) => decode_replay(block)?,
+        _ => return Err("Formato de repetición desconocido.".into()),
+    };
+    old.id.clone_from(&replay.id);
+    if old == *replay {
+        db.prepare_cached("INSERT INTO gg_legacy_ids(hand_id,native_id) VALUES(?1,?2)")?
+            .execute(params![legacy, replay.id])?;
+        replay.id = legacy.to_owned();
+    }
+    Ok(())
+}
+
 fn store_hand(
     db: &rusqlite::Transaction<'_>,
     statement: &mut rusqlite::Statement<'_>,
     counts: &mut ImportCounts,
-    hand: FinishedHand,
+    mut hand: FinishedHand,
     sessions: &mut bool,
 ) -> LibraryResult<()> {
+    resolve_gg_id(db, &mut hand.replay)?;
     let replay = &hand.replay;
     let json = serde_json::to_vec(replay)?;
     if json.len() > MAX_REPLAY_BYTES {
@@ -516,6 +672,7 @@ fn store_hand(
     }
     if inserted != 0 {
         hand.study.store(db, &replay.id)?;
+        Spot::of(replay).store(db, &replay.id)?;
         hand.allin.store(db, &replay.id)?;
         analisis::recalculo::store_extras(db, &replay.id, &hand.extras)?;
         if let Some(entry) = &hand.tournament {
@@ -530,6 +687,7 @@ fn store_hand(
             *sessions = true;
         }
         hand.allin.store(db, &replay.id)?;
+        Spot::of(replay).store(db, &replay.id)?;
         analisis::recalculo::store_extras(db, &replay.id, &hand.extras)?;
         db.prepare_cached("DELETE FROM derived_kept WHERE hand_id=?1")?.execute([&replay.id])?;
         if let Some(entry) = &hand.tournament {

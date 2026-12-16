@@ -13,14 +13,13 @@ Elegir esta página|Select this page|Selecionar esta página|Diese Seite auswäh
 Quitar esta página|Deselect this page|Desmarcar esta página|Diese Seite abwählen|取消选择此页|Снять выбор со страницы
 Vaciar selección|Clear selection|Limpar seleção|Auswahl leeren|清空选择|Снять выбор
 Reproducir {0} manos elegidas|Replay {0} selected hands|Reproduzir {0} mãos selecionadas|{0} ausgewählte Hände abspielen|回放所选的 {0} 手牌|Воспроизвести выбранные раздачи ({0})
-{0} manos elegidas|{0} selected hands|{0} mãos selecionadas|{0} ausgewählte Hände|已选择 {0} 手牌|Выбрано раздач: {0}
 {0} manos|{0} hands|{0} mãos|{0} Hände|{0} 手牌|Раздач: {0}
 Puedes elegir hasta 2.000 manos. Para revisar toda una sesión usa «Reproducir sesión».|Select up to 2,000 hands. To review a whole session choose Replay session.|Selecione até 2.000 mãos. Para rever uma sessão inteira, use Reproduzir sessão.|Bis zu 2.000 Hände sind auswählbar. Für die ganze Session wähle Session abspielen.|最多可选 2,000 手牌。要查看整场，请选择回放本次牌局。|Можно выбрать до 2 000 раздач. Для просмотра всей сессии нажмите «Воспроизвести сессию».
 `);
 
 // La biblioteca devuelve el filtro de una sesión con todos sus campos, también los vacíos.
 function tidyFilter(value) {
-  return Object.fromEntries(Object.entries(value ?? {}).filter(([, item]) => item != null && item !== "" && item !== false
+  return Object.fromEntries(Object.entries(value ?? {}).filter(([key, item]) => item != null && item !== "" && (item !== false || key==="threeBetPot")
     && !(Array.isArray(item) && !item.length)
     && !(typeof item === "object" && !Array.isArray(item) && !Object.keys(item).length)));
 }

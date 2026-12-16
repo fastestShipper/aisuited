@@ -72,6 +72,8 @@ html[data-tono="claro"] {
     --vd-tinte-denso: color-mix(in oklab, var(--mv-cristal), var(--dialog-bg) 56%);
     --vd-texto-2: color-mix(in oklab, var(--text) 76%, transparent);
     --vd-luz-vidrio: color-mix(in oklab, var(--accent) 34%, rgb(255 255 255 / .1));
+    /* Con tinta clara (acento oscuro), la luz del botón oscurece: el texto conserva su contraste. */
+    --vd-luz: color-mix(in oklab, var(--accent-luz) 30%, transparent);
   }
   html[data-tono="claro"] {
     --mv-cristal: color-mix(in oklab, var(--surface-solid) 72%, transparent);
@@ -81,6 +83,7 @@ html[data-tono="claro"] {
     --vd-tinte-panel: color-mix(in oklab, var(--mv-cristal), transparent 16%);
     --vd-texto-2: color-mix(in oklab, var(--text) 68%, transparent);
     --vd-luz-vidrio: color-mix(in oklab, var(--accent) 20%, transparent);
+    --vd-luz: color-mix(in oklab, var(--accent-luz) 50%, transparent);
   }
 }
 /* Resorte de verdad (amortiguado, con un rebote corto) donde existe linear(). */

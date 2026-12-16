@@ -17,7 +17,6 @@ La personalización está apagada (modo seguro).|Customization is off (safe mode
 {0} temas · {1} reglas · {2} estilos · {3} scripts|{0} themes · {1} rules · {2} styles · {3} scripts|{0} temas · {1} regras · {2} estilos · {3} scripts|{0} Designs · {1} Regeln · {2} Stile · {3} Skripte|{0} 个主题 · {1} 条规则 · {2} 个样式 · {3} 个脚本|Темы: {0} · правила: {1} · стили: {2} · скрипты: {3}
 Acciones de tus scripts|Actions from your scripts|Ações dos seus scripts|Aktionen deiner Skripte|脚本操作|Действия ваших скриптов
 Archivos omitidos|Skipped files|Arquivos ignorados|Übersprungene Dateien|已跳过的文件|Пропущенные файлы
-De tu carpeta de personalización|From your customization folder|Da sua pasta de personalização|Aus deinem Anpassungsordner|来自你的个性化文件夹|Из вашей папки настроек
 No se pudo cargar.|Could not load.|Não foi possível carregar.|Konnte nicht geladen werden.|无法加载。|Не удалось загрузить.
 `);
 

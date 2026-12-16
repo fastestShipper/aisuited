@@ -173,8 +173,18 @@ class Session:
             self.ui.read("""const el = document.querySelector('#locale'); el.value='es';
                            el.dispatchEvent(new Event('change', {bubbles:true}));""")
             wait_for("interfaz en español", lambda: self.ui.read("return document.documentElement.lang") == "es")
-            if self.ui.visible("#help-dialog[open]"):
-                self.ui.click("#btn-help-close")
+            # Al cambiar el idioma la ayuda puede cerrarse sola entre la lectura y el clic:
+            # se cierra solo si sigue abierta y se espera a que quede cerrada.
+            def help_closed():
+                if not self.ui.visible("#help-dialog[open]"):
+                    return True
+                try:
+                    self.ui.driver.click("#btn-help-close")
+                except AssertionError:
+                    pass
+                return not self.ui.visible("#help-dialog[open]")
+
+            wait_for("ayuda cerrada", help_closed)
         self.graphite = self.theme_state()
         if self.lite:
             check(self.graphite["theme"] == "inkpaper", f"aiSuited Lite debe abrir en Ultra Light: {self.graphite}")

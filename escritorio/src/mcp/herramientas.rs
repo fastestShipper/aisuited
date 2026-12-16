@@ -41,10 +41,10 @@ static HERRAMIENTAS: &[Herramienta] = &[
         titulo: "Catálogo de estadísticas y filtros",
         descripcion: "Las 50 estadísticas con su definición, los campos de filtro con sus valores, los \
                       códigos de acción por calle, los filtros oficiales y ejemplos de reglas. Consúltala \
-                      antes de armar un filtro.",
+                      antes de armar un filtro. Con guia=escenarios devuelve el SKILL.md en su lugar.",
         escribe: false,
         destructiva: false,
-        esquema: sin_argumentos,
+        esquema: || objeto(json!({"guia": {"type":"string","enum":["escenarios"]}}), &[]),
         ejecutar: catalogo,
     },
     Herramienta {
@@ -126,10 +126,10 @@ static HERRAMIENTAS: &[Herramienta] = &[
         titulo: "Filtros y estadísticas guardados",
         descripcion: "Los filtros oficiales, las reglas propias del jugador (filtros y estadísticas) y las \
                       de su carpeta de personalización, con su id para usarlas o combinarlas. Las de la \
-                      carpeta se cambian en su archivo.",
+                      carpeta se cambian en su archivo. Usa buscar para filtrar por nombre, autor o condición.",
         escribe: false,
         destructiva: false,
-        esquema: sin_argumentos,
+        esquema: || objeto(json!({"buscar":{"type":"string","maxLength":180}}), &[]),
         ejecutar: listar_reglas,
     },
     Herramienta {
@@ -616,7 +616,13 @@ fn estado(s: &mut Servidor, _: &Value) -> Result<Value, String> {
     Ok(salida)
 }
 
-fn catalogo(_: &mut Servidor, _: &Value) -> Result<Value, String> {
+fn catalogo(_: &mut Servidor, args: &Value) -> Result<Value, String> {
+    if let Some(guia) = args.get("guia") {
+        if guia != "escenarios" {
+            return Err("Guía desconocida.".into());
+        }
+        return Ok(json!({"uri":super::URI_ESCENARIOS, "markdown":super::GUIA_ESCENARIOS}));
+    }
     let estadisticas: Vec<Value> = stat_catalog()
         .into_iter()
         .map(|m| {
@@ -650,6 +656,10 @@ fn catalogo(_: &mut Servidor, _: &Value) -> Result<Value, String> {
             "stat": "Id de una estadística oficial; con sample elige sus casos u oportunidades.",
             "sample": "cases u opportunities. Exige stat.",
             "streetActions": "Objeto calle → secuencia propia que la calle contiene. Ej.: {\"flop\":\"xc\",\"turn\":\"xr\"}.",
+            "namedPko": "true selecciona nombres de torneo con PKO, Progressive KO o Progressive Knockout.",
+            "stackBb": "[mínimo, máximo] en bb enteras, inclusive. Pila propia inicial, no efectiva.",
+            "potMinBb": "Bote final mínimo en bb enteras antes del reparto.",
+            "threeBetPot": "Dos subidas preflop exactamente. false excluye esos botes.",
             "riverCallLost": "true: pagué una apuesta en el river y perdí.",
             "outcome": "won, lost o even.",
             "startingHand": "Mano inicial: AA, AKs, AKo… Para varias, usa any.",
@@ -967,7 +977,20 @@ fn listar_torneos(s: &mut Servidor, _: &Value) -> Result<Value, String> {
     Ok(json!({ "torneos": torneos }))
 }
 
-fn listar_reglas(s: &mut Servidor, _: &Value) -> Result<Value, String> {
+fn texto_busqueda(texto: &str) -> String {
+    texto.to_lowercase().chars().map(|c| match c {
+        'á'|'ã'|'â'|'à' => 'a', 'é'|'ê' => 'e', 'í' => 'i',
+        'ó'|'ô'|'õ' => 'o', 'ú'|'ü' => 'u', 'ñ' => 'n', 'ç' => 'c',
+        c if c.is_alphanumeric() => c,
+        _ => ' ',
+    }).collect()
+}
+
+fn listar_reglas(s: &mut Servidor, args: &Value) -> Result<Value, String> {
+    let texto = texto_opcional(args, "buscar")?.unwrap_or_default();
+    if texto.chars().count() > 180 {
+        return Err("La búsqueda admite hasta 180 caracteres.".into());
+    }
     let carpeta = s.origen.personalizacion();
     let (de_la_carpeta, avisos) = reglas::de_la_carpeta(carpeta.as_deref());
     let preferencias = reglas::preferencias(s.biblioteca()?)?;
@@ -979,14 +1002,29 @@ fn listar_reglas(s: &mut Servidor, _: &Value) -> Result<Value, String> {
         .into_iter()
         .map(|(id, nombre, filtro)| json!({ "id": id, "kind": "filter", "name": nombre, "filter": filtro }))
         .collect();
-    Ok(json!({
+    let mut lista = json!({
         "oficiales": oficiales,
         "propias": propias,
         "deLaCarpeta": de_la_carpeta,
         "carpeta": carpeta.map(|c| c.display().to_string()),
         "avisosDeLaCarpeta": avisos,
         "enResumen": reglas::en_resumen(&preferencias),
-    }))
+    });
+    if !texto.trim().is_empty() {
+        let consulta = texto_busqueda(texto);
+        let terms: Vec<_> = consulta.split_whitespace().collect();
+        for grupo in ["oficiales","propias","deLaCarpeta"] {
+            if let Some(reglas) = lista[grupo].as_array_mut() {
+                reglas.retain(|r| {
+                    let contenido: Vec<_> = ["name","author","description","filter","base","event"]
+                        .iter().filter_map(|key| r.get(*key)).map(Value::to_string).collect();
+                    let indice = texto_busqueda(&contenido.join(" "));
+                    !terms.is_empty() && terms.iter().all(|t| indice.contains(t))
+                });
+            }
+        }
+    }
+    Ok(lista)
 }
 
 /// Expande ids de reglas dentro de la definición y la valida como la aplicación.

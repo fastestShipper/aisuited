@@ -80,7 +80,22 @@
       area.replaceChildren();
       // El id es el término en inglés: «variance» también encuentra «Variância».
       const visible = content.filter(row => norm(row.title + " " + String(row.id).replace(/-/g, " ") + " " + (row.text || "")).includes(norm(query)));
-      if (!visible.length) node("p", words()[6], area);
+      // El glosario también funciona fuera del escritorio, sin una biblioteca.
+      const scenarios = section === "glosario" && typeof escenariosBuscados === "function"
+        ? escenariosBuscados(query) : [];
+      if (scenarios.length) {
+        const openScenarios = () => { dialog.close(); abrirEscenarios(query); };
+        button(tr("Buscar escenarios")+" · "+scenarios.length, openScenarios, area);
+        if (query.trim()) {
+          const found = node("ul", undefined, area);
+          found.className="lectura-lista";
+          for (const r of scenarios.slice(0,3)) {
+            button(r.name, () => { dialog.close(); revisarEscenario(r, () => abrirEscenarios(query)); },
+              node("li", undefined, found));
+          }
+        }
+      }
+      if (!visible.length && !scenarios.length) node("p", words()[6], area);
       const items = node("ul", undefined, area);
       items.className = "lectura-lista";
       for (const row of visible.slice(0, size)) {
@@ -107,6 +122,8 @@
       node("footer", row.source + " · 2026-12-08", body);
     } else if (section === "glosario") {
       if (["pot-odds","equity","spr","outs"].includes(row.id)) button(words()[2], () => open("math/" + row.id), body);
+      if (typeof escenariosBuscados === "function" && escenariosBuscados(row.title).length)
+        button(tr("Buscar escenarios"), () => { dialog.close(); abrirEscenarios(row.title); }, body);
       node("footer", footer, body);
     }
     title.focus();

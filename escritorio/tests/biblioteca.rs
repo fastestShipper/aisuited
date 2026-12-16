@@ -12,6 +12,88 @@ const UNKNOWN: &str = "Tournament #8002, Demo, Hold'em No Limit\nBuy-in: $5+$0.5
 const ZERO: &str = "Tournament #8003, Demo, Hold'em No Limit\nBuy-in: $5+$0.50\n300 Players\n180th : Hero, $0\nYou finished in 180th place.\n";
 
 #[test]
+fn distingue_pko_identificados_de_otros_torneos_con_bounty() {
+    let dir = tempfile::tempdir().unwrap();
+    let mut db = Library::open(&dir.path().join("pko.sqlite")).unwrap();
+    let muestra = include_str!("fixtures/matriz-gg.txt").split("\nPoker Hand").next().unwrap();
+    let filtro = serde_json::from_value(json!({"namedPko":true})).unwrap();
+    for (i, (nombre, total)) in [("Mystery Bounty", 0), ("PKO", 1), ("Progressive Knockout", 2), ("KO", 2)].iter().enumerate() {
+        let p = dir.path().join(format!("t{i}.txt"));
+        let texto = muestra.replace("Daily Practice", nombre)
+            .replace("5000000101", &(5000000101_u64+i as u64).to_string())
+            .replace("300000001", &(300000001+i).to_string());
+        fs::write(&p, texto).unwrap();
+        assert_eq!(db.import_paths(&[p]).unwrap().added, 1);
+        assert_eq!(db.study_count(&filtro).unwrap(), *total, "{nombre}");
+    }
+}
+
+#[test]
+fn seleccion_por_pila_bote_y_subidas() {
+    let dir = tempfile::tempdir().unwrap();
+    let mut db = Library::open(&dir.path().join("test.sqlite")).unwrap();
+    let p = dir.path().join("gg.txt");
+    fs::write(&p, include_str!("fixtures/gg-cash-nlhe-plo4.txt").split("\nPoker Hand").next().unwrap()).unwrap();
+    assert_eq!(db.import_paths(&[p]).unwrap().added, 1);
+    let contar = |valor| db.study_count(&serde_json::from_value(valor).unwrap()).unwrap();
+    assert_eq!(contar(json!({"stackBb":[100,100],"potMinBb":5,"threeBetPot":false})), 1);
+    for f in [json!({"stackBb":[1,99]}), json!({"potMinBb":201}), json!({"threeBetPot":true})] {
+        assert_eq!(contar(f), 0);
+    }
+}
+
+// Los filtros de pila, bote y bote 3bet leen `hand_spot`; una mano de una biblioteca anterior,
+// aún sin su fila, lee su repetición. Los dos caminos y el recálculo por lotes dan lo mismo.
+#[test]
+fn pila_bote_y_subidas_guardados_coinciden_con_la_repeticion() {
+    let dir = tempfile::tempdir().unwrap();
+    let path = dir.path().join("spot.sqlite");
+    let manos = dir.path().join("manos");
+    fs::create_dir(&manos).unwrap();
+    for (name, text) in [
+        ("gg.txt", include_str!("fixtures/gg-cash-nlhe-plo4.txt")),
+        ("matriz-gg.txt", include_str!("fixtures/matriz-gg.txt")),
+        ("matriz-omaha.txt", include_str!("fixtures/matriz-omaha.txt")),
+        ("montos.txt", include_str!("fixtures/montos.txt")),
+        ("pko.txt", include_str!("fixtures/pko-personal.txt")),
+        ("sesion.txt", HANDS),
+    ] {
+        fs::write(manos.join(name), text).unwrap();
+    }
+    let mut db = Library::open(&path).unwrap();
+    let total = db.import_paths(&[manos]).unwrap().added as u64;
+    let filas = |sql: &str| Connection::open(&path).unwrap().query_row(sql, [], |r| r.get::<_, i64>(0)).unwrap() as u64;
+    assert_eq!(filas("SELECT COUNT(*) FROM hand_spot"), total);
+    let filtros = [
+        json!({"stackBb":[1,100000]}), json!({"stackBb":[0,40]}), json!({"stackBb":[41,99]}),
+        json!({"stackBb":[100,100]}), json!({"stackBb":[101,100000]}), json!({"potMinBb":1}),
+        json!({"potMinBb":5}), json!({"potMinBb":20}), json!({"potMinBb":200}),
+        json!({"threeBetPot":true}), json!({"threeBetPot":false}),
+        json!({"stackBb":[20,150],"potMinBb":5,"threeBetPot":false}),
+        json!({"exclude":[{"threeBetPot":false}]}), json!({"exclude":[{"stackBb":[1,100000]}]}),
+        json!({"any":[{"potMinBb":50},{"threeBetPot":true}],"game":"NLHE"}),
+    ];
+    let contar = |db: &Library| filtros.iter()
+        .map(|f| db.study_count(&serde_json::from_value::<StudyFilter>(f.clone()).unwrap()).unwrap())
+        .collect::<Vec<_>>();
+    let guardado = contar(&db);
+    assert_eq!(guardado, [14, 3, 2, 9, 0, 14, 13, 3, 0, 2, 12, 10, 2, 0, 2]);
+    // Como una biblioteca de la 0.3.2: sin filas ni versión del componente.
+    drop(db);
+    Connection::open(&path).unwrap().execute_batch(
+        "DELETE FROM hand_spot; DELETE FROM library_migrations WHERE name GLOB 'spot-*';").unwrap();
+    let mut db = Library::open(&path).unwrap();
+    let status = db.recalc_status().unwrap();
+    assert_eq!((status.pending, status.total, status.component.as_deref()), (true, total, Some("spot")));
+    assert_eq!(contar(&db), guardado);
+    let status = db.recalc_all().unwrap();
+    assert_eq!((status.pending, status.done, status.updated, status.component), (false, total, 0, None));
+    assert_eq!(filas("SELECT COUNT(*) FROM hand_spot"), total);
+    assert_eq!(contar(&db), guardado);
+    assert_eq!(filas("SELECT COUNT(*) FROM library_migrations WHERE name='spot-1'"), 1);
+}
+
+#[test]
 fn folders_reopen_and_advance_only_after_completed_history() {
     let dir = tempfile::tempdir().unwrap();
     let root = dir.path().join("input");
@@ -118,6 +200,17 @@ fn backup_restores_preferences_mark_and_tournaments_in_another_installation() {
             .map(|s| (s.id, s.cases, s.opportunities)).collect::<Vec<_>>()
     };
     let older = dir.path().join("previa.sqlite3");
+    let sin_spot = "DROP TABLE hand_spot; DELETE FROM library_migrations WHERE name GLOB 'spot-*';";
+    fs::copy(&backup.file, &older).unwrap();
+    Connection::open(&older).unwrap().execute_batch(&format!("DROP TABLE gg_legacy_ids; {sin_spot}")).unwrap();
+    assert_eq!(second.restore_from(&older).unwrap().hands, 4);
+    // Una copia de una compilación de prueba de la 0.3.3, sin la pila y el bote de cada mano.
+    fs::copy(&backup.file, &older).unwrap();
+    Connection::open(&older).unwrap().execute_batch(sin_spot).unwrap();
+    assert_eq!(second.restore_from(&older).unwrap().hands, 4);
+    assert_eq!(second.recalc_status().unwrap().component.as_deref(), Some("spot"));
+    assert_eq!(second.recalc_all().unwrap().done, 4);
+    assert_eq!(stats(&second), stats(&first));
     for change in [
         "DROP TABLE library_migrations;",
         "DELETE FROM library_migrations WHERE name GLOB 'definiciones-*';",
@@ -126,7 +219,7 @@ fn backup_restores_preferences_mark_and_tournaments_in_another_installation() {
         Connection::open(&older)
             .unwrap()
             .execute_batch(&format!(
-                "DROP TABLE hand_extras; DROP TABLE derived_progress; DROP TABLE derived_kept; {change}"
+                "DROP TABLE gg_legacy_ids; {sin_spot} DROP TABLE hand_extras; DROP TABLE derived_progress; DROP TABLE derived_kept; {change}"
             ))
             .unwrap();
         assert_eq!(second.restore_from(&older).unwrap().hands, 4, "{change}");
@@ -450,5 +543,50 @@ fn automatic_backups_keep_the_latest_fourteen_and_never_touch_other_copies() {
     assert!(lib.backup_status().unwrap().last_file.is_some_and(|f| Path::new(&f).exists()));
     for other in ["aiSuited-manual-1.sqlite3", "aiSuited-antes-de-restaurar-2.sqlite3", "notas.txt", "aiSuited-auto-x-1.sqlite3"] {
         assert!(names.iter().any(|n| n == other), "{other}");
+    }
+}
+
+#[test]
+fn resumen_parcial_no_rebaja_reentradas_ni_bounties() {
+    let parcial = PKO.lines().take(6).collect::<Vec<_>>().join("\n");
+    for orden in [[PKO, &parcial], [&parcial, PKO]] {
+        let dir = tempfile::tempdir().unwrap();
+        let mut db = Library::open(&dir.path().join("test.sqlite")).unwrap();
+        let p = dir.path().join("summary.txt");
+        for texto in orden {
+            fs::write(&p, texto).unwrap();
+            db.import_paths(std::slice::from_ref(&p)).unwrap();
+        }
+        let t = db.tournament_report().unwrap().pop().unwrap();
+        assert_eq!((t.entries, t.investment, t.returned, t.bounty),
+            (Some(2), Some(22.0), Some(202.5), Some(42.5)));
+    }
+}
+
+#[test]
+fn prefijos_gg_separan_manos_y_respetan_marcas_anteriores() {
+    let cash = include_str!("fixtures/gg-cash-nlhe-plo4.txt").split("\nPoker Hand").next().unwrap();
+    let mtt = include_str!("fixtures/matriz-gg.txt").split("\nPoker Hand").next().unwrap()
+        .replace("TM5000000101", "TM98040001");
+    for antigua in [false, true] {
+        let dir = tempfile::tempdir().unwrap();
+        let mut db = Library::open(&dir.path().join("test.sqlite")).unwrap();
+        let p = dir.path().join("gg.txt");
+        let importar = |texto: &str, db: &mut Library| {
+            fs::write(&p, texto).unwrap();
+            db.import_paths(std::slice::from_ref(&p)).unwrap().added
+        };
+        if antigua {
+            assert_eq!(importar(&cash.replace("#RC", "#"), &mut db), 1);
+            db.save_mark(&format!("h16-{:x}", 98040001), 1).unwrap();
+        }
+        assert_eq!(importar(&mtt, &mut db), 1);
+        assert_eq!(importar(cash, &mut db), usize::from(!antigua));
+        assert_eq!(importar(cash, &mut db) + importar(&mtt, &mut db), 0);
+        assert_eq!(db.list_hands(false, None, None).unwrap().len(), 2);
+        assert_eq!(db.tournament_report().unwrap().len(), 1);
+        if antigua {
+            assert!(db.get_hand(&format!("h16-{:x}", 98040001)).is_ok());
+        }
     }
 }

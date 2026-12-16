@@ -19,21 +19,25 @@
 //!
 //! El mecanismo sirve para otros datos derivados: cada componente tiene nombre y versión
 //! (`COMPONENTES`), su fila `nombre-N` en `library_migrations`, su propio avance y su función
-//! por mano.
+//! por mano. El componente `spot` llena `hand_spot` (pila, bote y subidas preflop de cada mano,
+//! ver `crate::library::Spot`) en las bibliotecas de antes de la 0.3.3; mientras tanto, los
+//! filtros leen la repetición de las manos que aún no tienen su fila.
 use std::time::{Duration, Instant};
 
 use rusqlite::{Connection, OptionalExtension, Transaction, TransactionBehavior, params, types::ValueRef};
 use serde::Serialize;
 
 use super::{FACT_COLUMNS, Facts, Upsert, builtins, catalog, sesiones};
-use crate::library::{Library, LibraryResult};
+use crate::library::{Library, LibraryResult, Spot};
 use crate::reconstruir::{Extras, candidatos_antiguos, reconstruir};
 use crate::replay::Replay;
 
 /// Nombre del componente de las definiciones de las estadísticas.
 pub(crate) const DEFINICIONES: &str = "definiciones";
+/// Nombre del componente de `hand_spot`.
+pub(crate) const SPOT: &str = "spot";
 /// Componentes versionados y su versión actual.
-const COMPONENTES: &[(&str, u32)] = &[(DEFINICIONES, builtins::VERSION_DEFINICIONES)];
+const COMPONENTES: &[(&str, u32)] = &[(DEFINICIONES, builtins::VERSION_DEFINICIONES), (SPOT, 1)];
 /// Manos leídas por consulta dentro de un lote.
 const FILAS: i64 = 512;
 const MAX_EXTRAS_BYTES: usize = 1 << 20;
@@ -52,6 +56,10 @@ pub(crate) fn init(db: &Connection) -> LibraryResult<()> {
         CREATE TABLE IF NOT EXISTS derived_kept(
             hand_id TEXT PRIMARY KEY REFERENCES hands(id) ON DELETE CASCADE,
             definitions INTEGER NOT NULL, reason TEXT NOT NULL
+        ) WITHOUT ROWID;
+        CREATE TABLE IF NOT EXISTS hand_spot(
+            hand_id TEXT PRIMARY KEY REFERENCES hands(id) ON DELETE CASCADE,
+            hero_stack REAL, pot REAL, preflop_raises INTEGER NOT NULL
         ) WITHOUT ROWID;",
     )?;
     if !COMPONENTES.iter().all(|&(name, current)| up_to_date(db, name, current).unwrap_or(false)) {
@@ -162,7 +170,7 @@ pub(crate) fn bb_supuesta(data: ValueRef<'_>) -> bool {
     matches!(data, ValueRef::Blob(block) if decode_extras(block).is_some_and(|extras| extras.bb_supuesta))
 }
 
-fn decode_extras(block: &[u8]) -> Option<Extras> {
+pub(crate) fn decode_extras(block: &[u8]) -> Option<Extras> {
     let (header, _) = block.split_first_chunk::<4>()?;
     if usize::try_from(u32::from_le_bytes(*header)).ok()? > MAX_EXTRAS_BYTES {
         return None;
@@ -195,6 +203,9 @@ pub struct RecalcStatus {
     pub kept: u64,
     /// Versión de las definiciones con que está calculada la biblioteca.
     pub version: u32,
+    /// El componente de la pasada en curso (`definiciones` o `spot`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub component: Option<String>,
 }
 
 /// Lo que se hizo con una mano en el recálculo.
@@ -307,11 +318,20 @@ impl Library {
             drop(tx);
             return self.recalc_status();
         };
-        // Cada componente tiene su pasada; hoy solo existe el de las definiciones. Otro
-        // componente añade aquí su propia función por lote.
-        debug_assert_eq!(progress.component, DEFINICIONES);
+        // Cada componente tiene su pasada y su función por lote.
+        let spot = progress.component == SPOT;
+        debug_assert!(spot || progress.component == DEFINICIONES);
         let library_version = stored_version(&tx, DEFINICIONES)?.unwrap_or(0);
         let finished = loop {
+            if spot {
+                if spot_batch(&tx, &mut progress, filas)? {
+                    break true;
+                }
+                if start.elapsed() >= budget {
+                    break false;
+                }
+                continue;
+            }
             let mut rows = Vec::new();
             {
                 let mut q = tx.prepare_cached(&format!(
@@ -402,6 +422,28 @@ impl Library {
     }
 }
 
+/// Un lote de la pasada que llena `hand_spot`. Devuelve si ya no quedan manos.
+fn spot_batch(tx: &Transaction<'_>, progress: &mut Progress, filas: i64) -> LibraryResult<bool> {
+    let mut rows = Vec::new();
+    {
+        let mut q = tx.prepare_cached("SELECT id,replay FROM hands WHERE id>?1 ORDER BY id LIMIT ?2")?;
+        let mut result = q.query(params![progress.cursor, filas])?;
+        while let Some(row) = result.next()? {
+            rows.push((row.get::<_, String>(0)?, decode_replay(row.get_ref(1)?)));
+        }
+    }
+    let Some((last, _)) = rows.last() else { return Ok(true) };
+    progress.cursor.clone_from(last);
+    for (id, replay) in &rows {
+        // Una repetición ilegible queda sin fila: el filtro la lee como antes.
+        if let Some(replay) = replay {
+            Spot::of(replay).store(tx, id)?;
+        }
+    }
+    progress.done += i64::try_from(rows.len())?;
+    Ok(false)
+}
+
 fn status(db: &Connection) -> LibraryResult<RecalcStatus> {
     let version = stored_version(db, DEFINICIONES)?.unwrap_or(0);
     let kept: i64 = db.query_row(
@@ -416,6 +458,7 @@ fn status(db: &Connection) -> LibraryResult<RecalcStatus> {
         updated: u64::try_from(updated)?,
         kept: u64::try_from(kept)?,
         version,
+        component: progress.map(|p| p.component),
     })
 }
 

@@ -15,7 +15,36 @@ aiSuited viene en dos versiones, y cada una se instala por separado: **aiSuited*
 
 Los comandos comprueban la suma SHA-256 antes de instalar y no piden permisos de administrador.
 
-## aiSuited 0.3.2
+## Buscar en tus manos
+
+En **Resumen**, escribe «Muéstrame las manos donde pagué en el river y perdí.» o toca uno de los ejemplos. Con la biblioteca vacía, **Abrir cuatro manos de ejemplo** usa la muestra temporal incluida. La búsqueda lee las manos terminadas de todo el perfil local. Comprueba las condiciones y el recuento antes de elegir **Ver manos**. Puedes corregir la frase, editar el filtro o acotar la última consulta con «Ahora solo NLHE».
+
+En **Resumen → Escenarios** puedes buscar por nombre, autor o condiciones y probar las 46 frases del [glosario en español](GLOSARIO.md). Después de buscar, elige **Guardar escenario** para reutilizar el filtro o **Compartir escenario** para copiarlo. Revisa el nombre y las fechas antes de enviarlo. El texto incluye las condiciones y el nombre, sin manos ni resultados. Quien lo reciba puede pegarlo en **Importar escenario**, revisar cuántas manos coinciden en su biblioteca y guardarlo incluso si todavía no tiene manos.
+
+| Para revisar | Prueba con |
+|---|---|
+| Aperturas | «Mis opens desde el botón en MTT», «RFI HJ 20–30bb» |
+| Guerra de ciegas | «SB da walk», «Completé la ciega chica», «Defendí BB contra BTN entre 20 y 40 ciegas» |
+| Resubidas | «Hice 3bet con AKo», «Pagué el 3bet con damas», «Fold vs 3b desde CO» |
+| Juego después del flop | «Fold BB vs c-bet flop», «Probe bet turn», «3bet pot, x/c flop y x/r turn» |
+
+«BB vs BTN» incluye todas tus respuestas a la apertura del botón cuando la acción llega limpia a la ciega grande. «Defendí BB vs BTN» exige que hayas pagado o resubido. HJ se muestra como MP2 y LJ como MP1. «30bb» significa exactamente 30 ciegas iniciales. Para abarcar una muestra más amplia, escribe un intervalo como «20–40bb».
+
+La búsqueda se ejecuta en tu equipo y no usa IA, agente, conexión ni cuenta. Es una gramática fija para las frases y la jerga del [glosario](GLOSARIO.md) y sus combinaciones. El español tiene el vocabulario más amplio y los acentos son opcionales. También funcionan términos comunes de poker en inglés, como «Show me hands where I called on the river and lost», y un conjunto limitado de palabras en portugués, como «Paguei no river e perdi». Los meses con año («enero 2026») solo se leen en español. No entiende frases en alemán, chino ni ruso: en esos idiomas de la interfaz, la aplicación sugiere abreviaturas cortas en inglés, como «call river lost».
+
+No es conversación libre. No deduce el stack efectivo, la burbuja, el ICM, la textura de la mesa ni los tamaños de apuesta. Si queda una palabra o condición sin reconocer, la búsqueda no aplica ningún filtro, muestra qué palabras no entendió y ofrece **Crear filtro**. Las negaciones como «no» o «nunca» y las combinaciones sin soporte tampoco aplican filtro y piden revisar las condiciones. Excluir botes 3bet sí se admite, como en «BB 20-40bb sin botes 3bet». El stack es el tuyo al inicio, el bote mínimo se mide antes del reparto y PKO exige un nombre de torneo identificado como progresivo.
+
+## Compartir una decisión
+
+Abre una mano terminada en **Replayer → Compartir mano**. En **Contenido**, elige una decisión para preguntar «¿Qué harías tú?» con todas las acciones anteriores. Tu respuesta, las cartas que faltan por salir y el desenlace quedan ocultos. Con **Mano completa con resultado** se incluyen también las acciones posteriores y el reparto. Ambas vistas muestran tus cartas. Se omiten nombres, identificadores, notas y cartas privadas de los demás.
+
+Elige el diseño en la vista previa. **Clásico** destaca las cartas y los importes. **Mesa** sitúa tu asiento abajo en dorado, marca el botón con una D y muestra la posición, las fichas restantes y los aportes de la calle. Los jugadores retirados aparecen atenuados. En mesas de más de doce jugadores, la vista compacta identifica las posiciones y conserva el detalle en el historial. La aplicación recuerda el último diseño de cada perfil. Cambiarlo conserva la decisión, el tamaño y la unidad.
+
+La cabecera muestra modalidad, jugadores, tamaño de mesa, nivel, ciegas y ante según los datos disponibles. Debajo de las cartas aparecen los stacks iniciales por posición, los aportes y la secuencia de cada calle con su bote de entrada. Una subida indica el total alcanzado en la calle. Un call indica el importe añadido. Los antes iguales de toda la mesa se agrupan por cantidad de jugadores. Puedes elegir entre ciegas grandes e importes originales. Si falta una ciega fiable se usan los importes originales.
+
+Elige Instagram Stories (vertical), WhatsApp y Discord (cuadrado) o X (horizontal). Son formatos sugeridos. La acción larga se reparte en imágenes numeradas que puedes recorrer con **Anterior** y **Siguiente**. El menú del sistema permite compartir toda la serie o una imagen según el dispositivo. **Guardar todos los PNG** crea una carpeta nueva en el lugar que elijas. También puedes copiar la imagen visible o usar **Mostrar en carpeta** tras guardar. aiSuited genera los archivos localmente y no accede a tus cuentas.
+
+## aiSuited 0.3.3
 
 Por decisión de Ewald, la aplicación y el conector MCP ya no consultan qué programas están abiertos. [Historial de cambios](CHANGELOG.md).
 
@@ -70,6 +99,8 @@ Desde un AppImage, `instalar` y `config` apuntan al archivo `.AppImage`. Si lo m
 - **Solo local.** Habla con el agente por stdio (entrada y salida estándar), no abre conexiones de red y lee la biblioteca del perfil activo. Lo que el agente lea de tu biblioteca lo trata el proveedor de ese agente.
 - **Escritura acotada.** Solo guarda filtros, estadísticas propias, marcas y notas. Con `--solo-lectura` no escribe nada. Si aiSuited está abierto, lo nuevo aparece al volver a su ventana.
 - **Juego limpio.** El conector usa la biblioteca local. Sirve para estudiar manos terminadas, nunca como ayuda en tiempo real.
+
+Para crear escenarios con un agente, pídele «Busca si ya tengo un filtro de calls perdidos en river en NLHE. Si falta, créalo y dime cuántas manos encuentra antes de guardarlo». La [guía para agentes](skills/aisuited-escenarios/SKILL.md) está incluida en el conector como recurso `aisuited://skills/aisuited-escenarios/SKILL.md`. Si el cliente solo admite herramientas, el agente puede pedirla a `catalogo` con `{"guia":"escenarios"}`. Para buscar por texto en las reglas usa `listar_reglas` con `{"buscar":"river NLHE"}`.
 
 Las instrucciones para agentes que quieran cambiar o mejorar aiSuited están en [AGENTS.md](AGENTS.md).
 

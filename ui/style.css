@@ -94,6 +94,8 @@
   --accent-hover: #2aa2ff;
   --accent-bright: #5cb8ff;     /* indicadores, trazos y texto de acento */
   --accent-ink: #04182b;        /* tinta sobre el acento: ≥ 4.5:1 */
+  --accent-luz: #ffffff;        /* luz sobre el acento (degradado y brillo del botón primario):
+                                   va al lado contrario de la tinta, así el texto no pierde contraste */
   --accent-text: #5cb8ff;
   --focus: #5cb8ff;
   --win: #4ad968;
@@ -429,11 +431,11 @@ button:disabled {
 }
 @supports (color: color-mix(in oklab, red, red)) {
   .primario:not(:disabled) {
-    background-image: linear-gradient(160deg, color-mix(in oklab, var(--accent) 84%, #fff), var(--accent) 58%);
+    background-image: linear-gradient(160deg, color-mix(in oklab, var(--accent) 84%, var(--accent-luz)), var(--accent) 58%);
     box-shadow: 0 8px 20px -8px color-mix(in oklab, var(--accent) 65%, transparent), inset 0 1px 0 #ffffff40;
   }
   .primario:hover:not(:disabled) {
-    background-image: linear-gradient(160deg, color-mix(in oklab, var(--accent) 76%, #fff), color-mix(in oklab, var(--accent) 94%, #fff) 70%);
+    background-image: linear-gradient(160deg, color-mix(in oklab, var(--accent) 76%, var(--accent-luz)), color-mix(in oklab, var(--accent) 94%, var(--accent-luz)) 70%);
     box-shadow: 0 10px 24px -8px color-mix(in oklab, var(--accent) 80%, transparent), inset 0 1px 0 #ffffff55;
   }
 }
@@ -2103,6 +2105,7 @@ html[data-theme="inkpaper"] {
   --accent-hover: #000;
   --accent-bright: #000;
   --accent-ink: #fff;
+  --accent-luz: #000;
   --accent-text: #000;
   --accent-soft: #fff;
   --accent-soft-2: #fff;
