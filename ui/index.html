@@ -27,6 +27,12 @@
   <script src="marcas.js" defer></script>
   <script src="pedido.js" defer></script>
   <script src="inicio.js" defer></script>
+  <link rel="stylesheet" href="preguntas.css">
+  <script src="consultas.js" defer></script>
+  <script src="escenarios.js" defer></script>
+  <script src="preguntas.js" defer></script>
+  <link rel="stylesheet" href="historia.css">
+  <script src="historia.js" defer></script>
   <script src="presentacion.js" defer></script>
   <link rel="stylesheet" href="estudio/lector.css">
   <script src="estudio/lector.js" defer></script>
@@ -143,6 +149,27 @@
 
         <!-- Resumen -->
         <section id="summary" class="view" data-view="resumen" aria-labelledby="view-title" tabindex="-1">
+          <div class="panel" id="ask">
+            <form id="ask-form" role="search">
+              <label for="ask-input">Busca en tus manos</label>
+              <input id="ask-input" type="search" maxlength="180" required autocomplete="off" spellcheck="false" placeholder="Escribe una jugada con tus palabras" aria-describedby="ask-examples">
+              <button type="submit" class="primario">Buscar</button>
+              <button type="button" id="ask-library" class="tonal"><svg class="ic" aria-hidden="true"><use href="#ic-filtro"/></svg><span>Escenarios</span></button>
+            </form>
+            <div id="ask-examples">
+              <span>Prueba con</span>
+              <button type="button" class="text-action">Pagué en el river y perdí</button>
+              <button type="button" class="text-action">BB vs BTN 20–40 bb</button>
+              <button type="button" class="text-action">Fold a la c-bet del flop</button>
+              <button type="button" class="text-action">AKs cash</button>
+            </div>
+            <div id="ask-empty">
+              <span>Tu biblioteca está vacía. Importa una sesión o prueba la búsqueda con manos de ejemplo.</span>
+              <button type="button" class="text-action" id="ask-sample">Abrir cuatro manos de ejemplo</button>
+            </div>
+            <div id="ask-matches"></div>
+            <div id="ask-result" role="status" aria-live="polite"></div>
+          </div>
           <div id="home-kpis" class="kpis" role="group" aria-label="Resultado">
             <div class="kpi" id="kpi-net"><span>Resultado neto</span><b>—</b><small></small></div>
             <div class="kpi" id="kpi-hands"><span>Manos</span><b>—</b><small></small></div>
@@ -303,6 +330,7 @@
           <header class="replayer-head">
             <h2 id="replayer-title" class="sr-only">Replayer</h2>
             <button type="button" class="text-link" data-go="manos"><span>Ver manos</span><svg class="ic" aria-hidden="true"><use href="#ic-chevron"/></svg></button>
+            <button type="button" class="tonal" id="btn-share-hand" disabled>Compartir mano</button>
             <p id="hand-meta" class="hand-meta" aria-live="polite"></p>
           </header>
           <div id="replayer-empty" class="vacio-bloque">

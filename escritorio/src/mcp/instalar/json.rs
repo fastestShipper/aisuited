@@ -278,6 +278,25 @@ pub(super) fn servidor(
             return datos.editar(&ruta, Some(campos));
         }
         for (clave, valor) in campos.as_object().expect("campos del conector") {
+            if clave == "args" && existente.get(clave).is_some() {
+                continue;
+            }
+            // opencode agrupa el ejecutable y los argumentos en una sola lista.
+            let mut comando;
+            let valor = if clave == "command" && valor.is_array() && existente.get(clave).is_some() {
+                let actual = existente[clave].as_array().ok_or("comando de opencode no reconocido")?;
+                if actual.get(1).and_then(Value::as_str) != Some("mcp") {
+                    return Err("comando de opencode personalizado; actualiza la ruta a mano".into());
+                }
+                if actual[0] == valor[0] {
+                    continue;
+                }
+                comando = existente[clave].clone();
+                comando[0] = valor[0].clone();
+                &comando
+            } else {
+                valor
+            };
             ruta.push(clave);
             nuevo = Documento::leer(&nuevo, jsonc)?.editar(&ruta, Some(valor))?;
             ruta.pop();

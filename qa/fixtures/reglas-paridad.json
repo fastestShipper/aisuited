@@ -1,6 +1,8 @@
 {
   "nota": "Reglas que el conector MCP (escritorio/src/mcp/reglas.rs) y la aplicación (ui/study.js, parseRule) deben aceptar o rechazar igual.",
   "validas": [
+    {"schema":"aiSuited.study-rule/v1","kind":"filter","name":"PKO identificado","filter":{"namedPko":true}},
+    {"schema":"aiSuited.study-rule/v1","kind":"filter","name":"Pila inicial","filter":{"stackBb":[20,40],"potMinBb":10,"threeBetPot":false}},
     {"schema": "aiSuited.study-rule/v1", "kind": "filter", "name": "BTN 3bet con AKs", "author": "agente",
      "filter": {"position": "BTN", "streetActions": {"preflop": "r"}, "startingHand": "AKs"}},
     {"schema": "aiSuited.study-rule/v1", "kind": "filter", "name": "Todo", "filter": {}},
@@ -14,6 +16,9 @@
      "base": {"position": "BB", "streetActions": {"flop": "x"}}, "event": {"streetActions": {"flop": "xr"}}}
   ],
   "invalidas": [
+    {"schema":"aiSuited.study-rule/v1","kind":"filter","name":"PKO sin identificar","filter":{"namedPko":false}},
+    {"schema":"aiSuited.study-rule/v1","kind":"filter","name":"Intervalo","filter":{"stackBb":[50,20]}},
+    {"schema":"aiSuited.study-rule/v1","kind":"filter","name":"Bote","filter":{"potMinBb":0}},
     {"schema": "aiSuited.study-rule/v1", "kind": "filter", "name": "", "filter": {}},
     {"schema": "aiSuited.study-rule/v1", "kind": "filter", "name": "   ", "filter": {}},
     {"schema": "otro", "kind": "filter", "name": "x", "filter": {}},

@@ -3,3 +3,5 @@ qa/fixtures/*.txt text eol=lf
 escritorio/tests/fixtures/*.txt text eol=lf
 escritorio/tests/fixtures/*.xml text eol=lf
 escritorio/tests/fixtures/*.rar binary
+# La guía de Escenarios va dentro del programa (include_str!): el conector la sirve igual en Windows y Linux.
+skills/** text eol=lf

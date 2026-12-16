@@ -194,6 +194,8 @@ pub struct Hand {
     /// id en el almacén (1..N) o 0 si la mano viene directo de un lector
     pub record_id: i64,
     pub game_number: i64,
+    /// Prefijo del identificador de GG (por ejemplo RC o TM).
+    pub gg_prefix: String,
     pub site_id: u16,
     pub site: String,
     /// "Holdem", "Omaha", "ShortDeck"

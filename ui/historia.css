@@ -1,0 +1,22 @@
+#study-dialog:has(.spot-panel){width:min(54rem,calc(100vw - 2rem))}
+.spot-panel{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(15rem,1fr);align-items:center;gap:1.4rem}
+.spot-tools,.spot-tools label{display:grid;gap:.45rem;min-width:0}
+.spot-tools{gap:.75rem}
+.spot-tools label{font-size:.875rem;font-weight:600}
+.spot-tools select{width:100%;min-width:0}
+.spot-tools p{margin:0;font-size:.83rem;line-height:1.5}
+.spot-preview{min-width:0;display:grid;place-items:center}
+.spot-preview canvas{max-width:100%;max-height:min(68vh,39rem);height:auto;width:auto;border-radius:.9rem;box-shadow:0 8px 28px #0003}
+@media(max-width:680px){
+ .spot-panel{grid-template-columns:1fr;gap:.8rem}
+ .spot-preview canvas{max-height:36vh}
+ .spot-tools{gap:.45rem}
+}
+.spot-preview{gap:.6rem}
+.spot-pager{display:flex;align-items:center;gap:.8rem;justify-content:center}
+.spot-pager output{font-size:.85rem;font-variant-numeric:tabular-nums}
+.spot-preview:has(.spot-pager:not([hidden])) canvas{max-height:min(60vh,36rem)}
+@media(max-width:680px){.spot-preview:has(.spot-pager:not([hidden])) canvas{max-height:32vh}}
+.spot-designs{display:flex;width:100%}
+.spot-designs button{flex:1 1 50%;min-height:2.2rem;font-size:.875rem}
+.spot-designs button[aria-pressed="true"]{background:var(--accent-soft);color:var(--text-strong)}

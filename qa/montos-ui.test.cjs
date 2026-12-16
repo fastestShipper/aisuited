@@ -127,7 +127,7 @@ function page(lang) {
     performance: { now: () => 0 }, requestAnimationFrame() {}, saveStudyPreferences: async () => {},
   });
   window.window = window;
-  for (const file of ["locale.js", "metric-locales.js", "montos.js", "app.js"]) vm.runInContext(ui(file), context);
+  for (const file of ["locale.js", "metric-locales.js", "montos.js", "app.js", "historia.js"]) vm.runInContext(ui(file), context);
   vm.runInContext(`chooseLanguage(${JSON.stringify(lang)})`, context);
   // Los objetos y listas del contexto se copian a este para compararlos con deepEqual.
   const run = source => {

@@ -73,6 +73,8 @@ function paletteValues(colors) {
     line:blend(bg,fg,.13),"line-strong":blend(bg,fg,.3),
     text,"text-strong":blend(text,far,.5),"text-2":gray,"text-3":readable(colors.muted||gray,raised),
     accent,"accent-hover":blend(accent,inkDark?"#ffffff":"#000000",.12),"accent-ink":accentInk,
+    // Luz del botón primario (degradado y brillo): hacia el lado contrario de la tinta.
+    "accent-luz":inkDark?"#ffffff":"#000000",
     "accent-bright":accentText,"accent-text":accentText,focus:readable(colors.accent,surface,4.5),
     win:readable(colors.green||"#30d158",surface),loss:readable(colors.red||"#ff4245",surface),
     "chart-1":accentText,"chart-2":readable(colors.magenta||"#db34f2",surface,3),

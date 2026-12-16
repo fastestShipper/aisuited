@@ -127,6 +127,11 @@ const ESQUEMA_021: &[&str] = &[
 /// añadidos: al abrirlas, la biblioteca las migra al esquema actual (hora de la PC y recálculo
 /// de las estadísticas). Una copia con cualquier otro conjunto de objetos se rechaza.
 const ESQUEMAS_ANTERIORES: &[(&str, &[&str], &[&str])] = &[
+    // Compilaciones de prueba de la 0.3.3, antes de guardar la pila y el bote de cada mano
+    // (`hand_spot`, que se llena por lotes al abrirla).
+    ("0.3.3 previa", ESQUEMA_021, &["library_migrations", "hand_extras", "derived_progress", "derived_kept", "gg_legacy_ids"]),
+    // 0.3.1–0.3.2, antes de distinguir los prefijos de los ID de GG.
+    ("0.3.2", ESQUEMA_021, &["library_migrations", "hand_extras", "derived_progress", "derived_kept"]),
     // Primer hito (0.1.0 y 0.2.0): la base sin copias, que se restaura tal cual.
     ("0.1.0", &["hands", "hands_chronological", "hands_river_call_lost", "study_mark"], &[]),
     // De la 0.2.1 a la 0.3.0 (incluidas la 0.2.3 y la 0.2.4).

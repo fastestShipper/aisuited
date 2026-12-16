@@ -1,0 +1,24 @@
+#ask { min-width:0; padding:.9rem 1.1rem; margin-bottom:1rem }
+#ask label { color:var(--text-strong); font-weight:700; font-size:1rem }
+#ask-form { display:flex; align-items:center; gap:.6rem; flex-wrap:wrap }
+#ask-input { flex:1; min-width:8rem; font-size:.95rem }
+#ask-examples, #ask-result, #ask-empty { display:flex; flex-wrap:wrap; align-items:center; gap:.4rem; margin-top:.5rem; font-size:.85rem; color:var(--text-2) }
+#ask .text-action { padding:.1rem .35rem; min-height:1.7rem; font-size:inherit; white-space:normal; text-align:left }
+#ask-result:not(:empty) { border-top:1px solid var(--line); padding-top:.65rem; gap:.65rem; font-size:.9rem }
+#ask-result strong { color:var(--text-strong) }
+#ask-result span { overflow-wrap:anywhere }
+#ask-result:empty, html:not([data-library="empty"]) #ask-empty { display:none }
+@media(max-width:1000px) { #ask label { width:100% } }
+#ask-matches:not(:empty) { display:flex; align-items:center; flex-wrap:wrap; gap:.5rem; border-top:1px solid var(--line); margin-top:.6rem; padding-top:.6rem; color:var(--text-2); font-size:.85rem }
+#ask-matches button { overflow-wrap:anywhere; max-width:100% }
+.scenario-tools { display:flex; flex-wrap:wrap; gap:.55rem }
+.scenario-tools input { flex:1; min-width:min(100%,14rem) }
+.scenario-tools select { max-width:100% }
+.scenario-list { max-height: min(47vh,29rem); overflow:auto; scrollbar-gutter:stable; padding-right:.3rem }
+.scenario-row { display:flex; flex-wrap:wrap; align-items:center; gap:.75rem; padding:.8rem .1rem; border-top:1px solid var(--line) }
+.scenario-row>div { flex:1 1 15rem; min-width:0 }
+.scenario-row strong,.scenario-info strong { font-size:.975rem; color:var(--text-strong) }
+.scenario-row .subtle { line-height:1.45; margin-top:.22rem; font-size:.82rem }
+.scenario-row,.scenario-info { overflow-wrap:anywhere }
+#scenario-import,#scenario-share { box-sizing:border-box; resize:vertical; min-height:7rem; font-size:.825rem }
+@media(max-width:625px) { #ask-library { max-width:100% } #ask-input { flex-basis:100% } }

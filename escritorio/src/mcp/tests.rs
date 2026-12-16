@@ -74,7 +74,7 @@ fn negocia_el_protocolo_y_lista_las_herramientas() {
 
     assert!(s.procesar_linea(r#"{"jsonrpc":"2.0","method":"notifications/initialized"}"#).is_none());
     assert_eq!(rpc(&mut s, "ping", json!({}))["result"], json!({}));
-    assert_eq!(rpc(&mut s, "resources/list", json!({}))["error"]["code"], -32601);
+    assert_eq!(rpc(&mut s, "sin_metodo", json!({}))["error"]["code"], -32601);
     assert_eq!(s.procesar_linea("{no es json").unwrap()["error"]["code"], -32700);
     let lote = s
         .procesar_linea(r#"[{"jsonrpc":"2.0","id":1,"method":"ping"},{"jsonrpc":"2.0","method":"notifications/cancelled"}]"#)
@@ -461,4 +461,45 @@ fn la_biblioteca_de_ejemplo_no_mira_la_carpeta_de_personalizacion() {
     assert_eq!(Origen::ejemplo().personalizacion(), None);
     let raiz = std::path::PathBuf::from("datos");
     assert_eq!(Origen::carpeta(raiz.clone()).personalizacion(), Some(raiz.join("personalizacion")));
+}
+
+#[test]
+fn escenarios_descubre_la_guia_y_prueba_sus_ejemplos_sin_escribir() {
+    let dir = biblioteca_de_ejemplo();
+    let mut s = servidor(&dir).solo_lectura(true);
+    let init = rpc(&mut s, "initialize", json!({}));
+    assert!(init["result"]["capabilities"]["resources"].is_object());
+    let list = rpc(&mut s, "resources/list", json!({}));
+    let uri = &list["result"]["resources"][0]["uri"];
+    assert_eq!(uri, "aisuited://skills/aisuited-escenarios/SKILL.md");
+    let lectura = rpc(&mut s, "resources/read", json!({"uri":uri}));
+    let guia = lectura["result"]["contents"][0]["text"].as_str().unwrap();
+    assert_eq!(ok(&mut s, "catalogo", json!({"guia":"escenarios"}))["markdown"], guia);
+    assert_eq!(rpc(&mut s, "resources/read", json!({"uri":"file:///otra"}))["error"]["code"], -32002);
+    assert_eq!(rpc(&mut s, "resources/read", json!({}))["error"]["code"], -32602);
+    assert_eq!(rpc(&mut s, "resources/templates/list", json!({}))["result"]["resourceTemplates"], json!([]));
+    let examples: Vec<Value> = guia.split("```json\n").skip(1)
+        .map(|p| serde_json::from_str(p.split("```").next().unwrap()).unwrap()).collect();
+    assert_eq!(examples.len(), 2);
+    for (i, args) in examples.into_iter().enumerate() {
+        let prueba = ok(&mut s, "probar_regla", args.clone());
+        assert_eq!(prueba["regla"], args["regla"]);
+        if i == 0 { assert_eq!(prueba["muestra"]["manos"], 1); }
+    }
+    assert_eq!(ok(&mut s, "listar_reglas", json!({}))["propias"], json!([]));
+}
+
+#[test]
+fn busca_escenarios_sin_acentos_por_nombre_autor_y_condiciones() {
+    let dir = biblioteca_de_ejemplo();
+    let mut s = servidor(&dir);
+    let regla = json!({"schema":"aiSuited.study-rule/v1","kind":"filter",
+        "name":"Mi línea del río","author":"Círculo local","filter":{"game":"NLHE","riverCallLost":true}});
+    ok(&mut s, "guardar_regla", json!({"regla":regla}));
+    let mut s = s.solo_lectura(true);
+    let encontradas = ok(&mut s, "listar_reglas", json!({"buscar":"RIO circulo nlhe"}));
+    assert_eq!(encontradas["propias"].as_array().unwrap().len(),1);
+    assert_eq!(encontradas["oficiales"],json!([]));
+    assert_eq!(ok(&mut s, "listar_reglas", json!({"buscar":"sin coincidencia"}))["propias"],json!([]));
+    assert!(!ok(&mut s, "listar_reglas", json!({}))["oficiales"].as_array().unwrap().is_empty());
 }

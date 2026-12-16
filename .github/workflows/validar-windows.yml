@@ -3,16 +3,21 @@ on:
   workflow_dispatch:
     inputs:
       existing_build:
-        description: "Ejecución anterior con el mismo instalador, para repetir solo las pruebas de escritorio"
+        description: "Ejecución anterior con los mismos instaladores, para repetir solo las pruebas de escritorio"
         required: false
         type: string
+      solo_compartir:
+        description: "Compila e instala, pero solo corre Compartir mano, búsqueda y Escenarios (para afinar esa prueba)"
+        required: false
+        type: boolean
+        default: false
 permissions:
   contents: read
   actions: read
 jobs:
   windows:
     runs-on: windows-2025
-    timeout-minutes: 45
+    timeout-minutes: 75
     defaults:
       run:
         shell: pwsh
@@ -22,7 +27,7 @@ jobs:
       EXISTING_BUILD: ${{ inputs.existing_build }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-      - name: Recuperar instalador de la misma revisión del producto
+      - name: Recuperar los instaladores de la misma revisión del producto
         if: inputs.existing_build != ''
         env:
           GH_TOKEN: ${{ github.token }}
@@ -32,15 +37,17 @@ jobs:
           if ($run.path -ne '.github/workflows/validar-windows.yml' -or $run.head_branch -ne $env:GITHUB_REF_NAME -or $run.event -ne 'workflow_dispatch' -or $run.status -ne 'completed') { throw 'La ejecución debe ser de este flujo y estar terminada en esta misma rama' }
           git fetch --depth=1 origin $run.head_sha
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          git diff --exit-code $run.head_sha HEAD -- .cargo Cargo.toml Cargo.lock escritorio ui qa/fixtures ':(exclude)escritorio/tests/rendimiento.rs'
-          if ($LASTEXITCODE -ne 0) { throw 'Cambió el programa. Compila un instalador nuevo.' }
+          git diff --exit-code $run.head_sha HEAD -- .cargo .gitattributes Cargo.toml Cargo.lock escritorio ui skills qa/fixtures ':(exclude)escritorio/tests/rendimiento.rs'
+          if ($LASTEXITCODE -ne 0) { throw 'Cambió el programa. Compila instaladores nuevos.' }
           $archive = Join-Path $env:RUNNER_TEMP 'aisuited-build'
           gh run download $env:EXISTING_BUILD --name 'aiSuited-Windows' --dir $archive
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          $candidates = @(Get-ChildItem "$archive/target/release/bundle/nsis/*.exe" -ErrorAction Stop)
-          if ($candidates.Count -ne 1) { throw 'Se esperaba exactamente un instalador' }
-          $bundle = New-Item -ItemType Directory -Force 'target/release/bundle/nsis'
-          Copy-Item -LiteralPath $candidates[0].FullName -Destination $bundle.FullName
+          $dist = New-Item -ItemType Directory -Force dist
+          foreach ($name in 'aiSuited-windows-x64-setup.exe', 'aiSuited-Lite-windows-x64-setup.exe') {
+            $found = @(Get-ChildItem -LiteralPath $archive -Recurse -Filter $name)
+            if ($found.Count -ne 1) { throw "Se esperaba exactamente un $name" }
+            Copy-Item -LiteralPath $found[0].FullName -Destination $dist.FullName
+          }
       - name: Herramientas
         if: inputs.existing_build == ''
         run: |
@@ -50,36 +57,85 @@ jobs:
           cargo --version
           node --version
       - name: Probar importación y biblioteca
-        if: inputs.existing_build == ''
-        run: cargo test --workspace --locked
-      - name: Compilar y empaquetar
+        if: inputs.existing_build == '' && !inputs.solo_compartir
+        # Sin cortar en la primera falla: una sola ejecución muestra todo lo que falla en Windows.
+        run: cargo test --workspace --locked --no-fail-fast
+      - name: Compilar y empaquetar aiSuited y aiSuited Lite
         if: inputs.existing_build == ''
         working-directory: escritorio
         run: |
           $config = Join-Path $env:RUNNER_TEMP 'bundle.json'
           '{"bundle":{"active":true}}' | Set-Content -Encoding utf8 $config
-          npx --yes --package @tauri-apps/cli@2.13.0 tauri build --ci --bundles nsis --config $config -- --locked
-      - name: Instalar y probar el recorrido
+          $dist = New-Item -ItemType Directory -Force (Join-Path $env:GITHUB_WORKSPACE 'dist')
+          $bundle = '../target/release/bundle'
+          foreach ($edition in @(
+            @{ name = 'aiSuited-windows-x64-setup.exe'; extra = @() },
+            @{ name = 'aiSuited-Lite-windows-x64-setup.exe'; extra = @('--config', 'tauri.lite.conf.json') }
+          )) {
+            $extra = $edition.extra
+            npx --yes --package @tauri-apps/cli@2.13.0 tauri build --ci --bundles nsis --config $config @extra -- --locked
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            $installer = @(Get-ChildItem "$bundle/nsis/*.exe" -ErrorAction Stop)
+            if ($installer.Count -ne 1) { throw "Se esperaba un instalador y hay $($installer.Count)" }
+            Copy-Item -LiteralPath $installer[0].FullName -Destination (Join-Path $dist $edition.name)
+            Remove-Item -Recurse -Force $bundle
+          }
+          Get-ChildItem $dist | Format-Table Name, Length
+      - name: Instalar aiSuited y aiSuited Lite
+        id: instalar
         run: |
-          $installer = Get-ChildItem target/release/bundle/nsis/*.exe -ErrorAction Stop | Select-Object -First 1
-          $dir = Join-Path $env:RUNNER_TEMP 'aisuited-installed'
-          $setup = Start-Process $installer.FullName -ArgumentList @('/S',"/D=$dir") -PassThru -Wait
-          if ($setup.ExitCode -ne 0) { throw "Error al instalar ($($setup.ExitCode))." }
-          $exe = Get-ChildItem $dir -Recurse -Filter aisuited.exe -ErrorAction Stop | Select-Object -First 1
-          if (!$exe) { throw 'Falta el ejecutable instalado' }
-          & ./qa/usuario-windows.ps1 -Binary $exe.FullName -Results evidencia/windows -Measure
-          Get-FileHash -Algorithm SHA256 $installer.FullName,$exe.FullName | Select-Object @{n='nombre';e={Split-Path $_.Path -Leaf}},Hash | ConvertTo-Json | Set-Content evidencia/windows/huellas.json
+          $evidence = New-Item -ItemType Directory -Force evidencia
+          $hashes = @()
+          foreach ($edition in @(
+            @{ installer = 'aiSuited-windows-x64-setup.exe'; dir = 'aisuited-installed'; exe = 'aisuited.exe'; variable = 'AISUITED_EXE' },
+            @{ installer = 'aiSuited-Lite-windows-x64-setup.exe'; dir = 'aisuited-lite-installed'; exe = 'aisuited-lite.exe'; variable = 'AISUITED_LITE_EXE' }
+          )) {
+            $installer = Get-Item -LiteralPath (Join-Path dist $edition.installer) -ErrorAction Stop
+            $dir = Join-Path $env:RUNNER_TEMP $edition.dir
+            $setup = Start-Process $installer.FullName -ArgumentList @('/S', "/D=$dir") -PassThru -Wait
+            if ($setup.ExitCode -ne 0) { throw "Error al instalar $($edition.installer) ($($setup.ExitCode))." }
+            $exe = Get-ChildItem $dir -Recurse -Filter $edition.exe -ErrorAction Stop | Select-Object -First 1
+            if (!$exe) { throw "Falta $($edition.exe) instalado" }
+            "$($edition.variable)=$($exe.FullName)" | Add-Content $env:GITHUB_ENV
+            $hashes += Get-FileHash -Algorithm SHA256 $installer.FullName, $exe.FullName
+          }
+          $hashes | Select-Object @{n='nombre';e={Split-Path $_.Path -Leaf}}, Hash | ConvertTo-Json | Set-Content (Join-Path $evidence 'huellas.json')
+          "commit=$env:GITHUB_SHA" | Set-Content (Join-Path $evidence 'revision.txt')
+      - name: Recorrido de aiSuited con un usuario sin permisos
+        if: ${{ !cancelled() && steps.instalar.outcome == 'success' && !inputs.solo_compartir }}
+        run: |
+          # El reposo de cinco minutos se mide solo con instaladores nuevos.
+          $measure = @{}
+          if (!$env:EXISTING_BUILD) { $measure.Measure = $true }
+          & ./qa/usuario-windows.ps1 -Binary $env:AISUITED_EXE -Results evidencia/windows-aisuited @measure
+      - name: Recorrido de aiSuited Lite con un usuario sin permisos
+        if: ${{ !cancelled() && steps.instalar.outcome == 'success' && !inputs.solo_compartir }}
+        run: ./qa/usuario-windows.ps1 -Binary $env:AISUITED_LITE_EXE -Results evidencia/windows-lite -Lite
+      - name: Compartir mano, búsqueda y Escenarios en aiSuited
+        if: ${{ !cancelled() && steps.instalar.outcome == 'success' }}
+        run: |
+          python -B qa/compartir-windows.py --binary $env:AISUITED_EXE --results evidencia/compartir-aisuited
+          exit $LASTEXITCODE
+      - name: Compartir mano, búsqueda y Escenarios en aiSuited Lite
+        if: ${{ !cancelled() && steps.instalar.outcome == 'success' }}
+        run: |
+          python -B qa/compartir-windows.py --binary $env:AISUITED_LITE_EXE --results evidencia/compartir-lite --lite
+          exit $LASTEXITCODE
       - name: Probar el conector MCP instalado
+        if: ${{ !cancelled() && steps.instalar.outcome == 'success' && !inputs.solo_compartir }}
+        run: ./qa/mcp-windows.ps1 -Binary $env:AISUITED_EXE
+      - name: Copiar la evidencia al registro
+        # Si Actions no puede guardar el artefacto (cuota de almacenamiento llena), la evidencia queda en el registro.
+        if: always()
         run: |
-          $dir = Join-Path $env:RUNNER_TEMP 'aisuited-installed'
-          $exe = Get-ChildItem $dir -Recurse -Filter aisuited.exe -ErrorAction Stop | Select-Object -First 1
-          & ./qa/mcp-windows.ps1 -Binary $exe.FullName
+          if (Test-Path evidencia) { python -B qa/evidencia-al-registro.py volcar evidencia }
       - name: Conservar evidencia
         if: always()
+        continue-on-error: true
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: aiSuited-Windows
           path: |
-            target/release/bundle/nsis/*.exe
-            evidencia/windows/
+            dist/*.exe
+            evidencia/
           retention-days: 7
