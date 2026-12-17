@@ -20,6 +20,7 @@ pub(crate) fn init(db: &Connection) -> LibraryResult<()> {
         CREATE TABLE IF NOT EXISTS study_sources(path TEXT PRIMARY KEY);
         CREATE TABLE IF NOT EXISTS study_files(path TEXT PRIMARY KEY, bytes INTEGER NOT NULL, modified TEXT NOT NULL);
         CREATE TABLE IF NOT EXISTS study_preferences(singleton INTEGER PRIMARY KEY CHECK(singleton=1), value TEXT NOT NULL);
+        CREATE TABLE IF NOT EXISTS vocabulary(id TEXT PRIMARY KEY, phrase_key TEXT NOT NULL UNIQUE, phrase TEXT NOT NULL, conditions TEXT NOT NULL);
         CREATE TABLE IF NOT EXISTS tournaments(
             site INTEGER NOT NULL, id INTEGER NOT NULL, hero TEXT NOT NULL, name TEXT NOT NULL,
             currency TEXT NOT NULL, investment REAL, returned REAL, place INTEGER,

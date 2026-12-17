@@ -11,6 +11,11 @@ on:
         required: false
         type: boolean
         default: false
+      solo_actualizar:
+        description: "Solo la actualización: instala la 0.3.3 publicada, llena la configuración, pone la versión nueva encima (Windows, .deb, .rpm y AppImage), comprueba y desinstala"
+        required: false
+        type: boolean
+        default: false
 permissions:
   contents: read
   actions: read
@@ -57,7 +62,7 @@ jobs:
           cargo --version
           node --version
       - name: Probar importación y biblioteca
-        if: inputs.existing_build == '' && !inputs.solo_compartir
+        if: inputs.existing_build == '' && !inputs.solo_compartir && !inputs.solo_actualizar
         # Sin cortar en la primera falla: una sola ejecución muestra todo lo que falla en Windows.
         run: cargo test --workspace --locked --no-fail-fast
       - name: Compilar y empaquetar aiSuited y aiSuited Lite
@@ -81,8 +86,69 @@ jobs:
             Remove-Item -Recurse -Force $bundle
           }
           Get-ChildItem $dist | Format-Table Name, Length
+      - name: Actualizar desde la 0.3.3 publicada sin perder la configuración
+        if: inputs.solo_actualizar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          New-Item -ItemType Directory -Force evidencia | Out-Null
+          # La 0.3.3 tal como la descarga el jugador, con sus sumas comprobadas.
+          $old = Join-Path $env:RUNNER_TEMP 'v033'
+          gh release download v0.3.3 --repo fastestShipper/aisuited-descargas --pattern '*windows-x64-setup.exe' --pattern SHA256SUMS --dir $old
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $sums = Get-Content (Join-Path $old 'SHA256SUMS')
+          foreach ($f in Get-ChildItem $old -Filter *.exe) {
+            $line = $sums | Where-Object { ($_ -split '\s+\*?')[1] -eq $f.Name }
+            if (!$line -or (Get-FileHash -Algorithm SHA256 $f.FullName).Hash -ne ($line -split '\s+')[0].ToUpper()) { throw "La suma de $($f.Name) no coincide" }
+          }
+          $version = (Get-Content escritorio/tauri.conf.json -Raw | ConvertFrom-Json).version
+          $ediciones = @(
+            @{ nombre = 'aisuited'; setup = 'aiSuited-windows-x64-setup.exe'; dir = Join-Path $env:LOCALAPPDATA 'aiSuited'; exe = 'aisuited.exe'; id = 'app.aisuited.solo.hito1'; lite = @() },
+            @{ nombre = 'lite'; setup = 'aiSuited-Lite-windows-x64-setup.exe'; dir = Join-Path $env:LOCALAPPDATA 'aiSuited Lite'; exe = 'aisuited-lite.exe'; id = 'app.aisuited.lite'; lite = @('--lite') }
+          )
+          function Instalar($setup) {
+            $p = Start-Process $setup -ArgumentList '/S' -PassThru -Wait
+            if ($p.ExitCode -ne 0) { throw "Error al instalar $setup ($($p.ExitCode))" }
+          }
+          $fallas = @()
+          $informe = [ordered]@{ version = $version; ediciones = [ordered]@{} }
+          # 1. Las dos ediciones de la 0.3.3. Lite se llena después de aiSuited: si pisara la
+          #    configuración de aiSuited, la comprobación de aiSuited lo detecta.
+          foreach ($e in $ediciones) {
+            Instalar (Join-Path $old $e.setup)
+            $exe = Join-Path $e.dir $e.exe
+            $informe.ediciones[$e.nombre] = [ordered]@{ antes = (Get-Item $exe).VersionInfo.ProductVersion }
+            python -B qa/actualizar.py llenar --binary $exe --results "evidencia/actualizar-$($e.nombre)" @($e.lite)
+            if ($LASTEXITCODE -ne 0) { $fallas += "llenar $($e.nombre)" }
+          }
+          # 2. El instalador nuevo encima del viejo, como lo hace el jugador.
+          foreach ($e in $ediciones) {
+            Instalar (Join-Path dist $e.setup)
+            $exe = Join-Path $e.dir $e.exe
+            $informe.ediciones[$e.nombre].despues = (Get-Item $exe).VersionInfo.ProductVersion
+            python -B qa/actualizar.py ensenar --binary $exe --results "evidencia/actualizar-$($e.nombre)" --version $version @($e.lite)
+            if ($LASTEXITCODE -ne 0) { $fallas += "enseñar $($e.nombre)" }
+            Instalar (Join-Path dist $e.setup)
+            python -B qa/actualizar.py comprobar --binary $exe --results "evidencia/actualizar-$($e.nombre)" --version $version @($e.lite)
+            if ($LASTEXITCODE -ne 0) { $fallas += "comprobar $($e.nombre)" }
+          }
+          # 3. Desinstalar sin marcar «borrar los datos» (en silencio): la biblioteca se queda.
+          foreach ($e in $ediciones) {
+            $p = Start-Process (Join-Path $e.dir 'uninstall.exe') -ArgumentList '/S', "_?=$($e.dir)" -PassThru -Wait
+            $quitado = !(Test-Path (Join-Path $e.dir $e.exe))
+            $datos = @(Get-ChildItem (Join-Path $env:APPDATA $e.id) -Recurse -File -ErrorAction SilentlyContinue | ForEach-Object Name)
+            $web = Test-Path (Join-Path $env:LOCALAPPDATA "$($e.id)\EBWebView")
+            $informe.ediciones[$e.nombre].desinstalar = [ordered]@{ codigo = $p.ExitCode; programaQuitado = $quitado; datosQueQuedan = $datos; localStorageQueda = $web }
+            if ($p.ExitCode -ne 0 -or !$quitado -or !($datos -contains 'biblioteca.sqlite3') -or !($datos -contains 'perfiles.sqlite3') -or !$web) { $fallas += "desinstalar $($e.nombre)" }
+          }
+          $informe.fallas = $fallas
+          $informe | ConvertTo-Json -Depth 6 | Set-Content -Encoding utf8 evidencia/actualizar-windows.json
+          Get-Content evidencia/actualizar-windows.json
+          if ($fallas) { throw "Falló: $($fallas -join ', ')" }
       - name: Instalar aiSuited y aiSuited Lite
         id: instalar
+        if: ${{ !inputs.solo_actualizar }}
         run: |
           $evidence = New-Item -ItemType Directory -Force evidencia
           $hashes = @()
@@ -136,6 +202,138 @@ jobs:
         with:
           name: aiSuited-Windows
           path: |
-            dist/*.exe
+            ${{ inputs.solo_actualizar && '!dist/*.exe' || 'dist/*.exe' }}
             evidencia/
+          retention-days: 7
+
+  linux-actualizar:
+    name: Actualizar en Linux (.deb, .rpm y AppImage)
+    if: inputs.solo_actualizar
+    # 22.04, como los paquetes publicados.
+    runs-on: ubuntu-22.04
+    timeout-minutes: 90
+    env:
+      CARGO_INCREMENTAL: 0
+      TAURI_CLI: "@tauri-apps/cli@2.13.0"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Dependencias del sistema
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libwebkit2gtk-4.1-dev libgtk-3-dev librsvg2-dev patchelf file rpm desktop-file-utils webkit2gtk-driver xvfb xdotool dbus-x11 libfuse2 >/dev/null
+          rustup toolchain install 1.100.1 --profile minimal
+          rustup override set 1.100.1
+          echo "RUSTFLAGS=--remap-path-prefix=$GITHUB_WORKSPACE=/aisuited --remap-path-prefix=$HOME/.cargo=/cargo --remap-path-prefix=$HOME/.rustup=/rustup" >> "$GITHUB_ENV"
+          # QuickJS incorpora __FILE__ desde C. El remapeo de Rust no alcanza a esos archivos.
+          echo "CFLAGS=-ffile-prefix-map=$GITHUB_WORKSPACE=/aisuited -ffile-prefix-map=$HOME/.cargo=/cargo" >> "$GITHUB_ENV"
+      - name: Compilar los paquetes nuevos de aiSuited y aiSuited Lite
+        working-directory: escritorio
+        run: |
+          set -eu
+          out="$GITHUB_WORKSPACE/dist"; mkdir -p "$out"
+          bundle=../target/release/bundle
+          one() { set -- $1; [ $# -eq 1 ] && [ -f "$1" ] || { echo "Se esperaba un archivo: $*" >&2; exit 1; }; echo "$1"; }
+          build() { npx --yes --package "$TAURI_CLI" tauri build --ci --bundles deb,rpm,appimage "$@" -- --locked; }
+          collect() { # collect PREFIJO
+            cp "$(one "$bundle/deb/*.deb")" "$out/$1-linux-amd64.deb"
+            cp "$(one "$bundle/rpm/*.rpm")" "$out/$1-linux-x86_64.rpm"
+            cp "$(one "$bundle/appimage/*.AppImage")" "$out/$1-linux-x86_64.AppImage"
+            rm -rf "$bundle"
+          }
+          build; collect aiSuited
+          build --config tauri.lite.conf.json; collect aiSuited-Lite
+          chmod 755 "$out"/*.AppImage
+          ls -la "$out"
+      - name: Descargar la 0.3.3 publicada
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          gh release download v0.3.3 --repo fastestShipper/aisuited-descargas --pattern '*linux*' --pattern SHA256SUMS --dir v033
+          cd v033 && sha256sum --check --ignore-missing SHA256SUMS
+      - name: Actualizar el .deb, el AppImage y el .rpm sin perder la configuración
+        run: |
+          set -u
+          mkdir -p evidencia
+          v=$(jq -r .version escritorio/tauri.conf.json)
+          fallas=""
+          falla() { fallas="$fallas $1"; echo "::error::Falló: $1"; }
+          corre() { dbus-run-session -- xvfb-run -a -s "-screen 0 1440x960x24" python3 -B qa/actualizar.py "$@"; }
+          # Cada edición se llena con la 0.3.3 y se comprueba con la nueva. aiSuited y Lite comparten
+          # el HOME de prueba: si una pisara la configuración de la otra, la comprobación lo detecta.
+          datos_quedan() { # datos_quedan HOME IDENTIFICADOR
+            test -f "$1/datos/$2/perfiles.sqlite3" && test -n "$(find "$1/datos/$2" -name 'biblioteca.sqlite3' -print -quit)"
+          }
+
+          echo "::group::.deb"
+          h=$RUNNER_TEMP/deb
+          sudo apt-get install -y -qq ./v033/aiSuited-linux-amd64.deb ./v033/aiSuited-Lite-linux-amd64.deb >/dev/null
+          dpkg-query -W ai-suited ai-suited-lite | tee evidencia/deb-antes.txt
+          corre llenar --binary /usr/bin/aisuited --perfil "$h" --results evidencia/deb-aisuited || falla "deb llenar aiSuited"
+          corre llenar --binary /usr/bin/aisuited-lite --perfil "$h" --results evidencia/deb-lite --lite || falla "deb llenar Lite"
+          sudo apt-get install -y -qq ./dist/aiSuited-linux-amd64.deb ./dist/aiSuited-Lite-linux-amd64.deb >/dev/null
+          dpkg-query -W ai-suited ai-suited-lite | tee evidencia/deb-despues.txt
+          corre ensenar --binary /usr/bin/aisuited --perfil "$h" --results evidencia/deb-aisuited --version "$v" || falla "deb ensenar aiSuited"
+          corre ensenar --binary /usr/bin/aisuited-lite --perfil "$h" --results evidencia/deb-lite --version "$v" --lite || falla "deb ensenar Lite"
+          sudo apt-get install -y -qq --reinstall ./dist/aiSuited-linux-amd64.deb ./dist/aiSuited-Lite-linux-amd64.deb >/dev/null || falla "deb reinstalar"
+          corre comprobar --binary /usr/bin/aisuited --perfil "$h" --results evidencia/deb-aisuited --version "$v" || falla "deb comprobar aiSuited"
+          corre comprobar --binary /usr/bin/aisuited-lite --perfil "$h" --results evidencia/deb-lite --version "$v" --lite || falla "deb comprobar Lite"
+          sudo apt-get remove -y -qq ai-suited ai-suited-lite >/dev/null
+          datos_quedan "$h" app.aisuited.solo.hito1 && datos_quedan "$h" app.aisuited.lite || falla "deb desinstalar borró datos"
+          echo "::endgroup::"
+
+          echo "::group::AppImage"
+          h=$RUNNER_TEMP/appimage; mkdir -p "$h/Aplicaciones"
+          for ed in aiSuited aiSuited-Lite; do install -m 755 "v033/$ed-linux-x86_64.AppImage" "$h/Aplicaciones/$ed.AppImage"; done
+          corre llenar --binary "$h/Aplicaciones/aiSuited.AppImage" --perfil "$h" --results evidencia/appimage-aisuited || falla "AppImage llenar aiSuited"
+          corre llenar --binary "$h/Aplicaciones/aiSuited-Lite.AppImage" --perfil "$h" --results evidencia/appimage-lite --lite || falla "AppImage llenar Lite"
+          # El jugador reemplaza el archivo por el nuevo, con el mismo nombre.
+          for ed in aiSuited aiSuited-Lite; do install -m 755 "dist/$ed-linux-x86_64.AppImage" "$h/Aplicaciones/$ed.AppImage"; done
+          corre ensenar --binary "$h/Aplicaciones/aiSuited.AppImage" --perfil "$h" --results evidencia/appimage-aisuited --version "$v" || falla "AppImage ensenar aiSuited"
+          corre ensenar --binary "$h/Aplicaciones/aiSuited-Lite.AppImage" --perfil "$h" --results evidencia/appimage-lite --version "$v" --lite || falla "AppImage ensenar Lite"
+          for ed in aiSuited aiSuited-Lite; do install -m 755 "dist/$ed-linux-x86_64.AppImage" "$h/Aplicaciones/$ed.AppImage" || falla "reemplazar $ed"; done
+          corre comprobar --binary "$h/Aplicaciones/aiSuited.AppImage" --perfil "$h" --results evidencia/appimage-aisuited --version "$v" || falla "AppImage comprobar aiSuited"
+          corre comprobar --binary "$h/Aplicaciones/aiSuited-Lite.AppImage" --perfil "$h" --results evidencia/appimage-lite --version "$v" --lite || falla "AppImage comprobar Lite"
+          echo "::endgroup::"
+
+          echo "::group::.rpm (Fedora 41)"
+          docker run --rm -v "$PWD:/w" -w /w -e VERSION="$v" mirror.gcr.io/library/fedora:41 bash -c '
+            set -u
+            dnf -y -q install python3 xorg-x11-server-Xvfb xdotool dbus-daemon dbus-tools jq \
+              ./v033/aiSuited-linux-x86_64.rpm ./v033/aiSuited-Lite-linux-x86_64.rpm >/dev/null
+            command -v WebKitWebDriver >/dev/null || dnf -y -q install webkitgtk6.0 >/dev/null
+            rpm -q ai-suited ai-suited-lite | tee evidencia/rpm-antes.txt
+            Xvfb :99 -screen 0 1440x960x24 -nolisten tcp & sleep 2
+            export DISPLAY=:99 WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1
+            corre() { dbus-run-session -- python3 -B qa/actualizar.py "$@"; }
+            f=0; h=/w/rpm-home
+            corre llenar --binary /usr/bin/aisuited --perfil $h --results evidencia/rpm-aisuited || f=1
+            corre llenar --binary /usr/bin/aisuited-lite --perfil $h --results evidencia/rpm-lite --lite || f=1
+            dnf -y -q upgrade ./dist/aiSuited-linux-x86_64.rpm ./dist/aiSuited-Lite-linux-x86_64.rpm >/dev/null || f=1
+            rpm -q ai-suited ai-suited-lite | tee evidencia/rpm-despues.txt
+            corre ensenar --binary /usr/bin/aisuited --perfil $h --results evidencia/rpm-aisuited --version "$VERSION" || f=1
+            corre ensenar --binary /usr/bin/aisuited-lite --perfil $h --results evidencia/rpm-lite --version "$VERSION" --lite || f=1
+            rpm -U --replacepkgs ./dist/aiSuited-linux-x86_64.rpm ./dist/aiSuited-Lite-linux-x86_64.rpm || f=1
+            corre comprobar --binary /usr/bin/aisuited --perfil $h --results evidencia/rpm-aisuited --version "$VERSION" || f=1
+            corre comprobar --binary /usr/bin/aisuited-lite --perfil $h --results evidencia/rpm-lite --version "$VERSION" --lite || f=1
+            dnf -y -q remove ai-suited ai-suited-lite >/dev/null || f=1
+            test -f $h/datos/app.aisuited.solo.hito1/perfiles.sqlite3 && test -f $h/datos/app.aisuited.lite/perfiles.sqlite3 || f=1
+            chmod -R a+rwX evidencia $h
+            exit $f
+          ' || falla "rpm"
+          echo "::endgroup::"
+
+          echo "fallas:${fallas:- ninguna}" | tee evidencia/actualizar-linux.txt
+          [ -z "$fallas" ]
+      - name: Copiar la evidencia al registro
+        if: always()
+        run: |
+          if [ -d evidencia ]; then python3 -B qa/evidencia-al-registro.py volcar evidencia; fi
+      - name: Conservar evidencia
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: aiSuited-actualizar-Linux
+          path: evidencia/
           retention-days: 7

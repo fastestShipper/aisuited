@@ -180,7 +180,8 @@ class Session:
                     return True
                 try:
                     self.ui.driver.click("#btn-help-close")
-                except AssertionError:
+                except (AssertionError, RuntimeError):
+                    # WebKitWebDriver responde «element not interactable» si la ayuda ya se está cerrando.
                     pass
                 return not self.ui.visible("#help-dialog[open]")
 

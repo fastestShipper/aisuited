@@ -208,3 +208,10 @@ pub async fn result_graph(
 ) -> Result<aisuited::library::analisis::curva::Graph, String> {
     library(app, move |db| db.result_graph(&filter)).await
 }
+
+#[tauri::command]
+pub async fn vocabulary(app: AppHandle, operation: String, args: serde_json::Value) -> Result<serde_json::Value, String> {
+    library(app, move |db| {
+        aisuited::mcp::vocabulario::ejecutar(db, &operation, &args).map_err(Into::into)
+    }).await
+}

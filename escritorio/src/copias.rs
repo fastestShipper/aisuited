@@ -127,6 +127,8 @@ const ESQUEMA_021: &[&str] = &[
 /// añadidos: al abrirlas, la biblioteca las migra al esquema actual (hora de la PC y recálculo
 /// de las estadísticas). Una copia con cualquier otro conjunto de objetos se rechaza.
 const ESQUEMAS_ANTERIORES: &[(&str, &[&str], &[&str])] = &[
+    // La 0.3.3 aún no guardaba atajos del jugador.
+    ("0.3.3", ESQUEMA_021, &["library_migrations", "hand_extras", "derived_progress", "derived_kept", "gg_legacy_ids", "hand_spot"]),
     // Compilaciones de prueba de la 0.3.3, antes de guardar la pila y el bote de cada mano
     // (`hand_spot`, que se llena por lotes al abrirla).
     ("0.3.3 previa", ESQUEMA_021, &["library_migrations", "hand_extras", "derived_progress", "derived_kept", "gg_legacy_ids"]),
@@ -246,7 +248,7 @@ impl Library {
         if self.connection.path().is_none_or(str::is_empty) {
             return Ok(());
         }
-        let used:bool = self.connection.query_row("SELECT EXISTS(SELECT 1 FROM hands) OR EXISTS(SELECT 1 FROM tournaments) OR EXISTS(SELECT 1 FROM study_preferences)",[],|r|r.get(0))?;
+        let used:bool = self.connection.query_row("SELECT EXISTS(SELECT 1 FROM hands) OR EXISTS(SELECT 1 FROM tournaments) OR EXISTS(SELECT 1 FROM study_preferences) OR EXISTS(SELECT 1 FROM vocabulary)",[],|r|r.get(0))?;
         if !used {
             return Ok(());
         }

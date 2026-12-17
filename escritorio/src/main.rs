@@ -19,6 +19,7 @@ mod estudio;
 mod exportacion;
 mod historia;
 mod personalizar;
+mod navegador;
 
 const MAIN_WINDOW: &str = "main";
 /// aiSuited Lite se compila con `tauri.lite.conf.json`, que cambia el identificador.
@@ -117,6 +118,22 @@ fn is_packaged_url(url: &Url) -> bool {
     )
 }
 
+/// «Acerca de aiSuited»: versión (la del empaquetado, que es la de Cargo.toml), edición, sistema,
+/// commit y fecha de la versión. No consulta internet.
+#[tauri::command]
+fn acerca_de(app: AppHandle) -> aisuited::acerca::Acerca {
+    aisuited::acerca::acerca(&app.package_info().version.to_string(), edition(&app.config().identifier))
+}
+
+/// Abre en el navegador del jugador una página de la lista fija de `acerca::pagina`. Nunca dentro
+/// de la ventana de la app, y nunca una dirección que llegue de la interfaz.
+#[tauri::command]
+fn abrir_pagina(destino: String, idioma: String) -> Result<(), String> {
+    // Si el sistema no puede abrirla, la interfaz muestra la dirección para escribirla a mano.
+    let url = aisuited::acerca::pagina(&destino, &idioma).ok_or_else(String::new)?;
+    navegador::abrir(url).map_err(|_| url.to_owned())
+}
+
 #[tauri::command]
 fn pedidos_demo_local() -> bool {
     option_env!("AISUITED_PEDIDOS_DEMO") == Some("1")
@@ -203,6 +220,8 @@ fn main() {
             });
         })
         .invoke_handler(tauri::generate_handler![
+            acerca_de,
+            abrir_pagina,
             pedidos_demo_local,
             import_files,
             list_hands,
@@ -235,6 +254,7 @@ fn main() {
             estudio::tournament_report,
             estudio::set_tournament_amounts,
             estudio::get_preferences,
+            estudio::vocabulary,
             estudio::set_preferences,
             personalizar::personalizacion,
         ])
@@ -280,6 +300,30 @@ mod tests {
             }
             (base, patch) => *base = patch.clone(),
         }
+    }
+
+    #[test]
+    fn la_version_que_se_muestra_es_la_de_cargo() {
+        // «Acerca de» lee la versión del empaquetado: tiene que ser la misma de Cargo.toml.
+        let normal: serde_json::Value = serde_json::from_str(include_str!("../tauri.conf.json")).unwrap();
+        assert_eq!(normal["version"], env!("CARGO_PKG_VERSION"));
+    }
+
+    #[test]
+    fn actualizar_no_cambia_la_carpeta_de_datos_ni_la_de_instalacion() {
+        // El identificador es el nombre de la carpeta de la biblioteca y de la configuración
+        // (perfiles, marcas, preferencias, localStorage): si cambia, la versión nueva abre vacía.
+        // El nombre del producto fija la carpeta de instalación en Windows, donde el instalador
+        // nuevo reemplaza al viejo, y el modo por usuario no pide permisos de administrador.
+        let normal: serde_json::Value = serde_json::from_str(include_str!("../tauri.conf.json")).unwrap();
+        let lite: serde_json::Value = serde_json::from_str(include_str!("../tauri.lite.conf.json")).unwrap();
+        assert_eq!(normal["identifier"], "app.aisuited.solo.hito1");
+        assert_eq!(lite["identifier"], LITE_IDENTIFIER);
+        assert_ne!(normal["identifier"], lite["identifier"], "aiSuited y Lite no comparten configuración");
+        assert_eq!(normal["productName"], "aiSuited");
+        assert_eq!(lite["productName"], "aiSuited Lite");
+        assert_eq!(normal["bundle"]["windows"]["nsis"]["installMode"], "currentUser");
+        assert!(lite["bundle"]["windows"]["nsis"].is_null(), "Lite usa el mismo instalador por usuario");
     }
 
     #[test]
