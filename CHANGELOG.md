@@ -1,5 +1,15 @@
 # Historial de cambios de aiSuited
 
+## 0.3.5
+
+- **Armar con clics** (Resumen, junto a la búsqueda): una mesa de 6, 9, 3 o 2 jugadores donde tocas tu asiento y el del rival, eliges las jugadas de cada calle con fichas y añades el stack, el bote, tu mano, lo que ligaste o el resultado. Debajo ves la frase que se arma («Abrí desde el CO y pagué el 3bet del BTN») y cuántas manos tienes; desde ahí puedes ver las manos, guardar el escenario o compartirlo. Una búsqueda entendida se abre con **Editar con clics**, y en Escenarios y en Mis filtros lo encuentras como **Crear filtro** o **Editar con clics**.
+- Hay un filtro nuevo: el 3bet o el squeeze que te hizo el rival desde una posición. Lo usan el armado con clics, la búsqueda por frase y el conector MCP.
+- La búsqueda por frase entiende muchas más jugadas. En una lista de 200 frases nuevas que no se usaron para ajustarla, encuentra las manos correctas en 164 (la 0.3.4, en 107), y en ninguna busca algo distinto de lo que dijiste. Algunas que ahora entiende: «pagué el 3bet del BTN», «me hicieron squeeze del CO y foldeé», «aislé al limper del MP1 desde el HJ», «squeeze desde las ciegas vs un open», «aposté 1/3 de bote en el flop y me subieron», «abrí y todos foldearon», «robé desde el botón», «me resubieron y pagué», y el probe o el overbet del rival y tu respuesta en esa calle.
+- La búsqueda ya no toma como tuya la jugada del rival: en «el botón me metió 3bet», «he shoved the turn and I called» o «tomei 3bet do botão», el 3bet o el shove es del rival y la respuesta es tuya. Si no queda claro quién hizo la jugada, no busca y te lo dice.
+- Todas las frases que arma la mesa vuelven al mismo escenario al buscarlas, en los 770 casos de la prueba.
+- En Linux, aiSuited usa Tauri 2.13 con la versión corregida de glib (0.22.11), que resuelve un aviso de seguridad de esa biblioteca. En Windows, aiSuited y aiSuited Lite siguen sin necesitar DLL externas.
+- Las pruebas comprueban que actualizar desde la 0.3.4 con install.sh, lite.sh, el AppImage, el .deb, el .rpm o el instalador de Windows conserva el idioma, el tema propio, los filtros, los escenarios, las stats propias y su orden, los perfiles, las decisiones marcadas con su nota, las frases enseñadas y el «Ahora no» del aviso de versión. Después de actualizar, los escenarios de antes se abren en el armado con clics, y un escenario guardado con clics sigue igual tras reinstalar.
+
 ## 0.3.4
 
 - Resumen reconoce más formas de decir acciones, posiciones y tamaños de apuesta, como «Pagué el shove», «Gané sin showdown» o «Defendí la ciega grande contra el botón entre 20 y 40 ciegas». Revisa el filtro que entendió antes de ver las manos.

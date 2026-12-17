@@ -19,6 +19,8 @@ Los comandos comprueban la suma SHA-256 antes de instalar y no piden permisos de
 
 En **Resumen**, escribe «Muéstrame las manos donde pagué en el river y perdí.» o toca uno de los ejemplos. Con la biblioteca vacía, **Abrir cuatro manos de ejemplo** usa la muestra temporal incluida. La búsqueda lee las manos terminadas de todo el perfil local. Comprueba las condiciones y el recuento antes de elegir **Ver manos**. Puedes corregir la frase, editar el filtro o acotar la última consulta con «Ahora solo NLHE».
 
+Si prefieres no escribir, **Armar con clics** te muestra una mesa: tocas tu asiento y el del rival, eliges las jugadas de cada calle y la frase se arma sola, por ejemplo «Abrí desde el CO y pagué el 3bet del BTN». Ves cuántas manos coinciden y puedes verlas, guardar el escenario o compartirlo. Una búsqueda entendida se abre con **Editar con clics**. [Captura](docs/0.3.5/es-constructor.png)
+
 En **Resumen → Escenarios** puedes buscar por nombre, autor o condiciones y probar las 46 frases del [glosario en español](GLOSARIO.md). Después de buscar, elige **Guardar escenario** para reutilizar el filtro o **Compartir escenario** para copiarlo. Revisa el nombre y las fechas antes de enviarlo. El texto incluye las condiciones y el nombre, sin manos ni resultados. Quien lo reciba puede pegarlo en **Importar escenario**, revisar cuántas manos coinciden en su biblioteca y guardarlo incluso si todavía no tiene manos.
 
 | Para revisar | Prueba con |
@@ -44,7 +46,7 @@ La cabecera muestra modalidad, jugadores, tamaño de mesa, nivel, ciegas y ante 
 
 Elige Instagram Stories (vertical), WhatsApp y Discord (cuadrado) o X (horizontal). Son formatos sugeridos. La acción larga se reparte en imágenes numeradas que puedes recorrer con **Anterior** y **Siguiente**. El menú del sistema permite compartir toda la serie o una imagen según el dispositivo. **Guardar todos los PNG** crea una carpeta nueva en el lugar que elijas. También puedes copiar la imagen visible o usar **Mostrar en carpeta** tras guardar. aiSuited genera los archivos localmente y no accede a tus cuentas.
 
-## aiSuited 0.3.4
+## aiSuited 0.3.5
 
 Por decisión de Ewald, la aplicación y el conector MCP ya no consultan qué programas están abiertos. [Historial de cambios](CHANGELOG.md).
 

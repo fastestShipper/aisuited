@@ -1,0 +1,161 @@
+/* Armar escenario: mesa a la izquierda, jugadas a la derecha, frase y botones abajo. */
+#study-dialog:has(.escenario-clics) { width: min(76rem, calc(100vw - 2rem)); }
+.escenario-clics {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  grid-template-areas: "izq der" "pie pie";
+  gap: 1rem 1.4rem;
+  align-items: start;
+}
+.ec-izq { grid-area: izq; display: grid; gap: .6rem; min-width: 0; }
+.ec-der { grid-area: der; display: grid; gap: .7rem; min-width: 0; }
+.ec-fila { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .6rem; min-width: 0; }
+.ec-titulo { min-width: 5.5rem; color: var(--text-2); font-size: .78rem; font-weight: 600; }
+.ec-segmento { flex-wrap: wrap; border-radius: 14px; }
+.ec-segmento button { min-height: 1.75rem; }
+.ec-stack label { display: grid; gap: .2rem; color: var(--text-2); font-size: .78rem; font-weight: 600; }
+.ec-stack input { width: 7rem; }
+
+/* La mesa: el mismo tapete que el reproductor, hero siempre abajo. */
+.ec-mesa { position: relative; aspect-ratio: 16 / 10; min-height: 15.5rem; margin: .2rem 0; }
+.ec-mesa::before {
+  content: "";
+  position: absolute;
+  inset: 13% 10%;
+  background: var(--felt);
+  border: .45rem solid var(--felt-rim);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--felt-edge), inset 0 1px 0 rgb(255 255 255 / .14), inset 0 0 40px rgb(0 0 0 / .3);
+}
+.ec-centro {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 52%;
+  margin: 0;
+  color: var(--text-2);
+  font-size: .78rem;
+  line-height: 1.4;
+  text-align: center;
+  transform: translate(-50%, -50%);
+}
+.ec-asiento {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: .15rem;
+  min-width: 4.6rem;
+  padding: .3rem .5rem;
+  color: var(--text);
+  background: var(--plate);
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  box-shadow: var(--mv-brillo), 0 6px 14px -8px rgb(0 0 0 / .55);
+  font-size: .8rem;
+  /* «translate» y no «transform»: el resorte al presionar (vidrio.css) usa transform y no debe mover el asiento. */
+  translate: -50% -50%;
+}
+.ec-pos { color: var(--text-strong); font-weight: 700; }
+.ec-pos small { color: var(--text-2); font-weight: 500; }
+.ec-cartas { display: flex; gap: .15em; font-size: .95rem; }
+.ec-cartas:empty { display: none; }
+.ec-cartas.ec-dorso .playing-card { opacity: .8; }
+.ec-estado { color: var(--text-2); font-size: .7rem; font-weight: 600; }
+.ec-boton {
+  position: absolute;
+  top: -.55rem;
+  right: -.45rem;
+  display: grid;
+  place-items: center;
+  width: 1.2rem;
+  height: 1.2rem;
+  color: #1c1c1e;
+  background: var(--card-face);
+  border-radius: 50%;
+  box-shadow: 0 1px 3px rgb(0 0 0 / .4);
+  font-size: .62rem;
+  font-weight: 800;
+}
+.ec-asiento[data-papel="hero"] { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-line), 0 6px 14px -8px rgb(0 0 0 / .55); }
+.ec-asiento[data-papel="hero"] .ec-estado { color: var(--accent-text); }
+.ec-asiento[data-papel^="rival"] { border-color: var(--loss); }
+.ec-asiento[data-papel="rival"] .ec-estado { color: var(--loss); }
+.ec-asiento[data-papel="rival-pendiente"] { border-style: dashed; }
+
+/* Jugadas por calle: fichas elegidas y, debajo, las que siguen. */
+.ec-calle { display: grid; gap: .45rem; min-width: 0; padding: .7rem .8rem; background: var(--pozo); border: 1px solid var(--line); border-radius: var(--radius-s); }
+.ec-calle h3 { margin: 0; }
+.ec-calle > p { margin: 0; font-size: .78rem; }
+.ec-linea { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem; margin: 0; padding: 0; list-style: none; }
+.ec-linea li { display: flex; align-items: center; font-size: .8rem; }
+.ec-linea li + li::before { content: "→"; margin-right: .3rem; color: var(--text-3); }
+.ec-ficha, .ec-op {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  padding: .2rem .6rem .2rem .25rem;
+  border-radius: 999px;
+  font-size: .8rem;
+}
+.ec-ficha { color: var(--text-strong); background: var(--accent-soft); border: 1px solid var(--accent-line); }
+.ec-ficha[data-actor="r"] { background: var(--loss-soft); border-color: color-mix(in oklab, var(--loss) 45%, transparent); }
+.ec-actor {
+  padding: .05rem .4rem;
+  color: var(--text-2);
+  background: var(--control);
+  border-radius: 999px;
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+}
+.ec-opciones { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem; }
+.ec-op { min-height: 1.9rem; }
+.ec-op[data-actor="h"] .ec-actor { color: var(--accent-text); }
+.ec-op[data-actor="r"] .ec-actor { color: var(--loss); }
+.ec-falta { color: var(--text-2); font-style: italic; }
+.ec-extra { min-height: 1.8rem; font-size: .78rem; }
+.ec-calle .ec-fila label { display: grid; gap: .2rem; color: var(--text-2); font-size: .78rem; font-weight: 600; }
+.ec-calle .ec-fila input { width: 7.5rem; }
+
+/* Pie fijo: la frase y la cuenta se ven siempre, también al bajar por las calles. */
+.ec-pie {
+  grid-area: pie;
+  position: sticky;
+  bottom: -1.4rem;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "frase cuenta" "nombre acciones";
+  align-items: center;
+  gap: .5rem 1rem;
+  margin: 0 -1.4rem -1.4rem;
+  padding: .8rem 1.4rem 1rem;
+  background: var(--dialog-bg, var(--surface-solid));
+  border-top: 1px solid var(--line);
+}
+.ec-frase { grid-area: frase; margin: 0; color: var(--text-strong); font-size: .95rem; font-weight: 600; line-height: 1.4; }
+.ec-cuenta { grid-area: cuenta; color: var(--text-2); font-size: .85rem; font-variant-numeric: tabular-nums; text-align: right; }
+.ec-pie > label { grid-area: nombre; display: flex; align-items: center; gap: .5rem; color: var(--text-2); font-size: .8rem; font-weight: 600; }
+.ec-pie > label input { flex: 1; min-width: 0; }
+.ec-pie .actions { grid-area: acciones; justify-content: end; }
+
+@media (max-width: 900px) {
+  .escenario-clics { grid-template-columns: minmax(0, 1fr); grid-template-areas: "izq" "der" "pie"; }
+  .ec-pie { grid-template-columns: minmax(0, 1fr); grid-template-areas: "frase" "cuenta" "nombre" "acciones"; }
+  .ec-cuenta { text-align: left; }
+}
+
+/* Ultra Light: tinta negra sobre blanco, como la mesa del reproductor. */
+[data-theme="inkpaper"] .ec-mesa::before { border: 2px solid #000; box-shadow: none; }
+[data-theme="inkpaper"] .ec-asiento { border-width: 1.5px; border-radius: 2px; box-shadow: none; }
+[data-theme="inkpaper"] .ec-asiento[data-papel="hero"] { border: 4px double #000; box-shadow: none; }
+[data-theme="inkpaper"] .ec-asiento[data-papel^="rival"] { border: 2px solid #000; }
+[data-theme="inkpaper"] .ec-asiento[data-papel="rival-pendiente"] { border-style: dashed; }
+[data-theme="inkpaper"] :is(.ec-estado, .ec-asiento[data-papel] .ec-estado) { color: #000; }
+[data-theme="inkpaper"] .ec-boton { border: 1.5px solid #000; box-shadow: none; }
+[data-theme="inkpaper"] .ec-ficha[data-actor="r"] { border-style: dashed; }
+[data-theme="inkpaper"] .ec-calle { background: none; border-color: #000; }

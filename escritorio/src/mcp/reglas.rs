@@ -27,6 +27,7 @@ pub const ACCIONES: &[(&str, &str)] = &[
     ("f", "Fold"),
     ("xc", "Check-call"),
     ("xr", "Check-raise"),
+    ("xf", "Check-fold"),
     ("bc", "Bet-call"),
     ("bf", "Bet-fold"),
 ];

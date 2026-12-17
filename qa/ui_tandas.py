@@ -154,10 +154,13 @@ def verify_profiles(suite,click_text,fill):
     wait_for("selector de perfiles",lambda:ui.visible("#player-profiles input"))
     original_id=ui.read("return document.querySelector('#player-profiles select').value;")
     fill("#player-profiles input","Segundo estudiante")
+    # Cambiar de perfil recarga la página: se marca la página vieja antes del clic y se espera
+    # al documento nuevo, ya cargado (a medio cargar aún no existe #tools-dialog).
+    ui.read("window.__qaAntesDelPerfil = true;")
     click_text("Crear","#player-profiles")
-    wait_for("cambio a biblioteca nueva",lambda:ui.read(
+    wait_for("cambio a biblioteca nueva",lambda:ui.reloaded(
         "return sessionStorage.getItem('aiSuited.profileId')!==arguments[0] && !document.querySelector('#tools-dialog').open;",
-        original_id))
+        "__qaAntesDelPerfil",original_id))
     wait_for("tour inicial del nuevo perfil",lambda:ui.visible("#tour-dialog[open]"))
     ui.click("#btn-tour-skip")
     wait_for("tour cerrado",lambda:not ui.visible("#tour-dialog[open]"))
@@ -165,9 +168,11 @@ def verify_profiles(suite,click_text,fill):
     assert ui.read("return document.documentElement.dataset.palette!=='custom';")
     ui.click("#btn-library-tools")
     wait_for("dos perfiles",lambda:ui.read("return document.querySelectorAll('#player-profiles select option').length===2;"))
-    ui.read("document.querySelector('#player-profiles select').value=arguments[0];",original_id)
+    ui.read("document.querySelector('#player-profiles select').value=arguments[0]; window.__qaAntesDelPerfil = true;",original_id)
     ui.click("#player-profiles .actions button")
-    wait_for("regreso al perfil original",lambda:ui.read("return sessionStorage.getItem('aiSuited.profileId')===arguments[0] && !document.querySelector('#tools-dialog').open",original_id))
+    wait_for("regreso al perfil original",lambda:ui.reloaded(
+        "return sessionStorage.getItem('aiSuited.profileId')===arguments[0] && !document.querySelector('#tools-dialog').open;",
+        "__qaAntesDelPerfil",original_id))
     ui.navigate("manos")
     if getattr(suite,"lite",False):
         wait_for("perfil original de Lite con sus cuatro manos",lambda:len(suite.rows())==4 and ui.read(

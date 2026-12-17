@@ -6,7 +6,7 @@ const dimensions = {
   tournament:"Torneo", currency:"Unidad", tableSize:"Jugadores",period:"Mes",
 };
 const streetNames = {preflop:"Preflop",flop:"Flop",turn:"Turn",river:"River"};
-const actionNames = {x:"Check",c:"Call",b:"Bet",r:"Raise",f:"Fold",xc:"Check-call",xr:"Check-raise",bc:"Bet-call",bf:"Bet-fold"};
+const actionNames = {x:"Check",c:"Call",b:"Bet",r:"Raise",f:"Fold",xc:"Check-call",xr:"Check-raise",xf:"Check-fold",bc:"Bet-call",bf:"Bet-fold"};
 const outcomes = {won:"Gané",lost:"Perdí",even:"Quedé a cero"};
 const spotDefaults = [
   {name:"Pagué river y perdí", filter:{riverCallLost:true}},
@@ -57,16 +57,21 @@ function metricName(id) { return metricTitle(study.catalog.get(id)??{id,label:id
 function detailLabel(k) {
   const [type,param,size]=k.split(":");
   const names={utg:"UTG",spin:"Spin & Go",ip:"IP",oop:"OOP",srp:tr("Bote con una subida preflop"),cold3:"Cold call vs 3bet",fiveBet:"5bet",jam3:"3bet shove",jam4:"4bet shove",uncontested:tr("Robo sin oposición"),defend:"Call / 3bet",raisedAfterLimp:"Limp vs raise",missedFlush:tr("Proyecto de color fallido"),vsset:"vs set",vsflush:"vs flush",
-    open:"vs open",limper:"vs limp",called:"Bet → call",donk:"Donk",xrCbet:"Check-raise vs c-bet",foldXR:"Fold vs check-raise",callXR:"Call vs check-raise",raiseXR:"Raise vs check-raise",foldShove:"Fold vs shove",raiseShove:"Raise vs shove",facingShove:"vs shove",bet:"Bet",cbet:"C-bet",
-    callTop:"Call · top pair",callSecond:"Call · second pair",topPair:"Top pair",secondPair:"Second pair",overpair:"Overpair",flush:"Flush",aceHigh:"A high",set:"Set"};
+    fourBetPot:tr("Bote 4bet"),squeezePot:tr("Bote de squeeze"),delayedCbet:tr("C-bet retrasada"),limpBehind:tr("Limp detrás de otro limp"),callRaise:tr("Call a una subida preflop"),
+    missedStraight:tr("Proyecto de escalera fallido"),missedDraw:tr("Proyecto fallido"),heroCall:"Hero call",heroFold:"Hero fold",multiway:tr("Bote multiway"),headsUp:tr("Bote heads-up"),
+    open:"vs open",limper:"vs limp",vs3bet:"vs 3bet",called:"Bet → call",donk:"Donk",xrCbet:"Check-raise vs c-bet",foldXR:"Fold vs check-raise",callXR:"Call vs check-raise",raiseXR:"Raise vs check-raise",foldShove:"Fold vs shove",raiseShove:"Raise vs shove",facingShove:"vs shove",bet:"Bet",cbet:"C-bet",
+    callTop:"Call · top pair",callSecond:"Call · second pair",topPair:"Top pair",secondPair:"Second pair",overpair:"Overpair",flush:"Flush",aceHigh:"A high",set:"Set",
+    twoPair:tr("Dobles parejas"),trips:"Trips",threeKind:tr("Trío"),straight:tr("Escalera"),fullHouse:"Full house",flushDraw:tr("Proyecto de color"),straightDraw:tr("Proyecto de escalera"),oesd:tr("Proyecto de escalera abierto"),gutshot:"Gutshot",facingXR:"vs check-raise",facingRaise:"Bet → raise",shoveCalled:tr("All-in pagado"),facingDonk:tr("Donk en contra"),facingProbe:tr("Probe en contra"),facingOverbet:tr("Overbet en contra"),facingSqueeze:tr("Frente a un squeeze"),callSqueeze:tr("Call a un squeeze"),foldSqueeze:tr("Fold a un squeeze"),callFourBet:tr("Call a un 4-bet"),noFlop:tr("Sin ver el flop"),bvb:tr("Ciega contra ciega"),limpCall:"Limp-call",limpRaise:"Limp-raise",riverBluff:tr("Farol en el river")};
   if(type==="raiseTo")return "Raise → "+Number(param)/100+" bb";
   if(type==="vsPair")return "vs "+param+param;
+  if(type==="players")return tr("{0} jugadores en el flop",param);
+  if(type==="potGt"||type==="potLt")return tr("Bote final")+(type==="potGt"?" > ":" < ")+param+" bb";
   if(type==="lt"||type==="gt")return "Stack "+(type==="lt"?"< ":"> ")+param+" bb";
   return [names[type],param==="last"||param==="any"?"":streetNames[param]||param?.toUpperCase(),size].filter(Boolean).join(" · ");
 }
 function validDetail(v) {
   if(typeof v!=="string")return false;
-  return /^(?:utg|spin|ip|oop|srp|callTop|callSecond|cold3|fiveBet|jam[34]|uncontested|defend|raisedAfterLimp|missedFlush|vsset|vsflush|(?:open|limper):(?:btn|sb|bb|co|mp1|mp2|ep|utg)|called:(?:flop|turn|river)|donk:(?:turn|river)|(?:xrCbet|foldXR|callXR|raiseXR):(?:any|flop|turn|river)|(?:foldShove|raiseShove|facingShove):(?:any|preflop|flop|turn|river)|(?:topPair|secondPair|overpair|flush|aceHigh|set):(?:flop|turn|river|last)|vsPair:[2-9TJQKA]|(?:lt|gt):[1-9]\d{0,4}|raiseTo:[1-9]\d{0,6}|(?:bet|cbet):(?:flop|turn|river|any):(?:[12]\/3|[1-9]\d{0,4}%))$/.test(v);
+  return /^(?:utg|spin|ip|oop|srp|callTop|callSecond|cold3|fiveBet|jam[34]|uncontested|defend|raisedAfterLimp|missedFlush|vsset|vsflush|fourBetPot|squeezePot|delayedCbet|limpBehind|callRaise|missedStraight|missedDraw|heroCall|heroFold|limpCall|limpRaise|riverBluff|facingSqueeze|callSqueeze|foldSqueeze|callFourBet|noFlop|bvb|(?:multiway|headsUp):(?:flop|turn|river)|players:[3-9]|pot(?:Gt|Lt):[1-9]\d{0,4}|(?:open|limper|vs3bet):(?:btn|sb|bb|co|mp1|mp2|ep|utg)|(?:called|shoveCalled):(?:any|preflop|flop|turn|river)|facingDonk:(?:any|flop|turn|river)|facingOverbet:(?:any|flop|turn|river)|facingProbe:(?:any|turn|river)|donk:(?:turn|river)|(?:xrCbet|foldXR|callXR|raiseXR):(?:any|flop|turn|river)|(?:foldShove|raiseShove|facingShove):(?:any|preflop|flop|turn|river)|(?:topPair|secondPair|overpair|flush|aceHigh|set|twoPair|trips|threeKind|straight|fullHouse):(?:flop|turn|river|last)|(?:flushDraw|straightDraw|oesd|gutshot):(?:flop|turn|any)|(?:facingXR|facingRaise):(?:any|flop|turn|river)|vsPair:[2-9TJQKA]|(?:lt|gt):[1-9]\d{0,4}|raiseTo:[1-9]\d{0,6}|(?:bet|cbet):(?:flop|turn|river|any):(?:[12]\/3|[1-9]\d{0,4}%))$/.test(v);
 }
 
 function filterLabel(f) {
@@ -566,7 +571,8 @@ function openPrefs() {
 }
 function openSpots() {
   const body=showStudyDialog("Mis filtros y estadísticas"), menu=element("div",null,"actions");
-  menu.append(control("Escenarios",()=>abrirEscenarios()),control("Crear filtro",()=>openBuilder()),control("Crear estadística",()=>openBuilder({kind:"stat"})),control("Importar regla",()=>ruleTransfer()));
+  // «Crear filtro» abre el armado con clics; el formulario de siempre queda como «Modo avanzado».
+  menu.append(control("Escenarios",()=>abrirEscenarios()),control("Crear filtro",()=>abrirConstructor()),control("Modo avanzado",()=>openBuilder()),control("Crear estadística",()=>openBuilder({kind:"stat"})),control("Importar regla",()=>ruleTransfer()));
   body.append(menu,element("h3",tr("Filtros oficiales")));
   for(const spot of spotDefaults) {
     const row=element("div",null,"rule-row");row.append(element("span",tr(spot.name),"item-name"),
@@ -613,7 +619,7 @@ function ruleTransfer(rule) {
   });body.append(b);
 }
 byId("btn-prefs").onclick=openPrefs;
-byId("btn-builder").onclick=()=>{const f=handFilter(filter.checked);openBuilder({filter:filtersValid(f)?f:{}});};
+byId("btn-builder").onclick=()=>{const f=handFilter(filter.checked);abrirConstructor({filter:filtersValid(f)?f:{}});};
 byId("btn-spots").onclick=openSpots;
 byId("btn-find-hands").onclick=()=>window.abrirLectura("salas");
 byId("btn-csv").onclick=async()=>{

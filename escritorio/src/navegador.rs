@@ -55,7 +55,7 @@ fn portal(url: &str) -> Result<(), gtk::glib::Error> {
 }
 
 #[cfg(target_os = "linux")]
-use gtk::glib::ToVariant;
+use gtk::glib::variant::ToVariant;
 
 #[cfg(windows)]
 pub fn abrir(url: &str) -> std::io::Result<()> {

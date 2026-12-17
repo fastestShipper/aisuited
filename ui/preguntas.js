@@ -45,7 +45,8 @@
       previous = "";
       result.append(element("span", mensajeSinFiltro(analysis, warning)), control("Corregir", edit, "tonal"),
         control("Crear filtro", () => openBuilder(), "text-action"),
-        control("Enseñar una frase",()=>editarAtajo({frase:query}),"tonal"));
+        control("Enseñar una frase",()=>editarAtajo({frase:query}),"tonal"),
+        control("Armar con clics", () => abrirConstructor(), "tonal"));
       return;
     }
 
@@ -67,7 +68,8 @@
       }, "primario"));
       if (partial) result.append(control("Enseñar una frase", () => editarAtajo({frase:query, filtro:filter}), "tonal"));
       result.append(control("Corregir", edit, "tonal"),
-        control("Editar filtro", () => openBuilder({filter}), "text-action"));
+        control("Editar filtro", () => openBuilder({filter}), "text-action"),
+        control("Editar con clics", () => abrirConstructor({filter}), "tonal"));
       if (partial) return;
       result.append(control("Guardar como atajo",()=>editarAtajo({filtro:filter}),"tonal"));
       const scenario={name:resumenConsulta(filter).slice(0,90),filter};

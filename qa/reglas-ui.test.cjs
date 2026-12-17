@@ -98,7 +98,7 @@ test("busca calls perdidos con lenguaje corriente y puntuación final",()=>{
 });
 test("no elimina negaciones ni descarta condiciones desconocidas",()=>{
   for(const q of ["No hice call en el river y perdí.", "Manos donde no pagué en el river y perdí",
-    "Pagué river y no perdí.", "Nunca hice call en el river", "hice call en el river y perdí con proyecto fallido.",
+    "Pagué river y no perdí.", "Nunca hice call en el river", "hice call en el river y perdí con un bad beat.",
     "hice call sin showdown contra top pair", "No call river", "BB sin pagar", "no 3bet","BB y sin", "20.5-40bb", "Manos donde hice call en el river y perdí. Sin burbuja",
     "call river y", "BB con", "AKs pero no GG"]) assert.equal(query(q),null,q);
 });

@@ -541,6 +541,34 @@ addTranslations(`
 Robo sin oposición|Uncontested steal|Roubo sem oposição|Steal ohne Gegenwehr|无人跟注的偷盲|Кража блайндов без сопротивления
 Proyecto de color fallido|Missed flush draw|Projeto de flush que não completou|Geplatzter Flushdraw|未完成的同花听牌|Незакрывшееся флеш-дро
 Bote con una subida preflop|Single-raised pot|Pote com um aumento pré-flop|Pot mit einem Raise vor dem Flop|翻前单次加注底池|Банк с одним рейзом на префлопе
+Bote 4bet|4-bet pot|Pote 4-bet|4-Bet-Pot|4-bet 底池|4-бет банк
+Bote de squeeze|Squeeze pot|Pote de squeeze|Squeeze-Pot|挤压底池|Банк со сквизом
+C-bet retrasada|Delayed c-bet|C-bet atrasada|Verzögerte C-Bet|延迟持续下注|Отложенный контбет
+Limp detrás de otro limp|Limp behind another limper|Limp atrás de outro limp|Limp hinter einem anderen Limper|跟在他人溜入后溜入|Лимп после чужого лимпа
+Call a una subida preflop|Called a single preflop raise|Call em um aumento pré-flop|Call gegen einen Raise vor dem Flop|翻前跟注单次加注|Колл одного рейза на префлопе
+Proyecto de escalera fallido|Missed straight draw|Projeto de sequência que não completou|Geplatzter Straßendraw|未完成的顺子听牌|Незакрывшееся стрит-дро
+Proyecto fallido|Missed draw|Projeto que não completou|Geplatzter Draw|未完成的听牌|Незакрывшееся дро
+Bote multiway|Multiway pot|Pote multiway|Multiway-Pot|多人底池|Мультивей банк
+Bote heads-up|Heads-up pot|Pote heads-up|Heads-up-Pot|单挑底池|Банк один на один
+{0} jugadores en el flop|{0} players on the flop|{0} jogadores no flop|{0} Spieler am Flop|翻牌圈 {0} 名玩家|{0} игроков на флопе
+Bote final|Final pot|Pote final|Endpot|最终底池|Итоговый банк
+Dobles parejas|Two pair|Dois pares|Zwei Paare|两对|Две пары
+Trío|Trips|Trinca|Drilling|三条|Трипс
+Escalera|Straight|Sequência|Straße|顺子|Стрит
+Proyecto de color|Flush draw|Projeto de flush|Flushdraw|同花听牌|Флеш-дро
+Proyecto de escalera|Straight draw|Projeto de sequência|Straßendraw|顺子听牌|Стрит-дро
+Proyecto de escalera abierto|Open-ended straight draw|Projeto de sequência aberto|Beidseitiger Straßendraw|两头顺听牌|Двустороннее стрит-дро
+Farol en el river|River bluff|Blefe no river|Bluff am River|河牌诈唬|Блеф на ривере
+All-in pagado|Called all-in|All-in pago|Gecallter All-in|被跟注的全下|Оплаченный олл-ин
+Donk en contra|Facing a donk bet|Diante de um donk|Gegen eine Donk-Bet|面对领先下注|Против донк-бета
+Probe en contra|Facing a probe bet|Diante de um probe|Gegen eine Probe-Bet|面对试探下注|Против проб-бета
+Overbet en contra|Facing an overbet|Diante de um overbet|Gegen eine Overbet|面对超池下注|Против овербета
+Frente a un squeeze|Facing a squeeze|Diante de um squeeze|Gegen einen Squeeze|面对挤压|Против сквиза
+Call a un squeeze|Called a squeeze|Call em um squeeze|Call gegen einen Squeeze|跟注挤压|Колл сквиза
+Fold a un squeeze|Folded to a squeeze|Fold para um squeeze|Fold gegen einen Squeeze|面对挤压弃牌|Фолд на сквиз
+Call a un 4-bet|Called a 4-bet|Call em um 4-bet|Call gegen eine 4-Bet|跟注 4-bet|Колл 4-бета
+Sin ver el flop|Didn't see the flop|Sem ver o flop|Ohne Flop|未看翻牌|Без флопа
+Ciega contra ciega|Blind vs blind|Blind contra blind|Blind gegen Blind|盲注对盲注|Блайнд против блайнда
 Mis frases|My phrases|Minhas frases|Meine Ausdrücke|我的短语|Мои фразы
 Palabra o frase|Word or phrase|Palavra ou frase|Wort oder Ausdruck|词语或短语|Слово или фраза
 Enseñar una frase|Teach a phrase|Ensinar uma frase|Ausdruck beibringen|教一个短语|Добавить фразу
