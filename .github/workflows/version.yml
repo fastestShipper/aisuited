@@ -49,6 +49,8 @@ jobs:
           cargo --version; node --version
           # Que los binarios no lleven rutas del runner.
           echo "RUSTFLAGS=--remap-path-prefix=$GITHUB_WORKSPACE=/aisuited --remap-path-prefix=$HOME/.cargo=/cargo --remap-path-prefix=$HOME/.rustup=/rustup" >> "$GITHUB_ENV"
+          # QuickJS incorpora __FILE__ desde C. El remapeo de Rust no alcanza a esos archivos.
+          echo "CFLAGS=-ffile-prefix-map=$GITHUB_WORKSPACE=/aisuited -ffile-prefix-map=$HOME/.cargo=/cargo" >> "$GITHUB_ENV"
       - name: Pruebas del programa
         run: cargo test --workspace --locked
       - name: Pruebas de la interfaz

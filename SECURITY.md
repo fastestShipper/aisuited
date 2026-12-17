@@ -28,6 +28,7 @@ Usa aiSuited para estudiar después de jugar y consulta las reglas de tu sala.
 - **El código de aiSuited no tiene cliente de red propio.** `reqwest` y `hyper` aparecen en `Cargo.lock` porque Tauri los incluye, pero el código de `escritorio/src` no los usa ni abre conexiones.
 - **La política de contenido de la ventana** ([`escritorio/tauri.conf.json`](escritorio/tauri.conf.json)) solo permite conexiones a la propia app, a su canal interno y a `https://aisuited.net/api/pedidos`. Una prueba automática falla si esa lista cambia.
 - **La ventana solo navega por la interfaz empaquetada** y no puede abrir ventanas nuevas ([`escritorio/src/main.rs`](escritorio/src/main.rs)).
+- **aiSuited no se conecta sola a internet.** Cuando pulsas un botón de enlace en «Acerca de», se abre el navegador del sistema. La app solo le pasa direcciones de una [lista fija](escritorio/src/acerca.rs) para visitar la web, consultar las descargas o ver el código fuente y la licencia. El aviso de versión usa el reloj del equipo.
 - **Las tipografías y los textos de estudio vienen dentro de la app.** No hay analíticas, publicidad ni búsqueda automática de actualizaciones.
 - **Lo único que sale de tu equipo es lo que envías tú.** El formulario «Pídele a spewtard» manda tu texto y hasta tres capturas que elijas, y solo cuando pulsas Enviar. El receptor convierte las capturas a WebP y les quita los metadatos. El pedido y sus capturas se guardan 90 días en el servidor y después se borran solos. Detalles en [SEGURIDAD.md](SEGURIDAD.md) y [`pedidos/README.md`](pedidos/README.md).
 - **Los scripts de personalización siguen las mismas reglas.** Corren con la misma política de contenido, así que tampoco pueden conectarse a otros sitios.
@@ -49,7 +50,7 @@ El conector MCP oficial corre en tu equipo, lee la biblioteca del perfil activo.
 
    En `ui/` solo deben aparecer las lecturas de archivos propios (`temas/`, `estudio/`) y el envío de `ui/pedido.js`. En `escritorio/src/` no debe aparecer nada. `cargo tree` muestra que `reqwest` solo llega a través de `tauri`.
 3. **Comprueba la privacidad.** Revisa los accesos al sistema en la aplicación y el conector, y verifica que no solicitan una lista de procesos.
-4. **Mira el tráfico.** Con la app abierta, importa y estudia una sesión mientras observas las conexiones (`ss -tp` en Linux, el Monitor de recursos en Windows o un firewall de aplicaciones). No debe haber conexiones hasta que envíes un pedido.
+4. **Mira el tráfico.** Con la app abierta, importa y estudia una sesión mientras observas las conexiones (`ss -tp` en Linux, el Monitor de recursos en Windows o un firewall de aplicaciones). La app solo debe conectarse cuando envías un pedido. Si abres un enlace de «Acerca de», la conexión la hace el navegador.
 5. **Compila tú mismo** si no quieres usar los binarios oficiales. Instrucciones en [AGENTS.md](AGENTS.md). Las descargas oficiales publican sus sumas SHA-256 para verificar que no cambiaron.
 
 ## Cómo auditarlo con un agente

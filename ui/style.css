@@ -1904,6 +1904,36 @@ html[data-desplazado] .topbar { --vd-fondo: var(--surface-solid); box-shadow: va
 }
 .ayuda-accesos > button .ic { width: 1.25rem; height: 1.25rem; color: var(--accent-bright); }
 .locale-control { grid-template-columns: 1fr; }
+
+/* «Acerca de aiSuited» (acerca.js): versión, fecha, edición, sistema y commit. */
+.acerca-cabeza { display: flex; align-items: center; gap: .9rem; }
+/* La misma marca que la barra lateral: el trébol de metal, o el plano en Inkpaper y Lite. */
+.acerca-marca { flex: none; width: 3.6rem; height: 3.6rem; }
+.acerca-nombre { margin: 0; font-size: 1.6rem; line-height: 1.1; }
+.acerca-version { margin: .3rem 0 0; color: var(--text-2); font-variant-numeric: tabular-nums; }
+.acerca-datos { display: grid; gap: .35rem; margin: 0; }
+.acerca-datos > div { display: flex; justify-content: space-between; gap: 1rem; padding-bottom: .35rem; border-bottom: 1px solid var(--line); }
+.acerca-datos > div:last-child { padding-bottom: 0; border-bottom: 0; }
+.acerca-datos dt { color: var(--text-2); }
+.acerca-datos dd { margin: 0; color: var(--text-strong); font-variant-numeric: tabular-nums; text-align: right; }
+.actions.acerca-enlaces { display: flex; flex-wrap: wrap; gap: .5rem; }
+.acerca-nota { margin: 0; font-size: .8125rem; }
+/* La versión al pie de la barra lateral: se ve siempre, sin llamar la atención. */
+.side-version {
+  min-height: 0;
+  padding: .1rem .35rem;
+  color: var(--text-2);
+  background: transparent;
+  border: 0;
+  font-size: .62rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .01em;
+  opacity: .8;
+}
+.side-version:hover { color: var(--text-strong); opacity: 1; }
+.aviso-version { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .75rem; }
+.aviso-version[hidden] { display: none; }
 .locale-control select { width: 100%; }
 
 /* Tour no modal: anclado abajo a la derecha para no tapar lo que señala */

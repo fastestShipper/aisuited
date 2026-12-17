@@ -200,7 +200,13 @@ fn backup_restores_preferences_mark_and_tournaments_in_another_installation() {
             .map(|s| (s.id, s.cases, s.opportunities)).collect::<Vec<_>>()
     };
     let older = dir.path().join("previa.sqlite3");
-    let sin_spot = "DROP TABLE hand_spot; DELETE FROM library_migrations WHERE name GLOB 'spot-*';";
+    // Esquema publicado en la 0.3.3, sin la tabla de frases.
+    fs::copy(&backup.file, &older).unwrap();
+    Connection::open(&older).unwrap().execute_batch("DROP TABLE vocabulary;").unwrap();
+    assert_eq!(second.restore_from(&older).unwrap().hands, 4);
+    assert_eq!(second.get_preferences().unwrap(), prefs);
+    assert_eq!(stats(&second), stats(&first));
+    let sin_spot = "DROP TABLE vocabulary; DROP TABLE hand_spot; DELETE FROM library_migrations WHERE name GLOB 'spot-*';";
     fs::copy(&backup.file, &older).unwrap();
     Connection::open(&older).unwrap().execute_batch(&format!("DROP TABLE gg_legacy_ids; {sin_spot}")).unwrap();
     assert_eq!(second.restore_from(&older).unwrap().hands, 4);

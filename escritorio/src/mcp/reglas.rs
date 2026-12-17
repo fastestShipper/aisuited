@@ -219,6 +219,9 @@ fn filtro_valido(filtro: &Value, nivel: usize, presupuesto: &mut usize) -> bool 
                         && accion.as_str().is_some_and(|a| ACCIONES.iter().any(|(codigo, _)| *codigo == a))
                 })
             }),
+            "details" => valor.as_array().is_some_and(|a| (1..=10).contains(&a.len()) &&
+                a.iter().all(|v| v.as_str().is_some_and(crate::detalles::valid))),
+            "wager" => valor.as_str().and_then(crate::apuestas::Wager::parse).is_some(),
             "namedPko" => valor.as_bool() == Some(true),
             "riverCallLost" | "threeBetPot" => valor.is_boolean(),
             "potMinBb" => valor.as_u64().is_some_and(|p| (1..=100000).contains(&p)),

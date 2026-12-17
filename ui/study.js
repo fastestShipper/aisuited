@@ -54,6 +54,21 @@ function displayValue(key,val) {
   return labels[val] ? tr(labels[val]) : String(val);
 }
 function metricName(id) { return metricTitle(study.catalog.get(id)??{id,label:id}); }
+function detailLabel(k) {
+  const [type,param,size]=k.split(":");
+  const names={utg:"UTG",spin:"Spin & Go",ip:"IP",oop:"OOP",srp:tr("Bote con una subida preflop"),cold3:"Cold call vs 3bet",fiveBet:"5bet",jam3:"3bet shove",jam4:"4bet shove",uncontested:tr("Robo sin oposición"),defend:"Call / 3bet",raisedAfterLimp:"Limp vs raise",missedFlush:tr("Proyecto de color fallido"),vsset:"vs set",vsflush:"vs flush",
+    open:"vs open",limper:"vs limp",called:"Bet → call",donk:"Donk",xrCbet:"Check-raise vs c-bet",foldXR:"Fold vs check-raise",callXR:"Call vs check-raise",raiseXR:"Raise vs check-raise",foldShove:"Fold vs shove",raiseShove:"Raise vs shove",facingShove:"vs shove",bet:"Bet",cbet:"C-bet",
+    callTop:"Call · top pair",callSecond:"Call · second pair",topPair:"Top pair",secondPair:"Second pair",overpair:"Overpair",flush:"Flush",aceHigh:"A high",set:"Set"};
+  if(type==="raiseTo")return "Raise → "+Number(param)/100+" bb";
+  if(type==="vsPair")return "vs "+param+param;
+  if(type==="lt"||type==="gt")return "Stack "+(type==="lt"?"< ":"> ")+param+" bb";
+  return [names[type],param==="last"||param==="any"?"":streetNames[param]||param?.toUpperCase(),size].filter(Boolean).join(" · ");
+}
+function validDetail(v) {
+  if(typeof v!=="string")return false;
+  return /^(?:utg|spin|ip|oop|srp|callTop|callSecond|cold3|fiveBet|jam[34]|uncontested|defend|raisedAfterLimp|missedFlush|vsset|vsflush|(?:open|limper):(?:btn|sb|bb|co|mp1|mp2|ep|utg)|called:(?:flop|turn|river)|donk:(?:turn|river)|(?:xrCbet|foldXR|callXR|raiseXR):(?:any|flop|turn|river)|(?:foldShove|raiseShove|facingShove):(?:any|preflop|flop|turn|river)|(?:topPair|secondPair|overpair|flush|aceHigh|set):(?:flop|turn|river|last)|vsPair:[2-9TJQKA]|(?:lt|gt):[1-9]\d{0,4}|raiseTo:[1-9]\d{0,6}|(?:bet|cbet):(?:flop|turn|river|any):(?:[12]\/3|[1-9]\d{0,4}%))$/.test(v);
+}
+
 function filterLabel(f) {
   const items = [];
   for (const [key,val] of Object.entries(f)) {
@@ -64,6 +79,12 @@ function filterLabel(f) {
       items.push((key==="exclude"?tr("Excluir")+" ":"")+"("+val.map(filterLabel).join(sep)+")");
     }
     else if(key==="namedPko")items.push(tr("PKO en el nombre del torneo"));
+    else if(key==="details")items.push(...val.map(detailLabel));
+    else if(key==="wager"){
+      const [play,street,size]=val.split(":");
+      const names={allin:"All-in",shove:"Shove",callShove:"Call vs all-in",overbet:"Overbet",bet:"Bet",call:"Call"};
+      items.push([streetNames[street],names[play],size].filter(Boolean).join(" · "));
+    }
     else if(key==="stackBb")items.push(tr("Stack inicial")+" "+(val[0]===val[1]?val[0]:val.join("–"))+" bb");
     else if(key==="potMinBb")items.push(tr("Bote mínimo")+" "+val+" bb");
     else if(key==="threeBetPot")items.push(tr(val?"Bote 3bet":"Sin botes 3bet"));
@@ -280,7 +301,7 @@ function selectField(label,options,initial) {
   input.value=initial ?? "";
   return {input,wrap:formField(label,input)};
 }
-function ruleFilterForm(initial={}) {
+function ruleFilterForm(initial={},atajo=false) {
   const fields=element("div",null,"form-grid"), values={};
   function choice(key,label,options) {
     if(typeof initial[key]==="string" && initial[key] && !options.some(([code])=>code===initial[key]))options=[...options,[initial[key],String(initial[key])]];
@@ -313,6 +334,19 @@ function ruleFilterForm(initial={}) {
   values.threeBetPot.value=initial.threeBetPot==null?"":initial.threeBetPot?"yes":"no";
   const pko=element("input");pko.type="checkbox";pko.checked=!!initial.namedPko;
   const pkoLabel=element("label",null,"check");pkoLabel.append(pko,tr("PKO en el nombre del torneo"));fields.append(pkoLabel);
+  // Los importes que vienen de la búsqueda o de un atajo compartido
+  // conservan su valor exacto al abrir el editor.
+  if(atajo || initial.wager) {
+    const wagers=["allin","shove","callShove","overbet"].flatMap(play=>
+      ["any",...Object.keys(streetNames)].map(street=>play+":"+street));
+    if(initial.wager && !wagers.includes(initial.wager))wagers.push(initial.wager);
+    choice("wager","Apuesta",wagers.map(wager=>[wager,filterLabel({wager})]));
+  }
+  const details=(initial.details||[]).map(k=>{
+    const input=element("input");input.type="checkbox";input.checked=true;
+    const label=element("label",null,"check");label.append(input,detailLabel(k));fields.append(label);
+    return {k,input};
+  });
   const combined={all:[...(initial.all||[])],any:[...(initial.any||[])],exclude:[...(initial.exclude||[])]};
   const combine=element("details"),combineSummary=element("summary",tr("Combinar filtros"));
   const clauses=element("div",null,"vertical");
@@ -345,10 +379,18 @@ function ruleFilterForm(initial={}) {
   const river=element("input");river.type="checkbox";river.checked=!!initial.riverCallLost;
   const strict=element("label");strict.append(river," ",tr("Pagué river y perdí"));
   const result=element("div",null,"vertical");
-  result.append(fields,element("h3",tr("Mi secuencia de acciones")),sequence,strict,combine);
+  const title=element("h3",tr("Mi secuencia de acciones"));
+  if(atajo){
+    const primary=element("div",null,"form-grid"),more=element("details");
+    for(const key of ["position","outcome","stat","sample"])primary.append(values[key].closest("label"));
+    more.append(element("summary",tr("Más condiciones")),fields,combine);
+    result.append(primary,title,sequence,strict,more);
+  } else result.append(fields,title,sequence,strict,combine);
   function read() {
     const f={};
     for(const [key,input] of Object.entries(values)) if(input.value.trim() && !input.disabled) f[key]=input.value.trim();
+    const kept=details.filter(d=>d.input.checked).map(d=>d.k);
+    if(kept.length)f.details=kept;
     if (pko.checked) f.namedPko=true;
     if (f.stackLow || f.stackHigh) f.stackBb=[Number(f.stackLow||0),Number(f.stackHigh||100000)];
     delete f.stackLow;delete f.stackHigh;
@@ -380,6 +422,10 @@ function filtersValid(f,depth=0,budget={n:0}) {
     else if(key==="streetActions") {
       if(!v || Object.getPrototypeOf(v)!==Object.prototype ||
         !Object.entries(v).every(([s,a])=>Object.hasOwn(streetNames,s)&&typeof a==="string"&&Object.hasOwn(actionNames,a)))return false;
+    } else if(key==="details"){
+      if(!Array.isArray(v)||!v.length||v.length>10||!v.every(validDetail))return false;
+    } else if(key==="wager"){
+      if(typeof v!=="string" || !/^(?:(?:allin|shove|callShove|overbet):(?:any|preflop|flop|turn|river)|(?:bet|call):(?:preflop|flop|turn|river):[1-9]\d{0,4}bb|bet:(?:preflop|flop|turn|river):[1-9]\d{0,4}%)$/.test(v))return false;
     } else if(key==="stackBb"){
       if(!Array.isArray(v)||v.length!==2||!v.every(Number.isInteger)||v[0]<0||v[0]>v[1]||v[1]<1||v[1]>100000)return false;
     } else if(key==="potMinBb"){if(!Number.isInteger(v)||v<1||v>100000)return false;}

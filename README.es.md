@@ -30,9 +30,9 @@ En **Resumen → Escenarios** puedes buscar por nombre, autor o condiciones y pr
 
 «BB vs BTN» incluye todas tus respuestas a la apertura del botón cuando la acción llega limpia a la ciega grande. «Defendí BB vs BTN» exige que hayas pagado o resubido. HJ se muestra como MP2 y LJ como MP1. «30bb» significa exactamente 30 ciegas iniciales. Para abarcar una muestra más amplia, escribe un intervalo como «20–40bb».
 
-La búsqueda se ejecuta en tu equipo y no usa IA, agente, conexión ni cuenta. Es una gramática fija para las frases y la jerga del [glosario](GLOSARIO.md) y sus combinaciones. El español tiene el vocabulario más amplio y los acentos son opcionales. También funcionan términos comunes de poker en inglés, como «Show me hands where I called on the river and lost», y un conjunto limitado de palabras en portugués, como «Paguei no river e perdi». Los meses con año («enero 2026») solo se leen en español. No entiende frases en alemán, chino ni ruso: en esos idiomas de la interfaz, la aplicación sugiere abreviaturas cortas en inglés, como «call river lost».
+La búsqueda funciona en tu equipo sin IA ni conexión. Reconoce combinaciones del [glosario](GLOSARIO.md), incluida jerga en inglés y portugués, y expresiones básicas en alemán, chino y ruso. Si entiende parte de la frase, busca con lo que entendió y muestra qué quedó fuera. Si no puede aplicar una negación o distinguir quién jugó, detiene la búsqueda. El stack se mide al inicio de la mano. No calcula el stack efectivo, la burbuja ni el ICM. Revisa siempre las condiciones antes de ver las manos.
 
-No es conversación libre. No deduce el stack efectivo, la burbuja, el ICM, la textura de la mesa ni los tamaños de apuesta. Si queda una palabra o condición sin reconocer, la búsqueda no aplica ningún filtro, muestra qué palabras no entendió y ofrece **Crear filtro**. Las negaciones como «no» o «nunca» y las combinaciones sin soporte tampoco aplican filtro y piden revisar las condiciones. Excluir botes 3bet sí se admite, como en «BB 20-40bb sin botes 3bet». El stack es el tuyo al inicio, el bote mínimo se mide antes del reparto y PKO exige un nombre de torneo identificado como progresivo.
+En **Enseñar una frase** puedes guardar un filtro con el nombre que tú uses. Por ejemplo, guarda «Pagué 2bb en el river y perdí» como «Mi repaso del domingo». En **Mis frases** puedes editar y compartir tus atajos. Consulta la versión y su fecha en **Ayuda → Acerca de aiSuited**.
 
 ## Compartir una decisión
 
@@ -44,7 +44,7 @@ La cabecera muestra modalidad, jugadores, tamaño de mesa, nivel, ciegas y ante 
 
 Elige Instagram Stories (vertical), WhatsApp y Discord (cuadrado) o X (horizontal). Son formatos sugeridos. La acción larga se reparte en imágenes numeradas que puedes recorrer con **Anterior** y **Siguiente**. El menú del sistema permite compartir toda la serie o una imagen según el dispositivo. **Guardar todos los PNG** crea una carpeta nueva en el lugar que elijas. También puedes copiar la imagen visible o usar **Mostrar en carpeta** tras guardar. aiSuited genera los archivos localmente y no accede a tus cuentas.
 
-## aiSuited 0.3.3
+## aiSuited 0.3.4
 
 Por decisión de Ewald, la aplicación y el conector MCP ya no consultan qué programas están abiertos. [Historial de cambios](CHANGELOG.md).
 
@@ -94,10 +94,11 @@ Desde un AppImage, `instalar` y `config` apuntan al archivo `.AppImage`. Si lo m
 | `listar_sesiones`, `listar_torneos` | Sesiones y torneos, con el filtro listo para estudiarlos |
 | `ver_mano`, `abrir_en_replayer` | Una mano paso a paso, o abierta en el replayer de la aplicación |
 | `listar_reglas`, `probar_regla`, `guardar_regla`, `quitar_regla` | Filtros y estadísticas propias con el formato de la aplicación |
+| `probar_frase`, `listar_vocabulario`, `guardar_frase`, `quitar_frase` | [Probar frases y gestionar atajos por perfil](skills/aisuited-vocabulario/SKILL.md) |
 | `listar_marcas`, `marcar_decision`, `anotar_decision` | La cola de decisiones con sus etiquetas, notas y estados |
 
 - **Solo local.** Habla con el agente por stdio (entrada y salida estándar), no abre conexiones de red y lee la biblioteca del perfil activo. Lo que el agente lea de tu biblioteca lo trata el proveedor de ese agente.
-- **Escritura acotada.** Solo guarda filtros, estadísticas propias, marcas y notas. Con `--solo-lectura` no escribe nada. Si aiSuited está abierto, lo nuevo aparece al volver a su ventana.
+- **Escritura acotada.** Solo guarda filtros, estadísticas propias, atajos, marcas y notas. Con `--solo-lectura` no escribe nada. Si aiSuited está abierto, lo nuevo aparece al volver a su ventana.
 - **Juego limpio.** El conector usa la biblioteca local. Sirve para estudiar manos terminadas, nunca como ayuda en tiempo real.
 
 Para crear escenarios con un agente, pídele «Busca si ya tengo un filtro de calls perdidos en river en NLHE. Si falta, créalo y dime cuántas manos encuentra antes de guardarlo». La [guía para agentes](skills/aisuited-escenarios/SKILL.md) está incluida en el conector como recurso `aisuited://skills/aisuited-escenarios/SKILL.md`. Si el cliente solo admite herramientas, el agente puede pedirla a `catalogo` con `{"guia":"escenarios"}`. Para buscar por texto en las reglas usa `listar_reglas` con `{"buscar":"river NLHE"}`.

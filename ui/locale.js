@@ -531,6 +531,41 @@ Editar filtro|Edit filter|Editar filtro|Filter bearbeiten|编辑筛选|Изме�
 Entendí «{0}».|Matched “{0}”.|Entendi «{0}».|Erkannt „{0}“.|识别条件为“{0}”。|Распознано «{0}».
 No reconocí «{0}». No apliqué ningún filtro.|I didn't understand “{0}”. No filter was applied.|Não reconheci «{0}». Nenhum filtro foi aplicado.|„{0}“ nicht erkannt. Kein Filter angewendet.|无法识别“{0}”。未应用筛选。|Не удалось распознать «{0}». Фильтр не применён.
 Revisa las condiciones. No entendí la frase completa.|Check the conditions. I couldn't match the whole search.|Confira as condições. Não entendi a frase inteira.|Prüfe die Bedingungen. Die Suche war nicht eindeutig.|请检查条件。未能识别完整请求。|Проверьте условия. Не удалось распознать запрос целиком.
+Entendí: {0}|Understood: {0}|Entendi: {0}|Verstanden: {0}|已理解：{0}|Понял: {0}
+No entendí: {0}|Not understood: {0}|Não entendi: {0}|Nicht verstanden: {0}|未理解：{0}|Не понял: {0}
+«{0}» cambia el sentido de la frase. No apliqué ningún filtro.|“{0}” changes the meaning of the search. No filter was applied.|«{0}» muda o sentido da frase. Nenhum filtro foi aplicado.|„{0}“ ändert den Sinn der Suche. Kein Filter angewendet.|“{0}”会改变搜索的意思。未应用筛选。|«{0}» меняет смысл запроса. Фильтр не применён.
+«{0}» describe lo que hizo otro jugador. No apliqué ningún filtro.|“{0}” describes another player's action. No filter was applied.|«{0}» descreve o que outro jogador fez. Nenhum filtro foi aplicado.|„{0}“ beschreibt die Aktion eines anderen Spielers. Kein Filter angewendet.|“{0}”描述的是其他玩家的行动。未应用筛选。|«{0}» описывает действие другого игрока. Фильтр не применён.
+«{0}» se puede leer de más de una manera. No apliqué ningún filtro.|“{0}” can be read more than one way. No filter was applied.|«{0}» pode ser lido de mais de uma forma. Nenhum filtro foi aplicado.|„{0}“ ist mehrdeutig. Kein Filter angewendet.|“{0}”有多种理解方式。未应用筛选。|«{0}» можно понять по-разному. Фильтр не применён.
+`);
+addTranslations(`
+Robo sin oposición|Uncontested steal|Roubo sem oposição|Steal ohne Gegenwehr|无人跟注的偷盲|Кража блайндов без сопротивления
+Proyecto de color fallido|Missed flush draw|Projeto de flush que não completou|Geplatzter Flushdraw|未完成的同花听牌|Незакрывшееся флеш-дро
+Bote con una subida preflop|Single-raised pot|Pote com um aumento pré-flop|Pot mit einem Raise vor dem Flop|翻前单次加注底池|Банк с одним рейзом на префлопе
+Mis frases|My phrases|Minhas frases|Meine Ausdrücke|我的短语|Мои фразы
+Palabra o frase|Word or phrase|Palavra ou frase|Wort oder Ausdruck|词语或短语|Слово или фраза
+Enseñar una frase|Teach a phrase|Ensinar uma frase|Ausdruck beibringen|教一个短语|Добавить фразу
+Editar atajo|Edit shortcut|Editar atalho|Kürzel bearbeiten|编辑快捷短语|Изменить сокращение
+Guardar como atajo|Save as shortcut|Salvar como atalho|Als Kürzel speichern|保存为快捷短语|Сохранить как сокращение
+En práctica, los atajos se borran al salir.|Practice shortcuts are cleared when you leave practice mode.|Os atalhos de treino são apagados ao sair do modo de treino.|Beim Verlassen des Übungsmodus werden die dort erstellten Kürzel gelöscht.|退出练习模式时会清除练习中保存的快捷短语。|При выходе из режима тренировки сохранённые в нём фразы удаляются.
+Guarda una palabra o frase completa para este filtro. Solo se usará en este perfil.|Save a word or a whole phrase for this filter. It works only in this profile.|Salve uma palavra ou frase inteira para este filtro. Ela só vale neste perfil.|Speichere ein Wort oder einen ganzen Ausdruck für diesen Filter. Er gilt nur in diesem Profil.|为此筛选条件保存一个词或完整短语，仅在此个人资料中使用。|Сохраните слово или целую фразу для этого фильтра. Она будет работать только в этом профиле.
+Elige al menos una condición.|Choose at least one condition.|Escolha ao menos uma condição.|Wähle mindestens eine Bedingung.|请至少选择一个条件。|Выберите хотя бы одно условие.
+Más condiciones|More conditions|Mais condições|Weitere Bedingungen|更多条件|Другие условия
+Compartir atajo|Share shortcut|Compartilhar atalho|Kürzel teilen|分享快捷短语|Поделиться сокращением
+Importar atajo|Import shortcut|Importar atalho|Kürzel importieren|导入快捷短语|Импортировать сокращение
+Comparte solo la frase y sus condiciones. Revisa que no contengan datos personales.|Only the phrase and its conditions are shared. Check for personal details first.|Compartilhe só a frase e as condições. Verifique se não há dados pessoais.|Nur Ausdruck und Bedingungen werden geteilt. Prüfe sie auf persönliche Daten.|仅分享短语和条件。请检查是否含有个人信息。|Публикуются только фраза и условия. Проверьте, нет ли в них личных данных.
+Copiar texto|Copy text|Copiar texto|Text kopieren|复制文本|Скопировать текст
+Texto copiado.|Text copied.|Texto copiado.|Text kopiert.|文本已复制。|Текст скопирован.
+Selecciona y copia el texto.|Select and copy the text.|Selecione e copie o texto.|Markiere und kopiere den Text.|请选择并复制文本。|Выделите и скопируйте текст.
+Revisar atajo|Review shortcut|Revisar atalho|Kürzel prüfen|检查快捷短语|Проверить сокращение
+Pega el texto del atajo|Paste the shortcut text|Cole o texto do atalho|Text des Kürzels einfügen|粘贴快捷短语文本|Вставьте текст сокращения
+Todavía no has guardado frases en este perfil.|No saved phrases in this profile yet.|Você ainda não salvou frases neste perfil.|Noch keine Ausdrücke in diesem Profil gespeichert.|此个人资料尚无保存的短语。|В этом профиле пока нет сохранённых фраз.
+Confirmar eliminación|Confirm removal|Confirmar exclusão|Löschen bestätigen|确认删除|Подтвердить удаление
+No se pudo abrir el vocabulario.|Could not open your vocabulary.|Não foi possível abrir o vocabulário.|Wortschatz konnte nicht geöffnet werden.|无法打开词汇表。|Не удалось открыть словарь.
+Revisa la frase y las condiciones.|Check the phrase and conditions.|Confira a frase e as condições.|Prüfe den Ausdruck und die Bedingungen.|请检查短语和条件。|Проверьте фразу и условия.
+La app ya reconoce esta expresión. Elige otra.|The app already recognizes this expression. Choose another.|O app já reconhece essa expressão. Escolha outra.|Die App kennt diesen Ausdruck bereits. Wähle einen anderen.|应用已识别此表达，请换一个。|Приложение уже знает это выражение. Выберите другое.
+Ya tienes ese atajo. Edítalo o elige otra frase.|You already have this shortcut. Edit it or choose another phrase.|Você já tem esse atalho. Edite ou escolha outra frase.|Das Kürzel ist vergeben. Bearbeite es oder wähle einen anderen Ausdruck.|快捷短语已存在。请编辑它或使用其他短语。|Такое сокращение уже есть. Измените его или выберите другую фразу.
+El atajo ya no está en este perfil.|This shortcut is no longer in this profile.|O atalho não está mais neste perfil.|Dieses Kürzel gibt es im Profil nicht mehr.|此快捷短语已不在当前个人资料中。|В этом профиле больше нет такого сокращения.
+Se alcanzó el límite de 200 atajos.|The limit of 200 shortcuts has been reached.|O limite de 200 atalhos foi atingido.|Das Limit von 200 Kürzeln ist erreicht.|已达到 200 个快捷短语的上限。|Достигнут лимит в 200 сокращений.
 `);
 addTranslations(`
 Frases de ejemplo|Sample phrases|Frases de exemplo|Beispielsätze|示例语句|Примеры фраз
@@ -604,6 +639,25 @@ No se pudo compartir. Prueba con Guardar PNG.|Could not share. Try Save PNG.|Nã
 No se pudo copiar la imagen. Prueba con Guardar PNG.|Could not copy the image. Try Save PNG.|Não foi possível copiar a imagem. Tente Salvar PNG.|Bild konnte nicht kopiert werden. Versuche PNG speichern.|无法复制图片。请尝试保存 PNG。|Не удалось скопировать изображение. Сохраните PNG.
 Otro programa está usando el portapapeles. Vuelve a intentarlo en un momento.|Another program is using the clipboard. Try again in a moment.|Outro programa está usando a área de transferência. Tente novamente em instantes.|Ein anderes Programm verwendet gerade die Zwischenablage. Versuche es gleich noch einmal.|另一个程序正在使用剪贴板。请稍后再试。|Буфер обмена занят другой программой. Повторите попытку через минуту.
 En macOS, aiSuited no puede copiar la imagen al portapapeles. Usa Guardar PNG y adjunta el archivo.|On macOS, aiSuited can’t copy the image to the clipboard. Use Save PNG and attach the file.|No macOS, o aiSuited não consegue copiar a imagem para a área de transferência. Use Salvar PNG e anexe o arquivo.|Unter macOS kann aiSuited das Bild nicht in die Zwischenablage kopieren. Nutze PNG speichern und hänge die Datei an.|在 macOS 上，aiSuited 无法把图片复制到剪贴板。请使用“保存 PNG”并附加文件。|В macOS aiSuited не может скопировать изображение в буфер обмена. Сохраните PNG и прикрепите файл.
+`);
+// «Acerca de aiSuited» y el aviso de versión vieja (acerca.js).
+addTranslations(`
+Acerca de aiSuited|About aiSuited|Sobre o aiSuited|Über aiSuited|关于 aiSuited|О программе aiSuited
+Acerca de {0}|About {0}|Sobre o {0}|Über {0}|关于 {0}|О программе {0}
+Versión {0}|Version {0}|Versão {0}|Version {0}|版本 {0}|Версия {0}
+del {0}|from {0}|de {0}|vom {0}|发布于 {0}|от {0}
+Edición|Edition|Edição|Edition|版本类型|Редакция
+Sistema|System|Sistema|System|系统|Система
+Commit|Commit|Commit|Commit|提交|Коммит
+Sitio web|Website|Site|Website|网站|Сайт
+Código fuente|Source code|Código-fonte|Quellcode|源代码|Исходный код
+Ver si hay una versión nueva|Check for a new version|Ver se há uma versão nova|Nach neuer Version sehen|查看是否有新版本|Проверить новую версию
+aiSuited no se conecta a internet para buscar versiones. Este botón abre la página de descargas en tu navegador.|aiSuited doesn’t go online to look for versions. This button opens the downloads page in your browser.|O aiSuited não se conecta à internet para procurar versões. Este botão abre a página de downloads no seu navegador.|aiSuited geht nicht online, um nach Versionen zu suchen. Diese Schaltfläche öffnet die Downloadseite in deinem Browser.|aiSuited 不会联网查找新版本。此按钮会在你的浏览器中打开下载页面。|aiSuited не выходит в интернет, чтобы искать версии. Эта кнопка откроет страницу загрузок в вашем браузере.
+Tu {0} es del {1} ({2}). Puede haber una versión nueva.|Your {0} is from {1} ({2}). There may be a newer version.|Seu {0} é de {1} ({2}). Pode haver uma versão nova.|Dein {0} ist vom {1} ({2}). Es gibt vielleicht eine neuere Version.|你的 {0} 发布于 {1}（{2}）。可能有新版本。|Ваша версия {0} от {1} ({2}). Возможно, есть новая версия.
+Ver descargas|See downloads|Ver downloads|Downloads ansehen|查看下载|Открыть загрузки
+Ahora no|Not now|Agora não|Nicht jetzt|以后再说|Не сейчас
+No se pudo abrir el navegador.|Couldn’t open the browser.|Não foi possível abrir o navegador.|Der Browser konnte nicht geöffnet werden.|无法打开浏览器。|Не удалось открыть браузер.
+No se pudo abrir el navegador. Escribe esta dirección en tu navegador: {0}|Couldn’t open the browser. Type this address in your browser: {0}|Não foi possível abrir o navegador. Digite este endereço no seu navegador: {0}|Der Browser konnte nicht geöffnet werden. Gib diese Adresse in deinem Browser ein: {0}|无法打开浏览器。请在浏览器中输入此地址：{0}|Не удалось открыть браузер. Введите этот адрес в браузере: {0}
 `);
 collectInterfaceText();
 chooseLanguage(activeLang);

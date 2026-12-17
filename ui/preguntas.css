@@ -7,6 +7,9 @@
 #ask-result:not(:empty) { border-top:1px solid var(--line); padding-top:.65rem; gap:.65rem; font-size:.9rem }
 #ask-result strong { color:var(--text-strong) }
 #ask-result span { overflow-wrap:anywhere }
+/* Búsqueda con una parte sin entender: el aviso ocupa su propia línea, con borde de advertencia. */
+#ask-result .ask-partial { flex-basis:100%; padding:.35rem .7rem; border-left:3px solid var(--loss); border-radius:8px; background:color-mix(in srgb, var(--loss) 8%, transparent); color:var(--text-strong) }
+#ask-result .ask-partial strong { color:inherit }
 #ask-result:empty, html:not([data-library="empty"]) #ask-empty { display:none }
 @media(max-width:1000px) { #ask label { width:100% } }
 #ask-matches:not(:empty) { display:flex; align-items:center; flex-wrap:wrap; gap:.5rem; border-top:1px solid var(--line); margin-top:.6rem; padding-top:.6rem; color:var(--text-2); font-size:.85rem }
@@ -22,3 +25,12 @@
 .scenario-row,.scenario-info { overflow-wrap:anywhere }
 #scenario-import,#scenario-share { box-sizing:border-box; resize:vertical; min-height:7rem; font-size:.825rem }
 @media(max-width:625px) { #ask-library { max-width:100% } #ask-input { flex-basis:100% } }
+
+.phrase-panel > label { display:grid; gap:.4rem; font-weight:600; color:var(--text-2) }
+.phrase-panel :is(label,select,input,textarea) { min-width:0; max-width:100% }
+.phrase-panel .item-name,.phrase-panel .scenario-info { overflow-wrap:anywhere }
+.phrase-panel summary { cursor:pointer; color:var(--accent); padding:.4rem 0 }
+.phrase-panel .rule-row { flex-wrap:wrap }
+@media (min-width:700px) {
+  .phrase-panel .vertical > .form-grid { grid-template-columns:repeat(4,minmax(0,1fr)) }
+}

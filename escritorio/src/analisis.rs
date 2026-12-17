@@ -28,7 +28,7 @@ use crate::util::{MICROS_PER_DAY, UNIX_EPOCH_MICROS, days0001_from_civil, round1
 mod builtins;
 #[allow(dead_code)]
 #[path = "analisis/cartas.rs"]
-mod cartas;
+pub(crate) mod cartas;
 #[allow(dead_code)]
 #[path = "analisis/context.rs"]
 mod context;
@@ -402,6 +402,10 @@ pub struct StudyFilter {
     pub to: Option<i64>,
     pub stat: Option<String>,
     pub sample: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub wager: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub details: Option<Vec<String>>,
     pub street_actions: BTreeMap<String, String>,
     pub river_call_lost: bool,
     pub outcome: Option<String>,
@@ -514,6 +518,22 @@ impl StudyFilter {
             values.push(Value::Integer(1 << bit));
         } else if self.sample.is_some() {
             return Err("Elige una estadística para consultar la muestra.".into());
+        }
+        if let Some(details) = &self.details {
+            if !(1..=10).contains(&details.len()) || !details.iter().all(|d| crate::detalles::valid(d)) {
+                return Err("Condiciones no admitidas.".into());
+            }
+            let title = if details.iter().any(|k| k=="spin") {
+                "(SELECT name FROM tournaments t WHERE t.site=aisuited_sala(s.site) AND t.id=s.tournament)"
+            } else { "NULL" };
+            parts.push(format!("aisuited_details((SELECT r.replay FROM hands r WHERE r.rowid=h.rowid),
+                s.big_blind,(SELECT data FROM hand_extras x WHERE x.hand_id=h.id),{title},?)"));
+            values.push(Value::Text(serde_json::to_string(details)?));
+        }
+        if let Some(wager) = &self.wager {
+            crate::apuestas::Wager::parse(wager).ok_or("Apuesta desconocida.")?;
+            parts.push("aisuited_wager((SELECT r.replay FROM hands r WHERE r.rowid=h.rowid),s.big_blind,?)".into());
+            values.push(Value::Text(wager.clone()));
         }
         for (street, actions) in &self.street_actions {
             if !matches!(street.as_str(), "preflop" | "flop" | "turn" | "river") {

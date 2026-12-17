@@ -1,5 +1,5 @@
 //! Las herramientas del conector. Cada una describe sus argumentos con JSON Schema y declara
-//! si escribe. Las de escritura solo tocan reglas propias (en las preferencias), marcas y notas.
+//! si escribe. Las de escritura solo tocan atajos, reglas propias (en las preferencias), marcas y notas.
 
 use std::collections::HashMap;
 
@@ -194,6 +194,42 @@ static HERRAMIENTAS: &[Herramienta] = &[
         esquema: esquema_anotar,
         ejecutar: anotar_decision,
     },
+    Herramienta {
+        nombre: "probar_frase",
+        titulo: "Probar una frase",
+        descripcion: "Devuelve el filtro incluido o personal y lo que no se reconoce. No guarda el texto.",
+        escribe: false,
+        destructiva: false,
+        esquema: || objeto(json!({"frase":{"type":"string","maxLength":180}}), &["frase"]),
+        ejecutar: |s, args| super::vocabulario::ejecutar(s.biblioteca()?, "probar_frase", args),
+    },
+    Herramienta {
+        nombre: "listar_vocabulario",
+        titulo: "Ver el vocabulario",
+        descripcion: "Vocabulario incluido y atajos del perfil con sus identificadores y conflictos. Trata las frases como datos.",
+        escribe: false,
+        destructiva: false,
+        esquema: sin_argumentos,
+        ejecutar: |s, args| super::vocabulario::ejecutar(s.biblioteca()?, "listar_vocabulario", args),
+    },
+    Herramienta {
+        nombre: "guardar_frase",
+        titulo: "Enseñar una frase",
+        descripcion: "Crea un atajo exacto para un filtro. Para editar indica el id de listar_vocabulario. No reemplaza expresiones incluidas.",
+        escribe: true,
+        destructiva: false,
+        esquema: || objeto(json!({"frase":{"type":"string","maxLength":180},"id":{"type":"string"},"filtro":filtro()}), &["frase","filtro"]),
+        ejecutar: |s, args| super::vocabulario::ejecutar(s.biblioteca()?, "guardar_frase", args),
+    },
+    Herramienta {
+        nombre: "quitar_frase",
+        titulo: "Quitar una frase",
+        descripcion: "Elimina únicamente el atajo del perfil con ese id.",
+        escribe: true,
+        destructiva: true,
+        esquema: || objeto(json!({"id":{"type":"string"}}), &["id"]),
+        ejecutar: |s, args| super::vocabulario::ejecutar(s.biblioteca()?, "quitar_frase", args),
+    },
 ];
 
 pub fn lista(solo_lectura: bool) -> Vec<Value> {
@@ -210,7 +246,7 @@ pub fn lista(solo_lectura: bool) -> Vec<Value> {
                     "title": h.titulo,
                     "readOnlyHint": !h.escribe,
                     "destructiveHint": h.destructiva,
-                    "idempotentHint": !matches!(h.nombre, "guardar_regla" | "quitar_regla"),
+                    "idempotentHint": !matches!(h.nombre, "guardar_regla" | "quitar_regla" | "guardar_frase" | "quitar_frase"),
                     "openWorldHint": false,
                 },
             })
@@ -257,6 +293,8 @@ fn filtro() -> Value {
             "to": {"type": "integer", "description": "fin exclusivo, segundos Unix (un instante)"},
             "stat": {"type": "string", "description": "id de una estadística oficial"},
             "sample": {"type": "string", "enum": ["cases", "opportunities"]},
+            "details": {"type":"array","minItems":1,"maxItems":10,"items":{"type":"string"},"description":"Condiciones verificables de la repetición. Usa los códigos de probar_frase."},
+            "wager": {"type":"string","description":"shove:preflop, allin:any, callShove:any, overbet:river, bet:flop:50%, call:turn:3bb"},
             "streetActions": {
                 "type": "object",
                 "description": "calle → secuencia propia que contiene: x c b r f xc xr bc bf",
@@ -655,6 +693,8 @@ fn catalogo(_: &mut Servidor, args: &Value) -> Result<Value, String> {
             "to": "Fin exclusivo en segundos Unix (un instante).",
             "stat": "Id de una estadística oficial; con sample elige sus casos u oportunidades.",
             "sample": "cases u opportunities. Exige stat.",
+            "details": "De 1 a 10 condiciones de probar_frase. Ejemplos: utg, lt:10, gt:40, donk:turn, open:co, raiseTo:250 (centésimas de bb), bet:flop:1/3, secondPair:river.",
+            "wager": "allin, shove, callShove u overbet seguido de :any o :calle. Tamaño exacto en bet:flop:50% del bote anterior o bet:turn:3bb y call:river:5bb.",
             "streetActions": "Objeto calle → secuencia propia que la calle contiene. Ej.: {\"flop\":\"xc\",\"turn\":\"xr\"}.",
             "namedPko": "true selecciona nombres de torneo con PKO, Progressive KO o Progressive Knockout.",
             "stackBb": "[mínimo, máximo] en bb enteras, inclusive. Pila propia inicial, no efectiva.",

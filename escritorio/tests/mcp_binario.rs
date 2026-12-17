@@ -31,7 +31,11 @@ fn el_binario_sirve_el_conector_por_stdio_con_la_biblioteca_de_ejemplo() {
         "clientInfo": {"name": "prueba", "version": "1"}}));
     assert_eq!(init["serverInfo"]["version"], env!("CARGO_PKG_VERSION"));
     let herramientas = pedir(2, "tools/list", json!({}));
-    assert_eq!(herramientas["tools"].as_array().unwrap().len(), 16);
+    let tools = herramientas["tools"].as_array().unwrap();
+    assert_eq!(tools.len(), 20);
+    for name in ["probar_frase", "listar_vocabulario", "guardar_frase", "quitar_frase"] {
+        assert!(tools.iter().any(|tool| tool["name"] == name), "{name}");
+    }
     let estado = pedir(3, "tools/call", json!({"name": "estado", "arguments": {}}));
     let estado: Value = serde_json::from_str(estado["content"][0]["text"].as_str().unwrap()).unwrap();
     assert_eq!(estado["manos"], 5);

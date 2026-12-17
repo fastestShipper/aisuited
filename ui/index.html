@@ -26,10 +26,12 @@
   <script src="sesiones.js" defer></script>
   <script src="marcas.js" defer></script>
   <script src="pedido.js" defer></script>
+  <script src="acerca.js" defer></script>
   <script src="inicio.js" defer></script>
   <link rel="stylesheet" href="preguntas.css">
   <script src="consultas.js" defer></script>
   <script src="escenarios.js" defer></script>
+  <script src="vocabulario.js" defer></script>
   <script src="preguntas.js" defer></script>
   <link rel="stylesheet" href="historia.css">
   <script src="historia.js" defer></script>
@@ -45,6 +47,7 @@
     <symbol id="ic-barras" viewBox="0 0 24 24"><path d="M4 20h16M7 20v-7M12 20V5M17 20V10"/></symbol>
     <symbol id="ic-replay" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M10.2 8.6v6.8l5.6-3.4z"/></symbol>
     <symbol id="ic-biblioteca" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v6c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 12v6c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8v-6"/></symbol>
+    <symbol id="ic-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.2M12 7.8v.2"/></symbol>
     <symbol id="ic-ayuda" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.7 2.2c-.8.5-1.3 1-1.3 2M12 16.8v.2"/></symbol>
     <symbol id="ic-importar" viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></symbol>
     <symbol id="ic-marcador" viewBox="0 0 24 24"><path d="M7 4h10a1 1 0 0 1 1 1v15l-6-4.2L6 20V5a1 1 0 0 1 1-1z"/></symbol>
@@ -94,6 +97,8 @@
           <label><input type="radio" name="theme" id="theme-grafito" value="grafito" checked><svg class="ic" aria-hidden="true"><use href="#ic-cristal"/></svg><span>Regular · Cristal</span></label>
           <label><input type="radio" name="theme" id="theme-inkpaper" value="inkpaper"><svg class="ic" aria-hidden="true"><use href="#ic-sol"/></svg><span>Ultra Light · Inkpaper</span></label>
         </fieldset>
+        <!-- La versión que corre, sin abrir menús; abre «Acerca de» (acerca.js). -->
+        <button type="button" id="side-version" class="side-version" aria-haspopup="dialog" aria-controls="acerca" hidden></button>
       </div>
     </aside>
 
@@ -145,6 +150,7 @@
           <div id="recalc-status" class="aviso recalc-status" role="status" hidden><span id="recalc-text"></span><progress id="recalc-progress" max="1" value="0" aria-labelledby="recalc-text"></progress></div>
           <p id="recalc-kept" class="aviso" hidden></p>
           <p id="time-notice" class="aviso" hidden><span></span> <button type="button" id="time-notice-ok" class="text-action">Entendido</button></p>
+          <p id="aviso-version" class="aviso aviso-version" role="status" hidden><span></span> <button type="button" id="aviso-version-ver" class="text-action">Ver descargas</button> <button type="button" id="aviso-version-luego" class="text-action">Ahora no</button></p>
         </div>
 
         <!-- Resumen -->
@@ -155,6 +161,7 @@
               <input id="ask-input" type="search" maxlength="180" required autocomplete="off" spellcheck="false" placeholder="Escribe una jugada con tus palabras" aria-describedby="ask-examples">
               <button type="submit" class="primario">Buscar</button>
               <button type="button" id="ask-library" class="tonal"><svg class="ic" aria-hidden="true"><use href="#ic-filtro"/></svg><span>Escenarios</span></button>
+              <button type="button" id="ask-vocabulary" class="tonal">Mis frases</button>
             </form>
             <div id="ask-examples">
               <span>Prueba con</span>
@@ -437,6 +444,7 @@
       <button id="btn-appearance" type="button"><svg class="ic" aria-hidden="true"><use href="#ic-cristal"/></svg><span>Apariencia</span></button>
       <button id="btn-guide" type="button"><svg class="ic" aria-hidden="true"><use href="#ic-libro"/></svg><span>Guía de estudio</span></button>
       <button id="practice-start" type="button"><svg class="ic" aria-hidden="true"><use href="#ic-cartas"/></svg><span>Practicar con cuatro manos de ejemplo</span></button>
+      <button id="btn-acerca" type="button" aria-haspopup="dialog" aria-controls="acerca"><svg class="ic" aria-hidden="true"><use href="#ic-info"/></svg><span>Acerca de aiSuited</span></button>
     </div>
     <label class="locale-control">Idioma <select id="locale"><option value="es" lang="es">Español</option><option value="en" lang="en">English</option><option value="pt" lang="pt">Português</option><option value="de" lang="de">Deutsch</option><option value="zh" lang="zh">中文</option><option value="ru" lang="ru">Русский</option></select></label>
     <section class="grupo">
@@ -450,6 +458,31 @@
     </section>
     <div class="dialog-actions">
       <button type="button" id="btn-tour-restart" class="ghost">Repetir tour</button>
+    </div>
+  </dialog>
+  <dialog id="acerca" class="dialog acerca" aria-labelledby="acerca-titulo">
+    <header class="study-head"><h2 id="acerca-titulo">Acerca de aiSuited</h2><form method="dialog"><button>Cerrar</button></form></header>
+    <div class="acerca-cabeza">
+      <span class="brand-mark acerca-marca" aria-hidden="true"><img class="marca-metal" src="marca/trebol.png" alt="" width="176" height="176" decoding="async" draggable="false"><svg class="marca-plana" focusable="false"><use href="#marca-trebol"/></svg></span>
+      <div>
+        <p id="acerca-nombre" class="acerca-nombre wordmark" translate="no">aiSuited</p>
+        <p id="acerca-version" class="acerca-version"></p>
+      </div>
+    </div>
+    <dl class="acerca-datos">
+      <div><dt>Edición</dt><dd id="acerca-edicion" translate="no"></dd></div>
+      <div><dt>Sistema</dt><dd id="acerca-sistema" translate="no"></dd></div>
+      <div><dt>Commit</dt><dd id="acerca-commit" translate="no"></dd></div>
+    </dl>
+    <div class="actions acerca-enlaces">
+      <button type="button" data-pagina="web"><span>Sitio web</span></button>
+      <button type="button" data-pagina="codigo"><span>Código fuente</span></button>
+      <button type="button" data-pagina="licencia"><span>Licencia</span></button>
+    </div>
+    <p class="subtle acerca-nota">aiSuited no se conecta a internet para buscar versiones. Este botón abre la página de descargas en tu navegador.</p>
+    <p id="acerca-estado" class="aviso" role="status" hidden></p>
+    <div class="dialog-actions">
+      <button type="button" id="acerca-buscar" class="primario" data-pagina="descargas">Ver si hay una versión nueva</button>
     </div>
   </dialog>
   <dialog id="pedido" class="dialog pedido" aria-labelledby="pedido-titulo" aria-describedby="pedido-intro">

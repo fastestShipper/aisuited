@@ -2,7 +2,7 @@
 //!
 //! `aisuited mcp` habla JSON-RPC 2.0 por stdio, una línea por mensaje, con agentes de
 //! programación (Claude Code, Codex y otros clientes MCP). Solo lee la biblioteca local del
-//! perfil activo y solo escribe filtros, estadísticas propias, marcas y notas.
+//! perfil activo y solo escribe filtros, frases, estadísticas propias, marcas y notas.
 //!
 //! El conector sirve para estudiar manos terminadas, nunca como ayuda en tiempo real.
 
@@ -11,6 +11,7 @@ mod equipo;
 mod herramientas;
 mod instalar;
 mod reglas;
+pub mod vocabulario;
 
 use std::io::{BufRead, Write};
 use std::path::{Path, PathBuf};
@@ -23,6 +24,8 @@ pub use datos::{Origen, fijar_identificador};
 /// Versiones del protocolo MCP que este servidor entiende, de la más nueva a la más antigua.
 pub const PROTOCOLOS: &[&str] = &["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
 
+const URI_FRASES: &str = "aisuited://skills/aisuited-vocabulario/SKILL.md";
+const GUIA_FRASES: &str = include_str!("../../../skills/aisuited-vocabulario/SKILL.md");
 const URI_ESCENARIOS: &str = "aisuited://skills/aisuited-escenarios/SKILL.md";
 const GUIA_ESCENARIOS: &str = include_str!("../../../skills/aisuited-escenarios/SKILL.md");
 
@@ -31,8 +34,8 @@ terminadas. Este conector lee la biblioteca local del perfil activo. Empieza con
 `catalogo`: ahí están las estadísticas, los campos de filtro y los códigos de acción. Los filtros \
 usan el mismo formato que la aplicación y se combinan con `all`, `any` y `exclude`; dentro de esas \
 listas puedes nombrar una regla guardada por su id. `listar_reglas` también muestra las reglas de \
-la carpeta de personalización del jugador, que se cambian en su archivo. Solo se escriben filtros, \
-estadísticas propias, marcas y notas. Para crear o compartir escenarios, lee el recurso \
+la carpeta de personalización del jugador, que se cambian en su archivo. Solo se escriben frases, filtros, \
+estadísticas propias, marcas y notas. Para enseñar frases, lee aisuited://skills/aisuited-vocabulario/SKILL.md. Para crear o compartir escenarios, lee el recurso \
 aisuited://skills/aisuited-escenarios/SKILL.md o pide a `catalogo` la guía `escenarios`. Juego limpio: nunca uses aiSuited como ayuda en tiempo real.";
 
 /// Abre la aplicación de escritorio en una mano y un paso del replayer.
@@ -116,9 +119,16 @@ impl Servidor {
                 "uri": URI_ESCENARIOS, "name":"aisuited-escenarios",
                 "description":"Guía para crear, probar y compartir filtros de manos terminadas.",
                 "mimeType":"text/markdown"
+            },{
+                "uri": URI_FRASES, "name":"aisuited-vocabulario",
+                "description":"Probar, enseñar y compartir frases del perfil.",
+                "mimeType":"text/markdown"
             }]})),
             "resources/templates/list" => Ok(json!({"resourceTemplates":[]})),
             "resources/read" => match params.get("uri").and_then(Value::as_str) {
+                Some(URI_FRASES) => Ok(json!({"contents":[{
+                    "uri":URI_FRASES, "mimeType":"text/markdown", "text":GUIA_FRASES
+                }]})),
                 Some(URI_ESCENARIOS) => Ok(json!({"contents":[{
                     "uri":URI_ESCENARIOS, "mimeType":"text/markdown", "text":GUIA_ESCENARIOS
                 }]})),

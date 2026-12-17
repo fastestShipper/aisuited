@@ -452,6 +452,33 @@ fn register_local_time(db: &Connection) -> rusqlite::Result<()> {
         };
         Ok(Spot::of(&replay).matches(bb, bounds, three_bet))
     })?;
+    db.create_scalar_function("aisuited_details", 5, flags, |ctx| {
+        let filters: Vec<String> = serde_json::from_str(&ctx.get::<String>(4)?)
+            .map_err(|e| rusqlite::Error::UserFunctionError(Box::new(e)))?;
+        let replay = match ctx.get_raw(0) {
+            ValueRef::Blob(block) => decode_replay(block).map_err(rusqlite::Error::UserFunctionError)?,
+            ValueRef::Text(json) => serde_json::from_slice(json)
+                .map_err(|e| rusqlite::Error::UserFunctionError(Box::new(e)))?,
+            _ => return Ok(false),
+        };
+        let extras = match ctx.get_raw(2) {
+            ValueRef::Blob(block) => analisis::recalculo::decode_extras(block),
+            _ => None,
+        };
+        Ok(crate::detalles::matches(&replay, valid_big_blind(ctx.get(1)?), extras.as_ref(),
+            ctx.get::<Option<String>>(3)?.as_deref(), &filters))
+    })?;
+    db.create_scalar_function("aisuited_wager", 3, flags, |ctx| {
+        let query = ctx.get::<String>(2)?;
+        let Some(wager) = crate::apuestas::Wager::parse(&query) else {return Ok(false)};
+        let replay = match ctx.get_raw(0) {
+            ValueRef::Blob(block) => decode_replay(block).map_err(rusqlite::Error::UserFunctionError)?,
+            ValueRef::Text(json) => serde_json::from_slice(json)
+                .map_err(|e| rusqlite::Error::UserFunctionError(Box::new(e)))?,
+            _ => return Ok(false),
+        };
+        Ok(wager.matches(&replay, valid_big_blind(ctx.get(1)?)))
+    })?;
     db.create_scalar_function("aisuited_hora_local", 1, flags, |ctx| {
         Ok(crate::lectores::hora::local_del_sistema(ctx.get::<i64>(0)?))
     })

@@ -14,8 +14,9 @@ const TODAS: &[&str] = &[
     "estado", "catalogo", "buscar_manos", "leer_numeros", "curva_resultados", "ver_mano",
     "abrir_en_replayer", "listar_sesiones", "listar_torneos", "listar_reglas", "probar_regla",
     "guardar_regla", "quitar_regla", "listar_marcas", "marcar_decision", "anotar_decision",
+    "probar_frase", "listar_vocabulario", "guardar_frase", "quitar_frase",
 ];
-const DE_ESCRITURA: &[&str] = &["guardar_regla", "quitar_regla", "marcar_decision", "anotar_decision"];
+const DE_ESCRITURA: &[&str] = &["guardar_regla", "quitar_regla", "marcar_decision", "anotar_decision", "guardar_frase", "quitar_frase"];
 
 fn biblioteca_de_ejemplo() -> tempfile::TempDir {
     let dir = tempfile::tempdir().unwrap();
@@ -502,4 +503,34 @@ fn busca_escenarios_sin_acentos_por_nombre_autor_y_condiciones() {
     assert_eq!(encontradas["oficiales"],json!([]));
     assert_eq!(ok(&mut s, "listar_reglas", json!({"buscar":"sin coincidencia"}))["propias"],json!([]));
     assert!(!ok(&mut s, "listar_reglas", json!({}))["oficiales"].as_array().unwrap().is_empty());
+}
+
+#[test]
+fn ensena_prueba_y_quita_frases_sin_pisar_las_de_fabrica() {
+    let dir = biblioteca_de_ejemplo();
+    let mut s = servidor(&dir);
+    let filtro = json!({"streetActions":{"turn":"xr"},"position":"BB"});
+    for frase in ["Pagué en el river y perdí.", "call", "河牌跟注", "all-in", "BTN", "call river"] {
+        assert!(falla(&mut s,"guardar_frase",json!({"frase":frase,"filtro":filtro})).contains("reconoce"));
+    }
+    for f in [json!({}), json!({"stat":"inventada"}),json!({"handIds":["privada"]}),json!({"wager":"call:flop:2%"})] {
+        falla(&mut s,"guardar_frase",json!({"frase":"mi jugada","filtro":f}));
+    }
+    let alta = ok(&mut s,"guardar_frase",json!({"frase":"Mi trampa favorita","filtro":filtro}));
+    let id = &alta["id"];
+    assert!(falla(&mut s,"guardar_frase",json!({"frase":" MI trampa  favoríta. ","filtro":filtro})).contains("tienes"));
+    drop(s);
+    let mut s = servidor(&dir);
+    assert_eq!(ok(&mut s,"listar_vocabulario",json!({}))["propias"][0]["id"],*id);
+    assert_eq!(ok(&mut s,"probar_frase",json!({"frase":"mi trampa favorita!"}))["filtro"],filtro);
+    assert_eq!(ok(&mut s,"probar_frase",json!({"frase":"mi trampa favorita burbuja"}))["filtro"],Value::Null);
+    let parcial = ok(&mut s,"probar_frase",json!({"frase":"manos con poca ficha en la burbuja de un torneo"}));
+    assert_eq!((parcial["origen"].as_str(),&parcial["noEntendido"]),(Some("parcial"),&json!(["burbuja"])));
+    assert_eq!(parcial["filtro"],json!({"stackBb":[0,20],"format":"tournament"}));
+    ok(&mut s,"guardar_frase",json!({"id":id,"frase":"Mi misil","filtro":{"wager":"shove:any"}}));
+    assert_eq!(ok(&mut s,"probar_frase",json!({"frase":"mi misil"}))["filtro"],json!({"wager":"shove:any"}));
+    assert_eq!(ok(&mut s,"probar_frase",json!({"frase":"mi trampa favorita"}))["filtro"],Value::Null);
+    ok(&mut s,"quitar_frase",json!({"id":id}));
+    assert_eq!(ok(&mut s,"probar_frase",json!({"frase":"mi misil"}))["filtro"],Value::Null);
+    falla(&mut s,"quitar_frase",json!({"id":id}));
 }

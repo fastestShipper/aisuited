@@ -5,7 +5,9 @@
 <title>aiSuited · icono con trébol</title>
 <!-- Escena del icono de aiSuited. Es la escena Three.js de la portada de aisuited.net
      (render, tono, entorno RoomEnvironment, luces y material de las letras, sin tocar)
-     con un trébol extruido en metal verde pastel con brillo neón.
+     con un trébol extruido en metal azul intenso con brillo neón, el azul de los botones de la app
+     (ui/style.css: --accent #0091ff y --accent-bright #5cb8ff; elegido por Ewald el 16-dic-2026).
+     La web aisuited.net sigue en verde.
      Cada capa (letras, trébol) se renderiza aparte con la misma cámara y se compone
      sobre la placa grafito en un lienzo 2D. Lo exporta exportar.cjs (desde ../exportar.sh).
      Variantes: A (el trébol es el punto de la «i»), B (trébol arriba, aiSuited debajo),
@@ -104,16 +106,19 @@ const matLetras = new THREE.MeshStandardMaterial({
   roughnessMap: engrave, envMapIntensity: 2.0,
   emissive: 0x5c626b, emissiveIntensity: 0.14
 });
-// El trébol: el mismo metal, teñido de verde pastel y con un emisivo menta suave.
+// El trébol: el mismo metal, teñido del azul de los botones de la app (--accent #0091ff). Hasta el
+// 16-dic-2026 era verde pastel (metal 45b07a, emisivo 1fc070, halo 84,255,164). El tono ACES y las
+// luces blancas aclaran los colores claros, así que el metal parte de un azul oscuro (003a9a) para
+// que en pantalla quede cerca de #0091ff; el emisivo es --accent y el halo, --accent-bright.
 const hex = (n, d) => params.get(n) ? parseInt(params.get(n), 16) : d;
-const VERDE = { metal: hex('metal', 0x45b07a), emisivo: hex('emisivo', 0x1fc070), halo: [84, 255, 164] };
+const AZUL = { metal: hex('metal', 0x003a9a), emisivo: hex('emisivo', 0x0091ff), halo: [92, 184, 255] };
 // La textura grabada de la web no continúa en sus bordes: cada letra cabe en una
 // repetición, pero el trébol ocupa varias. El trébol usa la misma receta, continua.
 const engraveTrebol = makeEngraveTexture(semilla(9122026), true);
 const matTrebol = new THREE.MeshStandardMaterial({
-  color: VERDE.metal, metalness: 0.62, roughness: 0.35,
+  color: AZUL.metal, metalness: 0.62, roughness: 0.35,
   roughnessMap: engraveTrebol, envMapIntensity: 2.0,
-  emissive: VERDE.emisivo, emissiveIntensity: Number(params.get('ei') || 0.20)
+  emissive: AZUL.emisivo, emissiveIntensity: Number(params.get('ei') || 0.25)
 });
 const extrusion = { depth: 0.5, curveSegments: 10, bevelEnabled: true, bevelThickness: 0.07, bevelSize: 0.045, bevelSegments: 5 };
 
@@ -309,15 +314,15 @@ function componer({ letras, verde, conPlaca = true, sombraLetras = 0.45, halo = 
     if (verde && centroVerde) {
       const r = S * centroVerde.r;
       const spill = x.createRadialGradient(centroVerde.x * S, centroVerde.y * S, 0, centroVerde.x * S, centroVerde.y * S, r);
-      spill.addColorStop(0, 'rgba(' + VERDE.halo.join(',') + ',' + (0.10 * halo) + ')');
-      spill.addColorStop(1, 'rgba(' + VERDE.halo.join(',') + ',0)');
+      spill.addColorStop(0, 'rgba(' + AZUL.halo.join(',') + ',' + (0.10 * halo) + ')');
+      spill.addColorStop(1, 'rgba(' + AZUL.halo.join(',') + ',0)');
       x.fillStyle = spill; x.fillRect(0, 0, S, S);
     }
   } else { x.save(); }
   if (verde) {
     x.globalCompositeOperation = 'screen';
-    x.globalAlpha = 0.42 * halo; x.drawImage(tenir(verde, VERDE.halo, S * 0.05), 0, 0);
-    x.globalAlpha = 0.55 * halo; x.drawImage(tenir(verde, VERDE.halo, S * 0.016), 0, 0);
+    x.globalAlpha = 0.42 * halo; x.drawImage(tenir(verde, AZUL.halo, S * 0.05), 0, 0);
+    x.globalAlpha = 0.55 * halo; x.drawImage(tenir(verde, AZUL.halo, S * 0.016), 0, 0);
     x.globalAlpha = 1; x.globalCompositeOperation = 'source-over';
     x.globalAlpha = 0.5; x.drawImage(tenir(verde, [0, 0, 0], S * 0.008), 0, S * 0.006); x.globalAlpha = 1;
   }
@@ -329,9 +334,9 @@ function componer({ letras, verde, conPlaca = true, sombraLetras = 0.45, halo = 
   if (verde) x.drawImage(verde, 0, 0);
   if (verde && atenuar) { x.globalAlpha = atenuar; x.drawImage(tenir(verde, [10, 12, 18], 0), 0, 0); x.globalAlpha = 1; }
   if (verde) {
-    // Brillo neón sobre el propio trébol: un velo menta en los bordes, sin quemar el metal.
+    // Brillo neón sobre el propio trébol: un velo azul en los bordes, sin quemar el metal.
     x.globalCompositeOperation = 'screen';
-    x.globalAlpha = 0.22 * halo; x.drawImage(tenir(verde, VERDE.halo, S * 0.004), 0, 0);
+    x.globalAlpha = 0.22 * halo; x.drawImage(tenir(verde, AZUL.halo, S * 0.004), 0, 0);
     x.globalAlpha = 1; x.globalCompositeOperation = 'source-over';
   }
   if (letras && borde) {

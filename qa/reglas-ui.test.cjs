@@ -81,7 +81,7 @@ test("preguntas locales combinan condiciones explícitas y no dejan pasar búsqu
   assert.deepEqual(query("Muéstrame todas las manos donde defendí BB contra BTN entre 20 y 40bb y terminé pagando tres calles"),{
     stackBb:[20,40],all:[{stat:"bbCallBtnSteal",sample:"opportunities"},{stat:"defensa_bb",sample:"cases"}],
     streetActions:{flop:"c",turn:"c",river:"c"}});
-  for(const s of ["","BB vs CO","BB 50-1bb","GG sin showdown","NLHE PLO4","no gané","AA o KK","call river cash PKO","call river burbuja","BB con 40bb efectivas"])assert.equal(query(s),null,s);
+  for(const s of ["","BB vs CO","BB 50-1bb","GG sin showdown en burbuja","NLHE PLO4","no gané","AA o KK","call river cash PKO","call river burbuja","BB con 40bb efectivas"])assert.equal(query(s),null,s);
 });
 test("acotar conserva la pregunta completa sin reutilizar un filtro desconocido",()=>{
   assert.equal(run('ampliarConsulta("Ahora solo PKO","call river")'),"call river solo PKO");
@@ -99,7 +99,7 @@ test("busca calls perdidos con lenguaje corriente y puntuación final",()=>{
 test("no elimina negaciones ni descarta condiciones desconocidas",()=>{
   for(const q of ["No hice call en el river y perdí.", "Manos donde no pagué en el river y perdí",
     "Pagué river y no perdí.", "Nunca hice call en el river", "hice call en el river y perdí con proyecto fallido.",
-    "hice call sin showdown", "No call river", "BB sin pagar", "no 3bet","BB y sin", "20.5-40bb", "Manos donde hice call en el river y perdí. Sin burbuja",
+    "hice call sin showdown contra top pair", "No call river", "BB sin pagar", "no 3bet","BB y sin", "20.5-40bb", "Manos donde hice call en el river y perdí. Sin burbuja",
     "call river y", "BB con", "AKs pero no GG"]) assert.equal(query(q),null,q);
 });
 test("la búsqueda de la guía distingue la oportunidad de robo de haber pagado preflop",()=>{

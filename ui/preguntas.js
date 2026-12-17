@@ -24,20 +24,36 @@
     const query = ampliarConsulta(input.value, previous);
     sugerencias(query);
     const warning = {};
-    const filter = consultaLocal(query, new Date(), warning);
+    let filter = consultaLocal(query, new Date(), warning);
+    let analysis = null;
+    if(!filter && query) {
+      try {
+        const hit=await vocabulario("probar_frase",{frase:query});
+        if(current!==generation)return;
+        if(hit.origen==="propio")filter=hit.filtro;
+      } catch {
+        if(current===generation)result.append(element("span",tr("No se pudo abrir el vocabulario.")));
+        return;
+      }
+    }
+    // Sin frase propia: se busca con lo que se entendió y se dice en voz alta lo que quedó fuera.
+    if(!filter && query) {
+      analysis = analizarFrase(query, new Date());
+      filter = analysis.filtro;
+    }
     if (!filter) {
       previous = "";
-      const message = warning.resto
-        ? tr("No reconocí «{0}». No apliqué ningún filtro.", warning.resto)
-        : tr("Revisa las condiciones. No entendí la frase completa.");
-      result.append(element("span", message), control("Corregir", edit, "tonal"),
-        control("Crear filtro", () => openBuilder(), "text-action"));
+      result.append(element("span", mensajeSinFiltro(analysis, warning)), control("Corregir", edit, "tonal"),
+        control("Crear filtro", () => openBuilder(), "text-action"),
+        control("Enseñar una frase",()=>editarAtajo({frase:query}),"tonal"));
       return;
     }
 
     input.value = query;
     previous = "";
-    const understood = element("span", tr("Entendí «{0}».", resumenConsulta(filter)));
+    const partial = analysis && !analysis.completo;
+    const understood = partial ? avisoParcial(filter, analysis.noEntendido)
+      : element("span", tr("Entendí «{0}».", resumenConsulta(filter)));
     result.append(understood, element("span", tr("Calculando muestra…")));
     try {
       const count = await countHands(filter);
@@ -49,14 +65,37 @@
         setBase(filter);
         showView("manos", true);
       }, "primario"));
+      if (partial) result.append(control("Enseñar una frase", () => editarAtajo({frase:query, filtro:filter}), "tonal"));
       result.append(control("Corregir", edit, "tonal"),
         control("Editar filtro", () => openBuilder({filter}), "text-action"));
+      if (partial) return;
+      result.append(control("Guardar como atajo",()=>editarAtajo({filtro:filter}),"tonal"));
       const scenario={name:resumenConsulta(filter).slice(0,90),filter};
       result.append(control("Guardar escenario", () => openBuilder(scenario, r=>abrirEscenarios(r.name,"mine")), "tonal"),
         control("Compartir escenario", () => compartirEscenario(scenario), "tonal"));
     } catch {
       if (current === generation) result.replaceChildren(understood, element("span", tr("No se pudo cargar el reporte.")));
     }
+  }
+
+  // «Entendí: … · No entendí: …»: la parte que quedó fuera se ve siempre, nunca se calla.
+  function avisoParcial(filter, missing) {
+    const box = element("span", null, "ask-partial");
+    box.append(element("span", tr("Entendí: {0}", resumenConsulta(filter))), " · ",
+      element("strong", tr("No entendí: {0}", missing.join(" · "))));
+    return box;
+  }
+
+  // Una palabra que da vuelta la frase, o la jugada de otro, nunca se deja de lado: se dice por qué no se buscó.
+  function mensajeSinFiltro(analysis, warning) {
+    const palabra = analysis?.noEntendido?.[0] || warning.resto;
+    const tipo = analysis?.bloqueo;
+    if (palabra && tipo === "negacion") return tr("«{0}» cambia el sentido de la frase. No apliqué ningún filtro.", palabra);
+    if (palabra && ["rival", "tercera", "posicionRival"].includes(tipo)) return tr("«{0}» describe lo que hizo otro jugador. No apliqué ningún filtro.", palabra);
+    if (palabra && ["relacion", "disyuncion", "ambigua", "modo", "direccion", "tamano"].includes(tipo)) return tr("«{0}» se puede leer de más de una manera. No apliqué ningún filtro.", palabra);
+    return palabra
+      ? tr("No reconocí «{0}». No apliqué ningún filtro.", palabra)
+      : tr("Revisa las condiciones. No entendí la frase completa.");
   }
 
   byId("ask-form").addEventListener("submit", event => {
@@ -76,6 +115,7 @@
     }
     if(found.length>3) matches.append(control("Todos",()=>abrirEscenarios(texto,"mine"),"text-action"));
   }
+  byId("ask-vocabulary").onclick=abrirAtajos;
   byId("ask-library").onclick=()=>abrirEscenarios();
   input.addEventListener("input", () => {
     clear();
@@ -89,6 +129,9 @@
   }
   byId("ask-sample").onclick = () => byId("practice-try").click();
   for (const event of ["library-changed", "study-error"]) {
-    window.addEventListener(event, () => { previous = ""; clear(); });
+    window.addEventListener(event, () => {
+      previous = ""; clear();
+      if(document.querySelector("#study-dialog[open] .phrase-panel"))byId("study-dialog").close();
+    });
   }
 })();

@@ -1,5 +1,16 @@
 # Historial de cambios de aiSuited
 
+## 0.3.4
+
+- Resumen reconoce más formas de decir acciones, posiciones y tamaños de apuesta, como «Pagué el shove», «Gané sin showdown» o «Defendí la ciega grande contra el botón entre 20 y 40 ciegas». Revisa el filtro que entendió antes de ver las manos.
+- Si aiSuited entiende parte de una frase, busca con esas condiciones y muestra qué quedó fuera en **No entendí**. Puedes completar el filtro con **Enseñar una frase**. Si una negación no se puede aplicar o hay dudas sobre quién hizo la jugada, la búsqueda se detiene.
+- Con **Enseñar una frase** puedes darle un nombre propio a un filtro. En **Mis frases** puedes probarlo, editarlo, compartirlo como texto o quitarlo. Los atajos son de cada perfil y no reemplazan las expresiones incluidas en la app.
+- Tu agente también puede probar frases y gestionar tus atajos con el conector MCP. La búsqueda funciona en el equipo sin conectar con un servicio de IA.
+- **Acerca de aiSuited** (Ayuda): muestra la versión, su fecha y cuánto hace («Versión 0.3.4 · del 20 de diciembre de 2026 · hace 12 días»), la edición (aiSuited o Lite), el sistema y el commit. La versión también queda al pie de la barra lateral. Los botones del sitio web, el código fuente, la licencia y «Ver si hay una versión nueva» abren tu navegador; aiSuited no se conecta a internet para buscar versiones.
+- Si tu versión tiene más de 30 días, Resumen te lo recuerda con un aviso discreto, con «Ver descargas» y «Ahora no» (que lo calla 7 días). La fecha sale de la versión instalada y del reloj de tu computadora; con el reloj atrasado no avisa. Quien tiene la 0.3.3 o una anterior no ve este aviso: empieza con la 0.3.4.
+- El trébol del ícono y de la marca de la app pasa del verde al azul de la interfaz, en aiSuited y en aiSuited Lite.
+- Las pruebas comprueban que actualizar desde la 0.3.3 con install.sh, lite.sh, el AppImage, el .deb, el .rpm o el instalador de Windows conserva el idioma, el tema propio, los filtros, los escenarios, las stats propias y su orden, los perfiles, las decisiones marcadas y sus notas, las copias de seguridad y el «Ahora no». También se comprueba que reinstalar conserva las frases enseñadas desde la 0.3.4 y que desinstalar sin borrar datos conserva la biblioteca.
+
 ## 0.3.3
 
 - Resumen permite buscar manos propias terminadas con frases y comprobar qué filtros se entendieron antes de abrir la selección.

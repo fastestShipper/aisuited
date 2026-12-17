@@ -119,15 +119,19 @@ test("El resumen expresa manos alternativas y condiciones negativas",()=>{
   assert.match(ctx.resumenConsulta(ctx.consultaLocal("AK")) ,/AKs.*AKo/);
   assert.match(ctx.resumenConsulta({stat:"showdown",exclude:[{startingHand:"AA"}]}),/Excluir.*AA/);
 });
+test("La cantidad pagada o apostada ya no se confunde con el stack",()=>{
+  assert.deepEqual(query("pagué 22bb en el river"),{wager:"call:river:22bb"});
+  assert.deepEqual(query("hice bet 15bb en el turn"),{wager:"bet:turn:15bb"});
+});
 test("No perder matices, negaciones, tamaños ni roles",()=>{
   for(const phrase of [
-    "No vi el flop", "No defendí BB", "sin showdown", "AK sin showdown", "nunca hice tribet",
+    "No vi el flop", "No defendí BB", "sin showdown ni cbet", "AK sin showdown nunca", "nunca hice tribet",
     "Pagué al rival en flop", "cold call con el rival de la SB", "no limit holdem sin 3betear",
-    "cash en euros y dólares", "pagué a 3bb", "bote de hasta 50bb", "open hasta 5bb", "menos de 30bb",
+    "cash en euros y dólares", "pagué a 3bb", "bote de hasta 50bb", "open hasta 5bb", "menos de 30bb efectivos",
     "abrí por 3bb", "cash o MTT", "QQs","AAo","QQ+ o 88", "AKs-AJs","AK y QJs","AA+ y 22",
     "TT-77","AK suited offsuit","A10s y 88","AA en PLO5","PLO4 con AK","PLO8 con TT+",
-    "jugué contra alguien con reyes", "no limit holdem donde no pagué", "3bet de 5bb","pagué 22bb en el river","hice bet 15bb en el turn",
-    "cbet del 50% del bote", "cbet en flop seco", "3bet ante UTG", "AJo vs HJ",
+    "jugué contra alguien con reyes", "no limit holdem donde no pagué", "3bet de 5bb","pagué 22bb sin indicar calle","hice bet 15bb en el turn seco",
+    "cbet del 50% del bote sin posición desconocida", "cbet en flop seco", "3bet ante UTG", "AJo vs HJ",
     "vi el flop con pareja en mesa", "AA el mes pasado y hoy", "stack efectivo hasta 30bb",
     "stack hasta 20bb y 25bb", "AA con top pair", "fold a donk flop", "cbet a 2bb",
     "me hicieron squeeze", "me hicieron donk flop","3bet 25.5bb","MTT en USD",

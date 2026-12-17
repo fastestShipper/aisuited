@@ -57,10 +57,15 @@ def run(binary, results):
             search("Defendí la ciega grande contra el botón entre 20 y 40 ciegas", "Sin manos")
             search("3bet pot, x/c flop y x/r turn", "Sin manos")
             search("call river PKO", "Sin manos")
-            search("call river burbuja", "burbuja")
+            # Una palabra que la app no filtra: busca con el resto y lo dice.
+            search("call river burbuja", "No entendí: burbuja")
+            assert ui.visible("#ask-result .ask-partial") and "Enseñar una frase" in ui.text("#ask-result")
+            capture("parcial")
+            search("mi trampa favorita", "No reconocí")
             assert not ui.visible("#ask-result .primario")
             capture("desconocida")
-            search("Manos donde no pagué en el river y perdí", "Revisa")
+            # Una negación nunca se deja de lado.
+            search("Manos donde no pagué en el river y perdí", "cambia el sentido")
             assert not ui.visible("#ask-result .primario")
             ui.click("#ask-result .tonal")
             assert ui.read("return document.activeElement.id") == "ask-input"
