@@ -12,7 +12,7 @@ on:
         type: boolean
         default: false
       solo_actualizar:
-        description: "Solo la actualización: instala la 0.3.3 publicada, llena la configuración, pone la versión nueva encima (Windows, .deb, .rpm y AppImage), comprueba y desinstala"
+        description: "Solo la actualización: instala la 0.3.4 publicada, llena la configuración, pone la versión nueva encima (Windows, .deb, .rpm y AppImage), comprueba y desinstala"
         required: false
         type: boolean
         default: false
@@ -86,16 +86,16 @@ jobs:
             Remove-Item -Recurse -Force $bundle
           }
           Get-ChildItem $dist | Format-Table Name, Length
-      - name: Actualizar desde la 0.3.3 publicada sin perder la configuración
+      - name: Actualizar desde la 0.3.4 publicada sin perder la configuración
         if: inputs.solo_actualizar
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           $ErrorActionPreference = 'Stop'
           New-Item -ItemType Directory -Force evidencia | Out-Null
-          # La 0.3.3 tal como la descarga el jugador, con sus sumas comprobadas.
-          $old = Join-Path $env:RUNNER_TEMP 'v033'
-          gh release download v0.3.3 --repo fastestShipper/aisuited-descargas --pattern '*windows-x64-setup.exe' --pattern SHA256SUMS --dir $old
+          # La 0.3.4 tal como la descarga el jugador, con sus sumas comprobadas.
+          $old = Join-Path $env:RUNNER_TEMP 'v034'
+          gh release download v0.3.4 --repo fastestShipper/aisuited-descargas --pattern '*windows-x64-setup.exe' --pattern SHA256SUMS --dir $old
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $sums = Get-Content (Join-Path $old 'SHA256SUMS')
           foreach ($f in Get-ChildItem $old -Filter *.exe) {
@@ -113,7 +113,7 @@ jobs:
           }
           $fallas = @()
           $informe = [ordered]@{ version = $version; ediciones = [ordered]@{} }
-          # 1. Las dos ediciones de la 0.3.3. Lite se llena después de aiSuited: si pisara la
+          # 1. Las dos ediciones de la 0.3.4. Lite se llena después de aiSuited: si pisara la
           #    configuración de aiSuited, la comprobación de aiSuited lo detecta.
           foreach ($e in $ediciones) {
             Instalar (Join-Path $old $e.setup)
@@ -244,13 +244,13 @@ jobs:
           build --config tauri.lite.conf.json; collect aiSuited-Lite
           chmod 755 "$out"/*.AppImage
           ls -la "$out"
-      - name: Descargar la 0.3.3 publicada
+      - name: Descargar la 0.3.4 publicada
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -eu
-          gh release download v0.3.3 --repo fastestShipper/aisuited-descargas --pattern '*linux*' --pattern SHA256SUMS --dir v033
-          cd v033 && sha256sum --check --ignore-missing SHA256SUMS
+          gh release download v0.3.4 --repo fastestShipper/aisuited-descargas --pattern '*linux*' --pattern SHA256SUMS --dir v034
+          cd v034 && sha256sum --check --ignore-missing SHA256SUMS
       - name: Actualizar el .deb, el AppImage y el .rpm sin perder la configuración
         run: |
           set -u
@@ -259,7 +259,7 @@ jobs:
           fallas=""
           falla() { fallas="$fallas $1"; echo "::error::Falló: $1"; }
           corre() { dbus-run-session -- xvfb-run -a -s "-screen 0 1440x960x24" python3 -B qa/actualizar.py "$@"; }
-          # Cada edición se llena con la 0.3.3 y se comprueba con la nueva. aiSuited y Lite comparten
+          # Cada edición se llena con la 0.3.4 y se comprueba con la nueva. aiSuited y Lite comparten
           # el HOME de prueba: si una pisara la configuración de la otra, la comprobación lo detecta.
           datos_quedan() { # datos_quedan HOME IDENTIFICADOR
             test -f "$1/datos/$2/perfiles.sqlite3" && test -n "$(find "$1/datos/$2" -name 'biblioteca.sqlite3' -print -quit)"
@@ -267,7 +267,7 @@ jobs:
 
           echo "::group::.deb"
           h=$RUNNER_TEMP/deb
-          sudo apt-get install -y -qq ./v033/aiSuited-linux-amd64.deb ./v033/aiSuited-Lite-linux-amd64.deb >/dev/null
+          sudo apt-get install -y -qq ./v034/aiSuited-linux-amd64.deb ./v034/aiSuited-Lite-linux-amd64.deb >/dev/null
           dpkg-query -W ai-suited ai-suited-lite | tee evidencia/deb-antes.txt
           corre llenar --binary /usr/bin/aisuited --perfil "$h" --results evidencia/deb-aisuited || falla "deb llenar aiSuited"
           corre llenar --binary /usr/bin/aisuited-lite --perfil "$h" --results evidencia/deb-lite --lite || falla "deb llenar Lite"
@@ -284,7 +284,7 @@ jobs:
 
           echo "::group::AppImage"
           h=$RUNNER_TEMP/appimage; mkdir -p "$h/Aplicaciones"
-          for ed in aiSuited aiSuited-Lite; do install -m 755 "v033/$ed-linux-x86_64.AppImage" "$h/Aplicaciones/$ed.AppImage"; done
+          for ed in aiSuited aiSuited-Lite; do install -m 755 "v034/$ed-linux-x86_64.AppImage" "$h/Aplicaciones/$ed.AppImage"; done
           corre llenar --binary "$h/Aplicaciones/aiSuited.AppImage" --perfil "$h" --results evidencia/appimage-aisuited || falla "AppImage llenar aiSuited"
           corre llenar --binary "$h/Aplicaciones/aiSuited-Lite.AppImage" --perfil "$h" --results evidencia/appimage-lite --lite || falla "AppImage llenar Lite"
           # El jugador reemplaza el archivo por el nuevo, con el mismo nombre.
@@ -300,7 +300,7 @@ jobs:
           docker run --rm -v "$PWD:/w" -w /w -e VERSION="$v" mirror.gcr.io/library/fedora:41 bash -c '
             set -u
             dnf -y -q install python3 xorg-x11-server-Xvfb xdotool dbus-daemon dbus-tools jq \
-              ./v033/aiSuited-linux-x86_64.rpm ./v033/aiSuited-Lite-linux-x86_64.rpm >/dev/null
+              ./v034/aiSuited-linux-x86_64.rpm ./v034/aiSuited-Lite-linux-x86_64.rpm >/dev/null
             command -v WebKitWebDriver >/dev/null || dnf -y -q install webkitgtk6.0 >/dev/null
             rpm -q ai-suited ai-suited-lite | tee evidencia/rpm-antes.txt
             Xvfb :99 -screen 0 1440x960x24 -nolisten tcp & sleep 2

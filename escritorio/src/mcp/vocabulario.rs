@@ -319,7 +319,7 @@ mod tests {
             ("manos donde no pagué el river", "negacion"),
             ("mãos em que eu não foldei para o 3bet", "negacion"),
             ("hands where villain bet the turn and I folded", "rival"),
-            ("manos donde el villano hizo 3bet", "tercera"),
+            ("manos donde el villano hizo 3bet", "rival"),
         ] {
             let r = probar(db.conexion(), &motor, frase).unwrap();
             assert_eq!(r["filtro"], Value::Null, "{frase}");

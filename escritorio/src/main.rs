@@ -30,6 +30,19 @@ fn edition(identifier: &str) -> &'static str {
     if identifier == LITE_IDENTIFIER { "lite" } else { "aisuited" }
 }
 
+/// Corre al crear cada documento de la ventana, antes que index.html. aiSuited solo recibe su
+/// edición. Lite, además, fija Ultra Light en `<html>` desde que existe (edicion_lite.js): al
+/// recargar por idioma, perfil, copia o práctica no hay un instante con el tema regular.
+fn edition_script(identifier: &str) -> String {
+    let edition = edition(identifier);
+    let script = format!("window.__AISUITED_EDICION__ = '{edition}';");
+    if edition == "lite" {
+        format!("{script}\n{}", include_str!("edicion_lite.js"))
+    } else {
+        script
+    }
+}
+
 async fn library<T: Send + 'static>(
     app: AppHandle,
     operation: impl FnOnce(&mut Library) -> LibraryResult<T> + Send + 'static,
@@ -191,7 +204,7 @@ fn main() {
                 .find(|window| window.label == MAIN_WINDOW)
                 .ok_or_else(|| std::io::Error::other("Falta la configuración de la ventana principal."))?;
             WebviewWindowBuilder::from_config(app, window)?
-                .initialization_script(format!("window.__AISUITED_EDICION__ = '{}';", edition(&app.config().identifier)))
+                .initialization_script(edition_script(&app.config().identifier))
                 .initialization_script(format!("if (sessionStorage.getItem('aiSuited.profileId') === null) sessionStorage.setItem('aiSuited.profileId', '{profile_id}');{}", open_hand.as_deref().unwrap_or_default()))
                 .on_navigation(is_packaged_url)
                 .on_new_window(|_, _| NewWindowResponse::Deny)
@@ -354,6 +367,19 @@ mod tests {
         let first = index.find("<script src=").unwrap();
         assert!(index[first..].starts_with("<script src=\"edicion.js\""));
         assert!(include_str!("../../ui/edicion.js").contains("__AISUITED_EDICION__ === \"lite\""));
+    }
+
+    #[test]
+    fn la_edicion_se_aplica_al_crear_cada_documento() {
+        // Una recarga (el idioma, por ejemplo) no debe dejar ver el data-theme de index.html en Lite.
+        let lite = edition_script(LITE_IDENTIFIER);
+        assert!(lite.starts_with("window.__AISUITED_EDICION__ = 'lite';\n"));
+        assert!(lite.ends_with(include_str!("edicion_lite.js")));
+        // aiSuited recibe exactamente lo de siempre.
+        assert_eq!(
+            edition_script("app.aisuited.solo.hito1"),
+            "window.__AISUITED_EDICION__ = 'aisuited';"
+        );
     }
 
     #[test]

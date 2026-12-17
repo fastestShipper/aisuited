@@ -42,10 +42,7 @@ test("Lo que no entiende queda a la vista y no cambia el resto", () => {
     ["hands where I raised the river as a bluff",{streetActions:{river:"r"}},["bluff"]],
     ["manos donde resubí en el river como farol",{streetActions:{river:"r"}},["farol"]],
     ["Jam bubble",{wager:"shove:any"},["bubble"]],
-    ["par pequeno pra set mining",{any:["22","33","44","55","66"].map(h=>({startingHand:h}))},["set mining"]],
-    ["folded to a 3bet from the button",{stat:"fold_a_3bet"},["from the button"]],
-    ["pagué un 3bet de CO",{stat:"call_a_3bet"},["de CO"]],
-    ["manos donde me hicieron 3bet desde la ciega grande",{stat:"fold_a_3bet",sample:"opportunities"},["desde la ciega grande"]],
+    ["par pequeno na bolha",{any:["22","33","44","55","66"].map(h=>({startingHand:h}))},["bolha"]],
     ["floated flop bet turn",{streetActions:{turn:"b"}},["floated flop"]],
   ]) {
     const r = leer(frase);
@@ -57,16 +54,27 @@ test("Lo que no entiende queda a la vista y no cambia el resto", () => {
   }
 });
 
+test("Desde la 0.3.5, el asiento del rival que hizo el 3bet se busca con vs3bet", () => {
+  for (const [frase,filtro] of [
+    ["folded to a 3bet from the button",{details:["vs3bet:btn"],stat:"fold_a_3bet"}],
+    ["pagué un 3bet de CO",{details:["vs3bet:co"],stat:"call_a_3bet"}],
+    ["manos donde me hicieron 3bet desde la ciega grande",{details:["vs3bet:bb"],stat:"fold_a_3bet",sample:"opportunities"}],
+  ]) {
+    const r = leer(frase);
+    assert.equal(r.completo, true, frase);
+    assert.deepEqual(r.filtro, filtro, frase);
+  }
+});
+
 test("Negaciones, jugadas del rival y lecturas dobles bloquean la búsqueda", () => {
   for (const [frase,bloqueo] of [
     ["manos donde no pagué el river","negacion"], ["las manos en las que no foldeé al 3bet","negacion"],
     ["hands where I didn't fold to a 3bet","negacion"], ["hands without AA","negacion"],
     ["mãos em que eu não foldei para o 3bet","negacion"], ["mãos sem AA","negacion"],
     ["manos donde pagué un shove sin tener el nuts","negacion"],
-    ["manos donde el villano hizo 3bet","tercera"], ["hands where villain bet the turn and I folded","rival"],
-    ["mãos em que o vilão deu check-raise no river e eu paguei","rival"],
-    ["apostó en el turn y pagué el river","tercera"], ["apostou no turn e paguei no river","tercera"],
-    ["me resubieron desde la ciega pequeña","rival"], ["hands where he 3bet me","rival"],
+    ["manos donde el villano hizo 3bet","rival"], ["hands where villain bet the turn and I folded","rival"],
+    ["apostó en el turn y pagué el river","rival"], ["apostou no turn e paguei no river","rival"],
+    ["me resubieron desde la ciega pequeña","rival"],
     ["manos con AA o KK donde perdí","disyuncion"], ["hands where I limped or raised from UTG","disyuncion"],
     ["hands where I lost before the river","relacion"], ["manos donde foldeé antes del river","relacion"],
   ]) {
@@ -134,8 +142,10 @@ test("Quién actúa: la posición o la jugada del rival nunca pasan a ser del ju
   assert.match(texto("apostas no turn que foram pagas"), /called:turn/);
   assert.match(texto("my turn bets that got called"), /called:turn/);
   // Una palabra de dirección sin entender bloquea: no se busca sin ella.
-  for (const frase of ["limped behind on the button","everyone folded on the turn","hands where he 3bet","pagué su apuesta en el river"])
+  for (const frase of ["everyone folded on the turn","hands where he 3bet","pagué su apuesta en el river"])
     assert.equal(leer(frase).filtro, null, frase);
+  // «behind» ya tiene lectura propia: limp detrás de otro limp.
+  assert.deepEqual(leer("limped behind on the button").filtro, {details:["limpBehind"],position:"BTN"});
   // Las posiciones propias con artículo siguen siendo del jugador.
   assert.equal(leer("foldeé la ciega pequeña").filtro?.position, "SB");
   assert.equal(leer("defendí la ciega grande contra el cutoff").filtro?.position, "BB");
@@ -195,7 +205,9 @@ test("Heads up con calle, bote o jugada es un bote entre dos, no una mesa de 2",
     "cbet heads up","fui all in heads up","3bet pots HU","HU en botes 3beteados","pote HU"]) assert.ok(!mesa2(frase), frase);
   for (const frase of ["spin HU","heads up en spin","mesas heads-up","torneos heads up","cash heads up","heads up"])
     assert.ok(mesa2(frase), frase);
-  assert.ok(leer("cbet en el flop heads up").noEntendido.includes("heads up"));
+  // Con calle, bote o jugada es el bote heads-up; con all-in y sin nada más, «heads up» queda fuera.
+  assert.deepEqual(leer("cbet en el flop heads up").filtro, {details:["headsUp:flop"],stat:"cbet_flop"});
+  assert.ok(leer("fui all in heads up").noEntendido.includes("heads up"));
 });
 
 test("Lo que sigue a «contra», «vs» o «frente a» es del rival: nunca un robo ni una posición propios", () => {

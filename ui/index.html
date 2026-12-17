@@ -33,6 +33,8 @@
   <script src="escenarios.js" defer></script>
   <script src="vocabulario.js" defer></script>
   <script src="preguntas.js" defer></script>
+  <link rel="stylesheet" href="constructor.css">
+  <script src="constructor.js" defer></script>
   <link rel="stylesheet" href="historia.css">
   <script src="historia.js" defer></script>
   <script src="presentacion.js" defer></script>
@@ -161,6 +163,7 @@
               <input id="ask-input" type="search" maxlength="180" required autocomplete="off" spellcheck="false" placeholder="Escribe una jugada con tus palabras" aria-describedby="ask-examples">
               <button type="submit" class="primario">Buscar</button>
               <button type="button" id="ask-library" class="tonal"><svg class="ic" aria-hidden="true"><use href="#ic-filtro"/></svg><span>Escenarios</span></button>
+              <button type="button" id="ask-builder" class="tonal">Armar con clics</button>
               <button type="button" id="ask-vocabulary" class="tonal">Mis frases</button>
             </form>
             <div id="ask-examples">

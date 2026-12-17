@@ -129,6 +129,19 @@ class UI:
         ))
         return href
 
+    def reloaded(self, condition, marker, *args):
+        """Verdadero cuando ya cargó un documento nuevo (sin `marker`) y se cumple `condition`,
+        que recibe `args` como arguments[0], arguments[1]..."""
+        try:
+            return self.read(
+                f"""if (window[arguments[arguments.length - 1]] || document.readyState !== 'complete') return false;
+                    {condition}""",
+                *args, marker,
+            )
+        except (RuntimeError, OSError):
+            # Mientras navega, el contexto del documento anterior ya no existe.
+            return False
+
     def import_file(self, path):
         self.click("#btn-import")
         return self.driver.choose_file(path)
@@ -170,9 +183,14 @@ class Session:
         # El recorrido histórico comprueba textos españoles en ambos sistemas.
         if self.ui.read("return document.documentElement.lang") != "es":
             self.ui.click("#btn-help")
-            self.ui.read("""const el = document.querySelector('#locale'); el.value='es';
+            self.ui.read("""window.__qaAntesDelIdioma = true;
+                           const el = document.querySelector('#locale'); el.value='es';
                            el.dispatchEvent(new Event('change', {bubbles:true}));""")
-            wait_for("interfaz en español", lambda: self.ui.read("return document.documentElement.lang") == "es")
+            # El idioma recarga la página al guardarse. La página vieja ya dice lang="es" antes de
+            # recargar: se espera al documento nuevo, cargado, para no actuar sobre la que se va
+            # (un clic en «Importar» ahí deja el diálogo nativo huérfano al recargar).
+            wait_for("interfaz en español", lambda: self.ui.reloaded(
+                "return document.documentElement.lang === 'es';", "__qaAntesDelIdioma"))
             # Al cambiar el idioma la ayuda puede cerrarse sola entre la lectura y el clic:
             # se cierra solo si sigue abierta y se espera a que quede cerrada.
             def help_closed():

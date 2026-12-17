@@ -45,6 +45,21 @@ const frasesEscenarios = [
   "Hasta 25 ciegas en el botón",
   "Bote mínimo de 40bb",
   "BB 20-40bb sin botes 3bet",
+  "3bet a 9bb",
+  "Botes de más de 100bb",
+  "Cbet en botes multiway",
+  "Check-raise en botes heads up",
+  "Botes de squeeze",
+  "Botes 4bet con AK",
+  "C-bet retrasada en el turn",
+  "Limp detrás de otro limper",
+  "Set mining con parejas bajas",
+  "Suited gappers desde el botón",
+  "Proyecto de color que no ligó",
+  "Gutshot en el turn",
+  "Dobles parejas en el river",
+  "Hero call en el river",
+  "Faroles en el river que me pagaron",
   "Hoy hice 3bet",
   "Ayer con mis reyes",
   "Mis manos de enero 2026 en iPoker",
@@ -134,7 +149,7 @@ function abrirEscenarios(texto="", grupo="all") {
   const list=element("div",null,"scenario-list");
   const actions=element("div",null,"actions");
   actions.append(control("Importar escenario",importarEscenario,"tonal"),
-    control("Crear filtro",()=>openBuilder({name:search.value.slice(0,90)},()=>abrirEscenarios("","mine"))));
+    control("Crear filtro",()=>abrirConstructor({name:search.value.slice(0,90)})));
   body.append(bar,actions,list);
   function draw() {
     const matches=escenariosBuscados(search.value,categories.value,examples);
@@ -206,7 +221,8 @@ async function revisarEscenario(r,volver,importado=false) {
         actions.append(save);
       }
     }
-    actions.append(control("Crear variante",()=>openBuilder(r,()=>abrirEscenarios("","mine"))),
+    actions.append(control("Editar con clics",()=>abrirConstructor({filter:r.filter,name:r.name})),
+      control("Crear variante",()=>openBuilder(r,()=>abrirEscenarios("","mine"))),
       control("Compartir escenario",()=>compartirEscenario(r)));
   } catch {
     if(summary.isConnected) count.textContent=tr("Condiciones no admitidas.");

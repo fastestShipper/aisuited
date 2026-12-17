@@ -693,7 +693,7 @@ fn catalogo(_: &mut Servidor, args: &Value) -> Result<Value, String> {
             "to": "Fin exclusivo en segundos Unix (un instante).",
             "stat": "Id de una estadística oficial; con sample elige sus casos u oportunidades.",
             "sample": "cases u opportunities. Exige stat.",
-            "details": "De 1 a 10 condiciones de probar_frase. Ejemplos: utg, lt:10, gt:40, donk:turn, open:co, raiseTo:250 (centésimas de bb), bet:flop:1/3, secondPair:river.",
+            "details": "De 1 a 10 condiciones de probar_frase. Ejemplos: utg, lt:10, gt:40, donk:turn, open:co, vs3bet:btn, raiseTo:250 (centésimas de bb), bet:flop:1/3, secondPair:river, multiway:flop, squeezePot, potGt:100, heroCall, called:preflop, facingDonk:turn, callFourBet, noFlop, bvb.",
             "wager": "allin, shove, callShove u overbet seguido de :any o :calle. Tamaño exacto en bet:flop:50% del bote anterior o bet:turn:3bb y call:river:5bb.",
             "streetActions": "Objeto calle → secuencia propia que la calle contiene. Ej.: {\"flop\":\"xc\",\"turn\":\"xr\"}.",
             "namedPko": "true selecciona nombres de torneo con PKO, Progressive KO o Progressive Knockout.",

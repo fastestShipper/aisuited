@@ -13,13 +13,17 @@ Se corre en tres pasos, con la actualización y una reinstalación, hecha como l
 `llenar` abre la versión instalada, importa las cuatro manos sintéticas con el selector del sistema y
 llena lo que el jugador puede configurar: idioma, un tema propio activo, filtros propios («Mis filtros»),
 un escenario, una stat propia, el orden de «Mis números», un segundo perfil, una decisión marcada con su
-etiqueta y su nota, las copias de seguridad (en Windows, también una en una carpeta elegida, que queda
-recordada) y el «Ahora no» del aviso de versión.
+etiqueta y su nota, una frase enseñada (solo en su perfil), las copias de seguridad (en Windows, también
+una en una carpeta elegida, que queda recordada) y el «Ahora no» del aviso de versión.
 Guarda una foto de todo en antes.json.
 
-`comprobar` abre la versión nueva con el mismo perfil, saca la misma foto (despues.json) y la compara
-campo por campo. Además comprueba que la versión nueva muestra su número y que respeta el «Ahora no»
-guardado antes de actualizar (AISUITED_PRUEBA_HOY simula la fecha). Deja resultado.json.
+`ensenar` abre la versión nueva, compara su foto con antes.json, abre los escenarios de antes en el
+armado con clics y guarda uno nuevo tocando la mesa y las jugadas, como el jugador. Deja ensenado.json.
+
+`comprobar` abre la versión nueva reinstalada con el mismo perfil, saca la misma foto (despues.json) y la
+compara campo por campo con ensenado.json. Además comprueba la frase enseñada, que el escenario armado con
+clics vuelve igual al abrirlo, que la versión nueva muestra su número y que respeta el «Ahora no» guardado
+antes de actualizar (AISUITED_PRUEBA_HOY simula la fecha). Deja resultado.json.
 
 En Linux, --perfil es el HOME de prueba (con sus carpetas XDG dentro); hace falta una pantalla privada
 (xvfb-run) y WebKitWebDriver. En Windows se usan las carpetas reales de AppData del usuario que corre la
@@ -256,6 +260,67 @@ await invoke("select_player_profile", {id: actual.id, name: null});
 return {actual: actual.id, otro};
 """
 
+# La frase enseñada en la versión anterior: se guarda solo en el perfil activo.
+ATAJO_JS = r"""
+if ((await vocabulario('personales')).propias.length) throw Error('Perfil con atajos previos');
+const filtro = {position: 'BB', streetActions: {turn: 'xr'}};
+const item = await vocabulario('guardar_frase', {frase: %FRASE%, filtro});
+const perfiles = await invoke('player_profiles');
+const actual = perfiles.find(p => p.selected), otro = perfiles.find(p => !p.selected);
+await invoke('select_player_profile', {id: otro.id, name: null});
+try {
+    if ((await vocabulario('personales')).propias.length) throw Error('Atajo en otro perfil');
+} finally {
+    await invoke('select_player_profile', {id: actual.id, name: null});
+}
+return item;
+"""
+
+# El armado con clics, como el jugador: abre los escenarios de antes y guarda uno nuevo tocando la mesa.
+CONSTRUCTOR_JS = r"""
+const dialogo = document.querySelector('#study-dialog');
+const esperar = async (que, f) => {
+  for (let i = 0; i < 100; i++) { const v = f(); if (v) return v; await new Promise(r => setTimeout(r, 100)); }
+  throw Error('No aparece: ' + que);
+};
+const previos = [];
+for (const r of study.rules.filter(r => !r.carpeta && r.kind === 'filter')) {
+  abrirConstructor({filter: r.filter, name: r.name});
+  const raiz = await esperar('armado de ' + r.name, () => dialogo.open && dialogo.querySelector('.escenario-clics'));
+  previos.push({nombre: r.name, filtro: r.filter, vuelta: filtroEscenario(escenarioDeFiltro(r.filter)),
+    frase: raiz.querySelector('.ec-frase')?.textContent || ''});
+  dialogo.close();
+}
+const cuantas = study.rules.filter(r => !r.carpeta).length;
+document.querySelector('#ask-builder').click();
+const raiz = await esperar('armado con clics', () => dialogo.open && dialogo.querySelector('.escenario-clics'));
+const tocar = async (que, f) => (await esperar(que, f)).click();
+const asiento = pos => [...raiz.querySelectorAll('.ec-asiento')].find(b => b.querySelector('.ec-pos')?.firstChild?.textContent === pos);
+const jugada = f => raiz.querySelector('[data-foco="preflop:' + f + '"]');
+await tocar('asiento CO', () => asiento('CO'));
+await tocar('abre', () => jugada('h:open'));
+await tocar('asiento BTN', () => asiento('BTN'));
+await tocar('3bet', () => jugada('h:open r:3bet'));
+await tocar('paga', () => jugada('h:open r:3bet h:call'));
+const frase = raiz.querySelector('.ec-frase').textContent;
+await tocar('Guardar escenario', () => [...raiz.querySelectorAll('button')].find(b => b.textContent === tr('Guardar escenario') && !b.disabled));
+await esperar('escenario guardado', () => study.rules.filter(r => !r.carpeta).length === cuantas + 1);
+const nuevo = study.rules.filter(r => !r.carpeta).at(-1);
+if (dialogo.open) dialogo.close();
+return {previos, nombre: nuevo.name, filtro: nuevo.filter, frase};
+"""
+
+ESCENARIO_JS = r"""
+const r = study.rules.find(r => !r.carpeta && r.name === %NOMBRE%);
+if (!r) return null;
+const dialogo = document.querySelector('#study-dialog');
+abrirConstructor({filter: r.filter, name: r.name});
+const abre = dialogo.open && Boolean(dialogo.querySelector('.escenario-clics'));
+const frase = dialogo.querySelector('.ec-frase')?.textContent || '';
+if (dialogo.open) dialogo.close();
+return {nombre: r.name, filtro: r.filter, vuelta: filtroEscenario(escenarioDeFiltro(r.filter)), abre, frase};
+"""
+
 FOTO_JS = r"""
 const ls = {};
 for (let i = 0; i < localStorage.length; i++) {
@@ -271,6 +336,8 @@ return {
   marcas: await quieto("marcas", () => invoke("review_marks", {offset: 0, limit: 50})),
   manos: await quieto("manos", async () => (await invoke("list_hands", {riverCallLost: false, offset: 0, limit: 500})).map(h => h.id).sort()),
   copias: await quieto("copias", () => invoke("backup_status")),
+  // Las frases enseñadas, por frase: un campo nuevo de la versión nueva no es una pérdida.
+  atajos: await quieto("atajos", async () => Object.fromEntries((await vocabulario("personales")).propias.map(p => [p.frase, p]))),
   interfaz: {
     idioma: document.documentElement.lang,
     tema: document.documentElement.dataset.theme,
@@ -327,6 +394,10 @@ def llenar(binary, profile, results, lite, muestras):
             # en Linux cuentan las copias automáticas de la biblioteca, que también se comparan.
             pasos["copia"] = "en Linux solo las copias automáticas"
         pasos["llenado"] = esperar_js(driver, LLENAR_JS.replace("%CLAVE%", json.dumps(CLAVE_AHORA_NO)).replace("%HASTA%", json.dumps(AHORA_NO_HASTA)))
+        frase = "Mi trampa favorita" + (" ligera" if lite else "")
+        guardada = esperar_js(driver, ATAJO_JS.replace("%FRASE%", json.dumps(frase)))
+        (results / "frase.json").write_text(json.dumps(guardada, ensure_ascii=False, indent=2), encoding="utf-8")
+        pasos["atajo"] = guardada
         # El idioma con el selector de la Ayuda: guarda y recarga la interfaz.
         leer(driver, """const el = document.querySelector('#locale'); el.value = 'en';
             el.dispatchEvent(new Event('change', {bubbles: true}));""")
@@ -354,6 +425,7 @@ def llenar(binary, profile, results, lite, muestras):
                         .get("appearance", {}).get("active", "") or "").startswith("custom-")
                        and (lite or foto["interfaz"]["paleta"] == "custom"),
         "reglas propias": sum(n.startswith("QA · ") for n in foto["interfaz"]["reglas"]) == 3,
+        "frase enseñada": isinstance(foto["atajos"], dict) and list(foto["atajos"]) == ["Mi trampa favorita" + (" ligera" if lite else "")],
         "Ahora no": foto["localStorage"].get(CLAVE_AHORA_NO) == AHORA_NO_HASTA,
         "biblioteca propia de la edición": pasos.get("manosAlAbrir") == 0,
         "copia automática": bool((foto["copias"] or {}).get("lastFile")) if isinstance(foto["copias"], dict) else False,
@@ -379,8 +451,13 @@ def diferencias(a, b, ruta=""):
     return [] if a == b else [f"{ruta}: {json.dumps(a, ensure_ascii=False)[:160]} → {json.dumps(b, ensure_ascii=False)[:160]}"]
 
 
+def canonico(v):
+    return json.dumps(v, ensure_ascii=False, sort_keys=True)
+
+
 def ensenar(binary, profile, results, lite, version):
-    """La 0.3.3 no tenía atajos. Verifica la migración y crea uno antes de reinstalar."""
+    """Tras actualizar: nada se perdió, los escenarios de antes abren en el armado con clics y se guarda uno nuevo."""
+    identifier = LITE if lite else NORMAL
     driver = driver_para(binary, profile, results)
     try:
         abrir(driver)
@@ -389,31 +466,36 @@ def ensenar(binary, profile, results, lite, version):
         cambios = diferencias({k: v for k, v in antes.items() if k != "archivos"}, despues)
         if cambios or esperar_js(driver, "return (await invoke('acerca_de')).version;") != version:
             raise RuntimeError(f"Actualización inicial incorrecta: {cambios}")
-        frase = "Mi trampa favorita" + (" ligera" if lite else "")
-        guardada = esperar_js(driver, """
-            if ((await vocabulario('personales')).propias.length) throw Error('Perfil con atajos previos');
-            const filtro = {position: 'BB', streetActions: {turn: 'xr'}};
-            const item = await vocabulario('guardar_frase', {frase: %FRASE%, filtro});
-            const perfiles = await invoke('player_profiles');
-            const actual = perfiles.find(p => p.selected), otro = perfiles.find(p => !p.selected);
-            await invoke('select_player_profile', {id: otro.id, name: null});
-            try {
-                if ((await vocabulario('personales')).propias.length) throw Error('Atajo en otro perfil');
-            } finally {
-                await invoke('select_player_profile', {id: actual.id, name: null});
-            }
-            return item;
-        """.replace("%FRASE%", json.dumps(frase)))
-        (results / "frase.json").write_text(json.dumps(guardada, ensure_ascii=False, indent=2), encoding="utf-8")
-        print("Configuración intacta tras actualizar. Atajo guardado solo en su perfil:", frase)
-        return True
+        armado = esperar_js(driver, CONSTRUCTOR_JS)
+        (results / "escenario.json").write_text(json.dumps(armado, ensure_ascii=False, indent=2), encoding="utf-8")
+        captura(driver, results, "ensenado")
     finally:
         driver.stop()
+    distintos = [p["nombre"] for p in armado["previos"] if canonico(p["vuelta"]) != canonico(p["filtro"])]
+    filtro = armado["filtro"]
+    if (distintos or len(armado["previos"]) != 2 or filtro.get("position") != "CO"
+            or "vs3bet:btn" not in filtro.get("details", [])):
+        raise RuntimeError(f"Armado con clics incorrecto: escenarios que cambian {distintos}, guardado {filtro}")
+    # La foto que se compara después de reinstalar, con la app recién abierta.
+    driver = driver_para(binary, profile, results)
+    try:
+        abrir(driver)
+        foto = esperar_js(driver, FOTO_JS)
+    finally:
+        driver.stop()
+    foto["archivos"] = archivos(carpetas_de_datos(identifier, profile))
+    if armado["nombre"] not in foto["interfaz"]["reglas"]:
+        raise RuntimeError("El escenario armado con clics no quedó guardado")
+    (results / "ensenado.json").write_text(json.dumps(foto, ensure_ascii=False, indent=2), encoding="utf-8")
+    print("Configuración intacta tras actualizar. Escenario armado con clics:", armado["nombre"], canonico(filtro))
+    return True
 
 
 def comprobar(binary, profile, results, lite, version):
     identifier = LITE if lite else NORMAL
-    antes = json.loads((results / "antes.json").read_text(encoding="utf-8"))
+    # Lo de la versión anterior ya se comparó en `ensenar`: aquí, todo lo de antes de reinstalar.
+    antes = json.loads((results / "ensenado.json").read_text(encoding="utf-8"))
+    armado = json.loads((results / "escenario.json").read_text(encoding="utf-8"))
     resultado = {"binario": str(binary), "edicion": "lite" if lite else "aisuited"}
     driver = driver_para(binary, profile, results)
     try:
@@ -430,6 +512,7 @@ def comprobar(binary, profile, results, lite, version):
             return {lista, visible, prueba: await vocabulario('probar_frase', {frase})};
         """.replace("%FRASE%", json.dumps(guardada["frase"])))
         resultado["frase"] = atajos
+        resultado["escenario"] = esperar_js(driver, ESCENARIO_JS.replace("%NOMBRE%", json.dumps(armado["nombre"])))
         resultado["acerca"] = acerca
         resultado["pie"] = leer(driver, "return document.querySelector('#side-version')?.textContent || null;")
         resultado["captura"] = captura(driver, results, "despues")
@@ -441,6 +524,10 @@ def comprobar(binary, profile, results, lite, version):
     if (not atajos["visible"] or atajos["lista"] != [dict(guardada, conflicto=False)]
             or atajos["prueba"].get("origen") != "propio" or atajos["prueba"].get("filtro") != guardada["filtro"]):
         perdidas.append("Atajo ausente o modificado después de reinstalar")
+    escenario = resultado["escenario"]
+    if (not escenario or not escenario["abre"] or canonico(escenario["filtro"]) != canonico(armado["filtro"])
+            or canonico(escenario["vuelta"]) != canonico(armado["filtro"])):
+        perdidas.append("Escenario armado con clics ausente, cambiado o que no vuelve igual al abrirlo")
     resultado["perdidas"] = perdidas
     resultado["cifras"] = {
         "manos": len(despues["manos"]) if isinstance(despues["manos"], list) else despues["manos"],
@@ -468,7 +555,7 @@ def comprobar(binary, profile, results, lite, version):
         ok = ok and avisos["2030-01-05"] is None and bool(avisos[AHORA_NO_HASTA])
     resultado["ok"] = ok
     (results / "resultado.json").write_text(json.dumps(resultado, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(json.dumps({k: resultado[k] for k in ("ok", "perdidas", "cifras", "pie", "frase")} | {"avisos": resultado.get("avisos")}, ensure_ascii=False))
+    print(json.dumps({k: resultado[k] for k in ("ok", "perdidas", "cifras", "pie", "frase", "escenario")} | {"avisos": resultado.get("avisos")}, ensure_ascii=False))
     return ok
 
 
@@ -498,7 +585,7 @@ def main():
         ok = llenar(o.binary.resolve(), profile, results, o.lite, muestras.resolve())
     else:
         if not o.version:
-            parser.error("comprobar necesita --version")
+            parser.error(f"{o.paso} necesita --version")
         paso = ensenar if o.paso == "ensenar" else comprobar
         ok = paso(o.binary.resolve(), profile, results, o.lite, o.version)
     return 0 if ok else 1

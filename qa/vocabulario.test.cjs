@@ -74,9 +74,9 @@ for (const [q,expected] of cases) test(q,()=>{
 });
 test("no confunde confrontaciones, fases, rivales, límites ni condiciones sin soporte",()=>{
   for(const q of ["BB vs CO","BTN contra HJ","No defendí BB vs BTN","call river ICM","3bet 20bb efectivas",
-    "SB da walk sin antes","squeeze en burbuja","Cbet flop multiway","BB contra 2 rivales","no hice 3bet",
-    "fold vs cbet river","PKO cash","call a 4bet","open 2.2bb","open a 2bb o a 3bb","3bet a 8bb",
-    "botes de más de 30bb","25.5bb","0bb","10-20bb y 30bb","BTN vs BTN","foldeé al 3bet o pagué",
+    "SB da walk sin antes","squeeze en burbuja","BB contra 2 rivales","no hice 3bet",
+    "fold vs cbet river","PKO cash","open 2.2bb","open a 2bb o a 3bb",
+    "25.5bb","0bb","10-20bb y 30bb","BTN vs BTN","foldeé al 3bet o pagué",
     "triple barrel sin showdown ni all in","3bet del villano","call a cbet","cbet IP y OOP","BB sin 3betear","12bb en FT",
     "3bet de 8bb con stack de 25bb","pagué un open de 2bb","cbet 1/3 flop seco","3bet 20,5bb","botes 3bet de 30bb","efectivo de 20bb","no pagué river","stack 20-10bb","AA o KK","AKs y QQ"])assert.equal(query(q),null,q);
 });
